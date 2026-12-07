@@ -59,7 +59,7 @@ def load(tdir):
 
 T={'zh':dict(h='文章',lead='写给中国制造商和亚马逊卖家的实用文章：说明书、包装、listing 与退货。每个数据都附有来源。',
              back='← 全部文章',read='阅读全文',),
-   'en':dict(h='Articles',lead='Practical guides for Chinese manufacturers and Amazon sellers: instructions, packaging, listings and returns. Every figure links to its source.',
+   'en':dict(h='Articles',lead='Practical guides for manufacturers, importers and Amazon sellers bringing products to the US: instructions, packaging, listings and returns. Every figure links to its source.',
              back='← All articles',read='Read the article'
              )}
 

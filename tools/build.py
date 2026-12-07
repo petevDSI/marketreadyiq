@@ -24,9 +24,11 @@ def subpage(lang,v,sub,body,title,desc):
     a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
     if sub!='about/':  # market sites have a homepage and an About page only
         a=re.sub(r'<link rel="alternate" hreflang="(?:vi|zh-TW|es-MX|en-IN|tr|th)"[^>]*>\n','',a)
-    a=a.replace('<title>{{TITLE}}</title>','<title>{{XT}}</title>').replace('content="{{DESC}}"','content="{{XD}}"')
+    a=a.replace('<title>{{TITLE}}</title>','<title>{{XT}}</title>').replace('content="{{DESC}}"','content="{{XD}}"').replace('content="{{TITLE}}"','content="{{XT}}"')
     a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/%s"'%sub)
     a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|vi|zh-tw|es-mx|en-in|tr|th|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)
+    # x-default: the language chooser at / for homepages, the English page for everything else.
+    a=a.replace('hreflang="x-default" href="https://marketreadyiq.com/"','hreflang="x-default" href="https://marketreadyiq.com/en/%s"'%sub)
     page(lang,dict(v,XT=title,XD=desc),a,sub)
 for lang,v in L.items():
     page(lang,v,src,'')
@@ -42,3 +44,5 @@ for lang,v in L.items():
 # Extra market homepages (vi, zh-tw, es-mx, en-in, tr, th) from the English homepage. See tools/i18n.py.
 import subprocess
 subprocess.run([sys.executable, os.path.join(T,'i18n.py'), out], check=True)
+# Language chooser at /, sitemap.xml, and a check that every hreflang link is reciprocal. See tools/seo.py.
+subprocess.run([sys.executable, os.path.join(T,'seo.py'), out], check=True)
