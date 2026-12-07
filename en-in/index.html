@@ -351,7 +351,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <label for="c_docsup"><span lang="en-IN">Share of contacts about instructions</span><span class="unit"><input id="c_docsup" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
         <label for="c_supcost"><span lang="en-IN">Cost per support contact</span><span class="unit"><input id="c_supcost" type="number" min="0" step="0.5" value="5" inputmode="decimal"><i>$</i></span></label>
         <label for="c_fix"><span lang="en-IN">Share of instruction problems fixed</span><span class="unit"><input id="c_fix" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"><i>%</i></span></label>
-        <label for="c_fee"><span lang="en-IN">Service price</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_fee"><span lang="en-IN">Package price</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
         <label for="c_conv"><span lang="en-IN">Current conversion rate (optional)</span><span class="unit"><input id="c_conv" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
         <label for="c_lift"><span lang="en-IN">Conversion gain (points)</span><span class="unit"><input id="c_lift" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><i>pt</i></span></label>
         <label for="c_margin" class="wide"><span lang="en-IN">Profit margin on extra sales</span><span class="unit"><input id="c_margin" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
@@ -365,12 +365,13 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
           <div><span><span lang="en-IN">Returns prevented per year</span></span><span id="r_prev">0</span></div>
           <div><span><span lang="en-IN">Profit from extra sales</span></span><span id="r_growth">$0</span></div>
           <div><span><span lang="en-IN">Payback period</span></span><span id="r_pay">–</span></div>
-          <div><span><span lang="en-IN">Returns to prevent to break even</span></span><span id="r_be">0</span></div>
+          <div><span><span lang="en-IN">Returns it must prevent to pay for itself</span></span><span id="r_be">0</span></div>
         </div>
         <small><span lang="en-IN">Example numbers: a seller of 10,000 units a year at $100. Replace them with yours. Results are estimates, not a guarantee.</span></small>
       </div>
     </div>
-    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="en-IN">Service price</span></th><th><span lang="en-IN">Returns to prevent to break even</span></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="en-IN">Package price</span></th><th><span lang="en-IN">Returns it must prevent to pay for itself</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="mute" style="font-size:14px;margin-top:8px"><span lang="en-IN">Each row divides the package price by the cost per return entered above (the example uses $45 per return). Change that figure and the table updates.</span></p>
   </div>
 </section>
 
@@ -551,7 +552,7 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' months'):(zhL?'无法回本':'No payback');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=plans.map(q=>q[2]).map((p,i)=>`<tr><td><span lang="en-IN">${plans[i][1]}</span> · ${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
 document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});

@@ -351,7 +351,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <label for="c_docsup"><span lang="vi">Tỷ lệ yêu cầu liên quan đến hướng dẫn</span><span class="unit"><input id="c_docsup" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
         <label for="c_supcost"><span lang="vi">Chi phí mỗi yêu cầu hỗ trợ</span><span class="unit"><input id="c_supcost" type="number" min="0" step="0.5" value="5" inputmode="decimal"><i>$</i></span></label>
         <label for="c_fix"><span lang="vi">Tỷ lệ lỗi hướng dẫn được khắc phục</span><span class="unit"><input id="c_fix" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"><i>%</i></span></label>
-        <label for="c_fee"><span lang="vi">Phí dịch vụ</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_fee"><span lang="vi">Giá gói</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
         <label for="c_conv"><span lang="vi">Tỷ lệ chuyển đổi hiện tại (không bắt buộc)</span><span class="unit"><input id="c_conv" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
         <label for="c_lift"><span lang="vi">Mức tăng chuyển đổi (điểm %)</span><span class="unit"><input id="c_lift" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><i>pt</i></span></label>
         <label for="c_margin" class="wide"><span lang="vi">Biên lợi nhuận trên doanh số tăng thêm</span><span class="unit"><input id="c_margin" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
@@ -365,12 +365,13 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
           <div><span><span lang="vi">Số đơn trả hàng tránh được mỗi năm</span></span><span id="r_prev">0</span></div>
           <div><span><span lang="vi">Lợi nhuận từ doanh số tăng thêm</span></span><span id="r_growth">$0</span></div>
           <div><span><span lang="vi">Thời gian hoàn vốn</span></span><span id="r_pay">–</span></div>
-          <div><span><span lang="vi">Số đơn trả hàng cần tránh để hòa vốn</span></span><span id="r_be">0</span></div>
+          <div><span><span lang="vi">Số đơn trả hàng cần tránh để bù lại chi phí gói</span></span><span id="r_be">0</span></div>
         </div>
         <small><span lang="vi">Số liệu mẫu: một người bán 10.000 sản phẩm mỗi năm với giá 100 USD. Hãy thay bằng số liệu của bạn. Kết quả chỉ là ước tính, không phải cam kết.</span></small>
       </div>
     </div>
-    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="vi">Phí dịch vụ</span></th><th><span lang="vi">Số đơn trả hàng cần tránh để hòa vốn</span></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="vi">Giá gói</span></th><th><span lang="vi">Số đơn trả hàng cần tránh để bù lại chi phí gói</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="mute" style="font-size:14px;margin-top:8px"><span lang="vi">Mỗi dòng là giá gói chia cho chi phí mỗi đơn trả hàng nhập ở trên (ví dụ dùng 45 USD mỗi đơn). Thay đổi con số đó, bảng sẽ tự cập nhật.</span></p>
   </div>
 </section>
 
@@ -551,7 +552,7 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' tháng'):(zhL?'无法回本':'Không hoàn vốn');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=plans.map(q=>q[2]).map((p,i)=>`<tr><td><span lang="vi">${plans[i][1]}</span> · ${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
 document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});

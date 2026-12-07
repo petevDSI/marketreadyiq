@@ -351,7 +351,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <label for="c_docsup"><span lang="zh">与说明书相关的咨询占比</span><span lang="en">Share of contacts about instructions</span><span class="unit"><input id="c_docsup" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
         <label for="c_supcost"><span lang="zh">每次咨询成本</span><span lang="en">Cost per support contact</span><span class="unit"><input id="c_supcost" type="number" min="0" step="0.5" value="5" inputmode="decimal"><i>$</i></span></label>
         <label for="c_fix"><span lang="zh">预计可避免的说明书问题比例</span><span lang="en">Share of instruction problems fixed</span><span class="unit"><input id="c_fix" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"><i>%</i></span></label>
-        <label for="c_fee"><span lang="zh">服务费用</span><span lang="en">Service price</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_fee"><span lang="zh">套餐价格</span><span lang="en">Package price</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
         <label for="c_conv"><span lang="zh">当前转化率（可选）</span><span lang="en">Current conversion rate (optional)</span><span class="unit"><input id="c_conv" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
         <label for="c_lift"><span lang="zh">转化率提升（百分点）</span><span lang="en">Conversion gain (points)</span><span class="unit"><input id="c_lift" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><i>pt</i></span></label>
         <label for="c_margin" class="wide"><span lang="zh">新增销售的利润率</span><span lang="en">Profit margin on extra sales</span><span class="unit"><input id="c_margin" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
@@ -365,12 +365,13 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
           <div><span><span lang="zh">每年避免的退货</span><span lang="en">Returns prevented per year</span></span><span id="r_prev">0</span></div>
           <div><span><span lang="zh">新增销售带来的利润</span><span lang="en">Profit from extra sales</span></span><span id="r_growth">$0</span></div>
           <div><span><span lang="zh">回本周期</span><span lang="en">Payback period</span></span><span id="r_pay">–</span></div>
-          <div><span><span lang="zh">回本所需避免的退货次数</span><span lang="en">Returns to prevent to break even</span></span><span id="r_be">0</span></div>
+          <div><span><span lang="zh">需避免多少次退货才能回本</span><span lang="en">Returns it must prevent to pay for itself</span></span><span id="r_be">0</span></div>
         </div>
         <small><span lang="zh">示例数据：年销量 1 万件、售价 100 美元的卖家。请替换为您的数据。结果仅为估算，不构成保证。</span><span lang="en">Example numbers: a seller of 10,000 units a year at $100. Replace them with yours. Results are estimates, not a guarantee.</span></small>
       </div>
     </div>
-    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="zh">服务费用</span><span lang="en">Service price</span></th><th><span lang="zh">回本所需避免的退货</span><span lang="en">Returns to prevent to break even</span></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="zh">套餐价格</span><span lang="en">Package price</span></th><th><span lang="zh">需避免多少次退货才能回本</span><span lang="en">Returns it must prevent to pay for itself</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="mute" style="font-size:14px;margin-top:8px"><span lang="zh">每一行为套餐价格除以上方填写的每次退货损失（示例为每次退货 45 美元）。修改该数字，表格会随之更新。</span><span lang="en">Each row divides the package price by the cost per return entered above (the example uses $45 per return). Change that figure and the table updates.</span></p>
   </div>
 </section>
 
@@ -551,7 +552,7 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' months'):(zhL?'无法回本':'No payback');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=plans.map(q=>q[2]).map((p,i)=>`<tr><td><span lang="zh">${plans[i][0]}</span><span lang="en">${plans[i][1]}</span> · ${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
 document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
