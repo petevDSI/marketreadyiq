@@ -11,6 +11,7 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 | `vi/`, `zh-tw/`, `es-mx/`, `en-in/`, `tr/`, `th/` | Market homepages for Vietnam, Taiwan, Mexico, India (English), Türkiye and Thailand. Homepage only: their menu links open the English subpages |
 | `favicon.svg` | Browser tab icon |
 | `sitemap.xml`, `robots.txt` | `sitemap.xml` is rebuilt by `tools/seo.py` from every page's hreflang links (the build stops if any link is one-way or broken). `robots.txt` lets all search engines and AI search crawlers (OAI-SearchBot, PerplexityBot) read every page |
+| `samples/*.pdf`, `<language>/samples/` | Sample deliverable PDFs (invented products) and the page that lists them, built from `tools/samples.html`; market translations in `tools/i18n/pages/<language>.json`. The PDF generators live in the project files folder `marketreadyiq-samples/source/` |
 | `<language>/terms/`, `/privacy/`, `/cookies/` | Legal pages for each language (built by `tools/legal.py`; each Privacy Policy has its country's section, the English one has all) |
 | `api/inquiry.js` | Form handler: saves to Supabase, emails you via Resend |
 | `vercel.json`, `package.json` | Vercel settings |
