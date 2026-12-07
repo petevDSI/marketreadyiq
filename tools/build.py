@@ -2,9 +2,9 @@
 # Builds /zh-cn/ and /en/ home pages plus /zh-cn/about/ and /en/about/.
 import re,sys,os
 src=open(sys.argv[1]).read();out=sys.argv[2]
-about=open(os.path.join(os.path.dirname(sys.argv[1]),'about.html')).read()
-L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明书与美国市场产品资料',DESC='为中国制造商提供英文说明书、包装文案、销售资料和品牌命名服务，人工审核，助您进入美国市场。',SEAL='#C8102E',ATITLE='关于我们｜MarketReadyIQ',ADESC='MarketReadyIQ 创始人沃彼德（Pete Volk）：约二十五年美国制造设备销售经验。'),
-   'en':dict(PATH='en',HTMLLANG='en-US',TITLE='MarketReadyIQ | US-market product documentation',DESC='English manuals, packaging copy, sales sheets and brand naming for Chinese manufacturers selling in the US. Human-reviewed.',SEAL='#C8A76A',ATITLE='About | MarketReadyIQ',ADESC='MarketReadyIQ founder Pete Volk (沃彼德): about 25 years selling manufactured equipment to US buyers.')}
+T=os.path.dirname(sys.argv[1])
+L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明书与美国市场产品资料',DESC='为中国制造商提供英文说明书、包装文案、销售资料和品牌命名服务，人工审核，助您进入美国市场。',SEAL='#C8102E',ATITLE='关于我们｜MarketReadyIQ',ADESC='MarketReadyIQ 创始人沃彼德（Pete Volk）：约二十五年美国制造设备销售经验。',ETITLE='说明书翻译修正案例｜MarketReadyIQ',EDESC='六份真实产品说明的翻译问题分析，以及符合美国市场的改写示例。'),
+   'en':dict(PATH='en',HTMLLANG='en-US',TITLE='MarketReadyIQ | US-market product documentation',DESC='English manuals, packaging copy, sales sheets and brand naming for Chinese manufacturers selling in the US. Human-reviewed.',SEAL='#C8A76A',ATITLE='About | MarketReadyIQ',ADESC='MarketReadyIQ founder Pete Volk (沃彼德): about 25 years selling manufactured equipment to US buyers.',ETITLE='Instruction rewrites: before and after | MarketReadyIQ',EDESC='Six real product instruction sheets, what went wrong in translation, and how we would rewrite them for US buyers.')}
 def page(lang,v,s,sub):
     other='en' if lang=='zh' else 'zh'
     for k,val in v.items(): s=s.replace('{{%s}}'%k,val)
@@ -17,10 +17,12 @@ def page(lang,v,s,sub):
     open(d+'index.html','w').write(s)
 for lang,v in L.items():
     page(lang,v,src,'')
-    # About page: same header/footer, About content in <main>, no page script.
-    a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+about+m.group(2),src,flags=re.S)
-    a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
-    a=a.replace('<title>{{TITLE}}</title>','<title>{{ATITLE}}</title>').replace('content="{{DESC}}"','content="{{ADESC}}"')
-    a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/about/"')
-    a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1about/"',a)
-    page(lang,v,a,'about/')
+    # Subpages: same header/footer, own content in <main>, no page script.
+    for sub,fn,tk,dk in (('about/','about.html','ATITLE','ADESC'),('examples/','examples.html','ETITLE','EDESC')):
+        body=open(os.path.join(T,fn)).read()
+        a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+body+m.group(2),src,flags=re.S)
+        a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
+        a=a.replace('<title>{{TITLE}}</title>','<title>{{%s}}</title>'%tk).replace('content="{{DESC}}"','content="{{%s}}"'%dk)
+        a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/%s"'%sub)
+        a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)
+        page(lang,v,a,sub)
