@@ -51,6 +51,7 @@ def build(name):
     finish(L, s, '')
     if hasattr(L, 'ABOUT'): build_about(L)
     if loadfaq(name): build_faq(L, loadfaq(name))
+    build_pages(L)
 
 def finish(L, s, sub):
     """Language, links, menu, fonts and file output shared by the homepage and the About page."""
@@ -63,6 +64,7 @@ def finish(L, s, sub):
     s = s.replace('class="logo" href="/en/"', 'class="logo" href="/%s/"' % path).replace('href="/en/#', 'href="/%s/#' % path)
     if hasattr(L, 'ABOUT'): s = re.sub(r'href="/en/about/"(?! hreflang)', 'href="/%s/about/"' % path, s)  # menu and footer, not the language menu
     s = re.sub(r'href="/en/(terms|privacy|cookies)/"(?! hreflang)', lambda m: 'href="/%s/%s/"' % (path, m.group(1)), s)  # footer and form links
+    s = re.sub(r'href="/en/((?:examples|reviews|articles)/[^"]*)"(?! hreflang)', r'href="/%s/\1"' % path, s)
     F = loadfaq(path)
     if F:  # this language's FAQ page: footer and pricing-note links and their labels
         s = re.sub(r'href="/en/faq/"(?! hreflang)', 'href="/%s/faq/"' % path, s)
@@ -200,5 +202,60 @@ def build_faq(L, F):
     qa = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in F['qa']]
     s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': qa}, ensure_ascii=False) + '</script>\n</head>', 1)
     finish(L, s, 'faq/')
+
+# Examples, Reviews and Articles: each English page's text segments, swapped for this language's translations.
+# Translations: tools/i18n/pages/<path>.json, {English segment: translation}. A segment is the inner HTML of a
+# <span lang="en">/<b lang="en"> (Examples, Reviews) or of an h1/h2/p/li (Articles), plus "ALT|<alt text>",
+# "Q|<quoted review>" (translation goes under the quote), the <title> and the meta description.
+# A translation of a lone link may be the link text only; the link is kept around it.
+import glob as _glob, html as _html
+def page_subs():
+    return ['examples/', 'reviews/', 'articles/'] + ['articles/%s/' % os.path.basename(os.path.dirname(f)) for f in sorted(_glob.glob(os.path.join(out, 'en', 'articles', '*', 'index.html')))]
+
+def segments(s, sub):
+    m = re.search(r'<main id="top">(.*?)</main>', s, re.S).group(1)
+    L = [re.search(r'<title>(.*?)</title>', s).group(1), _html.unescape(re.search(r'<meta name="description" content="(.*?)"', s).group(1))]
+    if sub.startswith('articles/'):
+        found = [x[1].strip() for x in re.findall(r'<(h1|h2|p|li)(?: class="[^"]*")?(?: style="[^"]*")?>(.*?)</\1>', m, re.S)]
+    else:
+        found = [x[1] for x in re.findall(r'<(span|b) lang="en">(.*?)</\1>', m, re.S)] + ['Q|' + q for q in re.findall(r'<blockquote>(.*?)<small>', m, re.S)]
+    found += ['ALT|' + _html.unescape(a) for a in re.findall(r'alt="([^"]+)"', m)]
+    for x in found:
+        if x and x not in L: L.append(x)
+    return L
+
+def tr_seg(en, t):
+    a = re.fullmatch(r'(<a [^>]*>)(.*?)(</a>)(.*)', en, re.S)
+    if a and '<a ' not in t: return a.group(1) + t + a.group(3) + a.group(4)
+    return t
+
+def build_pages(L):
+    f = os.path.join(HERE, 'i18n', 'pages', L.PATH + '.json')
+    D = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
+    for sub in page_subs():
+        s = open(os.path.join(out, 'en', sub, 'index.html'), encoding='utf-8').read()
+        segs = segments(s, sub)
+        if D is not None:
+            missing = [x for x in segs if x not in D]
+            assert not missing, (L.PATH, sub, missing[:3])
+            title, desc = D[segs[0]], D[segs[1]]
+            s = re.sub(r'<title>[^<]*</title>', lambda m: '<title>%s</title>' % title, s, count=1)
+            s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m.group(1) + esc_attr(desc) + '"', s)
+            s = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + esc_attr(title) + '"', s, count=1)
+            h0 = s.index('<main id="top">'); h1 = s.index('</main>')
+            body = s[h0:h1]
+            for x in sorted(segs[1:], key=len, reverse=True):
+                t = D[x]
+                if x.startswith('ALT|'):
+                    body = body.replace('alt="%s"' % esc_attr(_html.escape(x[4:], quote=False)), 'alt="%s"' % esc_attr(t))
+                elif x.startswith('Q|'):
+                    body = body.replace('<blockquote>%s<small></small>' % x[2:], '<blockquote>%s<small><span lang="en">%s</span></small>' % (x[2:], t))
+                else:
+                    body = body.replace('>' + x + '<', '>' + tr_seg(x, t) + '<')
+            s = s[:h0] + body + s[h1:]
+        for k in sorted(L.T, key=len, reverse=True):  # header and footer labels
+            for a, b, e in (('>', '<', lambda x: x), ('"', '"', esc_attr)):
+                s = s.replace(a + k + b, a + e(L.T[k]) + b)
+        finish(L, s, sub)
 
 for n in (sys.argv[2:] or LANGS): build(n)

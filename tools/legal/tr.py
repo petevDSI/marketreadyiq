@@ -14,7 +14,7 @@ sections=[
  'MarketReadyIQ, {ENTITY} ({ADDRESS}) tarafından işletilmektedir (“MarketReadyIQ” veya “biz”). Bize <a href="mailto:{EMAIL}">{EMAIL}</a> adresinden ulaşabilirsiniz.',
  'Hizmetlerimiz işletmelere yöneliktir: üreticiler, ihracatçılar, ithalatçılar ve markalar. Siteyi veya hizmetlerimizi bir şirket adına kullanıyorsanız, o şirket adına hareket etmeye yetkili olduğunuzu onaylarsınız.']),
 ('Hizmetlerimiz', [
- 'ABD\'de satılacak ürünler için kullanım kılavuzu, ambalaj metni, satış broşürü, pazaryeri ilanı, marka ve ürün adı ile ilgili ürün içeriklerini yazar, yeniden yazar ve çeviririz. Site bu hizmetleri ve pilot fiyatlarımızı açıklar.',
+ 'ABD\'de satılacak ürünler için kullanım kılavuzu, ambalaj metni, satış broşürü, pazaryeri ilanı, marka ve ürün adı ile ilgili ürün içeriklerini yazar, yeniden yazar ve çeviririz. Site bu hizmetleri ve fiyatlarımızı açıklar.',
  'Her ücretli proje; kapsamı, fiyatı, teslim tarihini ve düzeltme sayısını belirten yazılı bir teklif veya siparişle tanımlanır. Teklif ile bu şartlar farklıysa, o proje için teklif geçerlidir.']),
 ('Ücretsiz ürün değerlendirmesi', [
  'Ücretsiz değerlendirme, bir ürünün mevcut içeriklerinin kısa yazılı incelemesidir. Yalnızca bilgi amaçlıdır, satın alma yükümlülüğü doğurmaz ve ürününüze uygulanan her sayfanın veya her kuralın tam incelemesi değildir.']),

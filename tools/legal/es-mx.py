@@ -14,7 +14,7 @@ sections=[
  'MarketReadyIQ es operado por {ENTITY}, {ADDRESS} (“MarketReadyIQ” o “nosotros”). Puedes escribirnos a <a href="mailto:{EMAIL}">{EMAIL}</a>.',
  'Nuestros servicios son para empresas: fabricantes, exportadores, importadores y marcas. Si usas el sitio o nuestros servicios en nombre de una empresa, confirmas que puedes actuar por ella.']),
 ('Nuestros servicios', [
- 'Redactamos, reescribimos y traducimos instructivos, textos de empaque, fichas de venta, publicaciones para marketplaces, nombres de marca y de producto, y materiales relacionados para vender en Estados Unidos. El sitio describe estos servicios y nuestros precios piloto.',
+ 'Redactamos, reescribimos y traducimos instructivos, textos de empaque, fichas de venta, publicaciones para marketplaces, nombres de marca y de producto, y materiales relacionados para vender en Estados Unidos. El sitio describe estos servicios y nuestros precios.',
  'Cada proyecto pagado se define en una cotización u orden por escrito con alcance, precio, fecha de entrega y número de revisiones. Si la cotización y estos términos difieren, para ese proyecto prevalece la cotización.']),
 ('Evaluación gratuita de producto', [
  'La evaluación gratuita es una revisión breve y por escrito de los materiales actuales de un producto. Es solo informativa, no te obliga a comprar y no es una revisión completa de cada página ni de todas las reglas que aplican a tu producto.']),

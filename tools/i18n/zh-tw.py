@@ -81,7 +81,7 @@ T = {
 "Specifications, safety warnings and certifications come only from information you supply and approve. We never invent them.": "規格、安全警示和認證資訊，只採用您提供並確認的資料，絕不憑空編寫。",
 "Clear package pricing": "透明的套裝價格",
 "Priced per product in US dollars, invoiced.": "每項產品以美元計價，開立發票。",
-"Pilot pricing. Page counts, illustrations and revision limits are confirmed in each quote.": "試行價格。頁數、插圖數量和修改次數，以每份報價為準。",
+"Page counts, illustrations and revision limits are confirmed in each quote.": "頁數、插圖數量和修改次數，以每份報價為準。",
 "Categories we take now": "目前承接的品類",
 "Not accepted yet": "暫不承接",
 "Request your free product audit": "申請免費產品評估",

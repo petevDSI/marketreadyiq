@@ -15,7 +15,7 @@ F = dict(
         ['Market Ready (recommended)', 'Full English manual, quick-start page, packaging copy, product description, sales sheet', '5 business days once we have all your facts', '3 rounds'],
         ['Private Label Launch', 'Naming concepts, visual identity starter, packaging concept, product documentation, marketplace content', '10 business days once we have all your facts', '5 rounds'],
     ],
-    pk_note='Pilot pricing. Page counts and illustrations are confirmed in each quote. Final files are print-ready PDF plus editable files.',
+    pk_note='Page counts and illustrations are confirmed in each quote. Final files are print-ready PDF plus editable files.',
     acc_h='Products we accept', acc_now='Accepted now',
     acc=['Home organization', 'Furniture and commercial furniture', 'Garage storage', 'Outdoor and garden products', 'Pet accessories', 'Small appliances and electronics, with specialist review'],
     no_h='Not accepted yet', no=['Medical devices', 'Children’s products'],

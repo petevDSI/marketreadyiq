@@ -3,12 +3,12 @@
 import re,sys,os
 src=open(sys.argv[1]).read();out=sys.argv[2]
 T=os.path.dirname(sys.argv[1])
-L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明书与美国市场产品资料',DESC='为中国制造商提供英文说明书、包装文案、销售资料和品牌命名服务，人工审核，助您进入美国市场。',SEAL='#C8102E',ATITLE='关于我们｜MarketReadyIQ',ADESC='MarketReadyIQ 创始人沃彼德（Pete Volk）：约二十五年美国制造设备销售经验。',ETITLE='说明书翻译修正案例｜MarketReadyIQ',EDESC='六份真实产品说明的翻译问题分析，以及符合美国市场的改写示例。',RTITLE='美国买家怎么评价说明书｜MarketReadyIQ',RDESC='美国亚马逊买家对说明书的真实评价，以及对应的改进方法。',FTITLE='服务范围、价格与常见问题｜MarketReadyIQ',FDESC='英文说明书改写的价格、交付周期、承接产品、所需资料和审核流程。产品基础包 199 美元，市场就绪包 499 美元。'),
-   'en':dict(PATH='en',HTMLLANG='en-US',TITLE='MarketReadyIQ | Clear English instructions for manufacturers selling to the US',DESC='Clear English instructions, packaging copy, sales sheets and product materials for manufacturers and importers selling to the United States. Human-reviewed.',SEAL='#C8A76A',ATITLE='About | MarketReadyIQ',ADESC='MarketReadyIQ founder Pete Volk (沃彼德): about 25 years selling manufactured equipment to US buyers.',ETITLE='Instruction rewrites: before and after | MarketReadyIQ',EDESC='Six real product instruction sheets, what went wrong in translation, and how we would rewrite them for US buyers.',RTITLE='What US buyers say about instructions | MarketReadyIQ',RDESC='Real Amazon review headlines about product instructions, and how to fix each problem.',FTITLE='Scope, pricing and FAQ | MarketReadyIQ',FDESC='What an English manual rewrite costs, turnaround, products accepted, what we need from you and how every page is checked. From $199 per product.')}
+L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明书与美国市场产品资料',DESC='为中国制造商提供英文说明书、包装文案、销售资料和品牌命名服务，人工审核，助您进入美国市场。',SEAL='#C8102E',ATITLE='关于我们｜MarketReadyIQ',ADESC='MarketReadyIQ 创始人沃彼德（Pete Volk）：约二十五年美国制造设备销售经验。',ETITLE='说明书翻译修正案例｜MarketReadyIQ',EDESC='七份真实产品说明的翻译问题分析，以及符合美国市场的改写示例。',RTITLE='美国买家怎么评价说明书｜MarketReadyIQ',RDESC='美国亚马逊买家对说明书的真实评价，以及对应的改进方法。',FTITLE='服务范围、价格与常见问题｜MarketReadyIQ',FDESC='英文说明书改写的价格、交付周期、承接产品、所需资料和审核流程。产品基础包 199 美元，市场就绪包 499 美元。'),
+   'en':dict(PATH='en',HTMLLANG='en-US',TITLE='MarketReadyIQ | Clear English instructions for manufacturers selling to the US',DESC='Clear English instructions, packaging copy, sales sheets and product materials for manufacturers and importers selling to the United States. Human-reviewed.',SEAL='#C8A76A',ATITLE='About | MarketReadyIQ',ADESC='MarketReadyIQ founder Pete Volk (沃彼德): about 25 years selling manufactured equipment to US buyers.',ETITLE='Instruction rewrites: before and after | MarketReadyIQ',EDESC='Seven real product instruction sheets, what went wrong in translation, and how we would rewrite them for US buyers.',RTITLE='What US buyers say about instructions | MarketReadyIQ',RDESC='Real Amazon review headlines about product instructions, and how to fix each problem.',FTITLE='Scope, pricing and FAQ | MarketReadyIQ',FDESC='What an English manual rewrite costs, turnaround, products accepted, what we need from you and how every page is checked. From $199 per product.')}
 def page(lang,v,s,sub):
     other='en' if lang=='zh' else 'zh'
     for k,val in v.items(): s=s.replace('{{%s}}'%k,val)
-    s=s.replace('{{SUB}}',sub).replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '').replace('{{MSUB}}',sub if sub in ('about/','faq/') else '').replace('{{LANGNAME}}','简体中文' if lang=='zh' else 'English')
+    s=s.replace('{{SUB}}',sub).replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '').replace('{{MSUB}}',sub).replace('{{LANGNAME}}','简体中文' if lang=='zh' else 'English')
     s=re.sub(r'<span lang="%s">[^<]*(?:<(?:br|img [^>]*)>[^<]*)*</span>'%other,'',s)
     s=re.sub(r'<b lang="%s">[^<]*</b>'%other,'',s)
     assert 'lang="%s"'%other not in s.replace('hreflang',''),lang
@@ -22,8 +22,6 @@ ARTS=AR.load(T)
 def subpage(lang,v,sub,body,title,desc):
     a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+body+m.group(2),src,flags=re.S)
     a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
-    if sub not in ('about/','faq/'):  # market sites have a homepage, an About page and a FAQ page only
-        a=re.sub(r'<link rel="alternate" hreflang="(?:vi|zh-TW|es-MX|en-IN|tr|th)"[^>]*>\n','',a)
     a=a.replace('<title>{{TITLE}}</title>','<title>{{XT}}</title>').replace('content="{{DESC}}"','content="{{XD}}"').replace('content="{{TITLE}}"','content="{{XT}}"')
     a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/%s"'%sub)
     a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|vi|zh-tw|es-mx|en-in|tr|th|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)

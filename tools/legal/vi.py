@@ -14,7 +14,7 @@ sections=[
  'MarketReadyIQ do {ENTITY} vận hành, địa chỉ {ADDRESS} (“MarketReadyIQ” hoặc “chúng tôi”). Liên hệ: <a href="mailto:{EMAIL}">{EMAIL}</a>.',
  'Dịch vụ của chúng tôi dành cho doanh nghiệp: nhà sản xuất, nhà xuất khẩu, nhà nhập khẩu và chủ thương hiệu. Khi sử dụng trang web hoặc dịch vụ thay mặt một công ty, bạn xác nhận mình có quyền đại diện cho công ty đó.']),
 ('Dịch vụ của chúng tôi', [
- 'Chúng tôi viết, viết lại và dịch hướng dẫn sử dụng, nội dung bao bì, tờ giới thiệu bán hàng, nội dung trên sàn thương mại điện tử, tên thương hiệu, tên sản phẩm và các tài liệu sản phẩm liên quan để bán tại Hoa Kỳ. Trang web mô tả các dịch vụ này và giá thí điểm.',
+ 'Chúng tôi viết, viết lại và dịch hướng dẫn sử dụng, nội dung bao bì, tờ giới thiệu bán hàng, nội dung trên sàn thương mại điện tử, tên thương hiệu, tên sản phẩm và các tài liệu sản phẩm liên quan để bán tại Hoa Kỳ. Trang web mô tả các dịch vụ này và giá.',
  'Mỗi dự án có trả phí được xác định trong báo giá hoặc đơn đặt hàng bằng văn bản, ghi rõ phạm vi, giá, ngày giao và số lần chỉnh sửa. Nếu báo giá khác với các điều khoản này, báo giá được ưu tiên áp dụng cho dự án đó.']),
 ('Đánh giá sản phẩm miễn phí', [
  'Đánh giá miễn phí là một nhận xét ngắn bằng văn bản về tài liệu hiện có của một sản phẩm. Đánh giá chỉ mang tính tham khảo, không ràng buộc bạn phải mua dịch vụ, và không phải là việc rà soát toàn bộ mọi trang hay mọi quy định áp dụng cho sản phẩm.']),
