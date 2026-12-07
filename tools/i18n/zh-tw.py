@@ -9,6 +9,8 @@ T = {
 "Business case": "效益分析",
 "ROI calculator": "投資報酬試算",
 "Services": "服務項目",
+"Samples": "交付樣本",
+"See a sample of each package": "查看每個方案的樣本",
 "Pricing": "價格",
 "Examples": "改寫案例",
 "Buyer reviews": "買家評價",

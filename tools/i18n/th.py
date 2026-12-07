@@ -9,6 +9,8 @@ T = {
 "Business case": "ความคุ้มค่า",
 "ROI calculator": "คำนวณผลตอบแทน",
 "Services": "บริการ",
+"Samples": "ตัวอย่างงาน",
+"See a sample of each package": "ดูตัวอย่างของแต่ละแพ็กเกจ",
 "Pricing": "ราคา",
 "Examples": "ตัวอย่าง",
 "Buyer reviews": "รีวิวจากผู้ซื้อ",

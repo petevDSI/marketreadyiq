@@ -64,7 +64,7 @@ def finish(L, s, sub):
     s = s.replace('class="logo" href="/en/"', 'class="logo" href="/%s/"' % path).replace('href="/en/#', 'href="/%s/#' % path)
     if hasattr(L, 'ABOUT'): s = re.sub(r'href="/en/about/"(?! hreflang)', 'href="/%s/about/"' % path, s)  # menu and footer, not the language menu
     s = re.sub(r'href="/en/(terms|privacy|cookies)/"(?! hreflang)', lambda m: 'href="/%s/%s/"' % (path, m.group(1)), s)  # footer and form links
-    s = re.sub(r'href="/en/((?:examples|reviews|articles)/[^"]*)"(?! hreflang)', r'href="/%s/\1"' % path, s)
+    s = re.sub(r'href="/en/((?:examples|reviews|samples|articles)/[^"]*)"(?! hreflang)', r'href="/%s/\1"' % path, s)
     F = loadfaq(path)
     if F:  # this language's FAQ page: footer and pricing-note links and their labels
         s = re.sub(r'href="/en/faq/"(?! hreflang)', 'href="/%s/faq/"' % path, s)
@@ -203,14 +203,14 @@ def build_faq(L, F):
     s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': qa}, ensure_ascii=False) + '</script>\n</head>', 1)
     finish(L, s, 'faq/')
 
-# Examples, Reviews and Articles: each English page's text segments, swapped for this language's translations.
+# Examples, Reviews, Samples and Articles: each English page's text segments, swapped for this language's translations.
 # Translations: tools/i18n/pages/<path>.json, {English segment: translation}. A segment is the inner HTML of a
 # <span lang="en">/<b lang="en"> (Examples, Reviews) or of an h1/h2/p/li (Articles), plus "ALT|<alt text>",
 # "Q|<quoted review>" (translation goes under the quote), the <title> and the meta description.
 # A translation of a lone link may be the link text only; the link is kept around it.
 import glob as _glob, html as _html
 def page_subs():
-    return ['examples/', 'reviews/', 'articles/'] + ['articles/%s/' % os.path.basename(os.path.dirname(f)) for f in sorted(_glob.glob(os.path.join(out, 'en', 'articles', '*', 'index.html')))]
+    return ['examples/', 'reviews/', 'samples/', 'articles/'] + ['articles/%s/' % os.path.basename(os.path.dirname(f)) for f in sorted(_glob.glob(os.path.join(out, 'en', 'articles', '*', 'index.html')))]
 
 def segments(s, sub):
     m = re.search(r'<main id="top">(.*?)</main>', s, re.S).group(1)

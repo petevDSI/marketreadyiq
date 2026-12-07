@@ -6,6 +6,8 @@ T = {
 "Business case": "İş gerekçesi",
 "ROI calculator": "Getiri hesaplayıcı",
 "Services": "Hizmetler",
+"Samples": "Örnekler",
+"See a sample of each package": "Her paketin örneğini görün",
 "Pricing": "Fiyatlar",
 "Examples": "Örnekler",
 "Buyer reviews": "Alıcı yorumları",
