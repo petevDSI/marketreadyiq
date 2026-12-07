@@ -58,21 +58,19 @@ def load(tdir):
     return arts
 
 T={'zh':dict(h='文章',lead='写给中国制造商和亚马逊卖家的实用文章：说明书、包装、listing 与退货。每个数据都附有来源。',
-             back='← 全部文章',read='阅读全文',
-             review='中文版本为 AI 辅助翻译，母语审校中。如有表达不当，欢迎指正。'),
+             back='← 全部文章',read='阅读全文',),
    'en':dict(h='Articles',lead='Practical guides for Chinese manufacturers and Amazon sellers: instructions, packaging, listings and returns. Every figure links to its source.',
-             back='← All articles',read='Read the article',review='')}
+             back='← All articles',read='Read the article'
+             )}
 
 def index_body(lang,arts):
     t=T[lang]; cards=''.join(
         f'<article class="art-card"><h2><a href="/{{{{PATH}}}}/articles/{a["slug"]}/">{_inline(a[lang]["title"])}</a></h2>'
         f'<p>{_inline(a[lang]["intro"])}</p><p><a href="/{{{{PATH}}}}/articles/{a["slug"]}/">{t["read"]} →</a></p></article>' for a in arts)
-    note=f'<p class="note">{t["review"]}</p>' if t['review'] else ''
-    return f'<section class="band"><div class="wrap"><h1 class="ex-h">{t["h"]}</h1><p class="lead">{t["lead"]}</p>{note}<div class="art-list">{cards}</div></div></section>\n'
+    return f'<section class="band"><div class="wrap"><h1 class="ex-h">{t["h"]}</h1><p class="lead">{t["lead"]}</p><div class="art-list">{cards}</div></div></section>\n'
 
 def article_body(lang,a):
     t=T[lang]; x=a[lang]
-    note=f'<p class="note">{t["review"]}</p>' if t['review'] else ''
     return (f'<section class="band"><div class="wrap prose"><p><a href="/{{{{PATH}}}}/articles/">{t["back"]}</a></p>'
-            f'<h1 class="ex-h">{_inline(x["title"])}</h1>{note}<p class="lead">{_inline(x["intro"])}</p>\n{x["html"]}\n'
+            f'<h1 class="ex-h">{_inline(x["title"])}</h1><p class="lead">{_inline(x["intro"])}</p>\n{x["html"]}\n'
             f'<p style="margin-top:40px"><a href="/{{{{PATH}}}}/articles/">{t["back"]}</a></p></div></section>\n')

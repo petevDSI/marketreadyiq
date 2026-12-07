@@ -60,7 +60,5 @@ rep("  err.textContent='';ok.classList.add('on');f.reset();\n});",
 });""")
 rep('<div class="ok" id="ok" role="status"><span lang="zh">已收到（原型演示）。正式上线后，此表单会发送到您的业务邮箱。</span><span lang="en">Received (prototype demo). Once live, this form will deliver to your business inbox.</span></div>',
 '<div class="ok" id="ok" role="status"><span lang="zh">已收到，谢谢！我们会在 3 个工作日内回复。</span><span lang="en">Thank you, we received your request and will reply within 3 business days.</span></div>')
-rep('<div class="proto">','<!-- PREVIEW BANNER: delete this line after native Mandarin review --><div class="proto">')
-rep('<span lang="zh">原型预览：中文文案待母语审校，表单尚未连接。</span><span lang="en">Prototype preview: Chinese copy awaits native review; the form is not connected yet.</span>','<span lang="zh">预览版：中文文案待母语审校。</span><span lang="en">Preview: Chinese copy awaits native review.</span>')
 s=s.replace('<form id="f" novalidate>','<form id="f" novalidate method="post">')
 open(sys.argv[2],'w').write(s)
