@@ -1,15 +1,25 @@
+# Usage, from the repo root: python3 tools/build.py tools/src.html .
+# Builds /zh-cn/ and /en/ home pages plus /zh-cn/about/ and /en/about/.
 import re,sys,os
 src=open(sys.argv[1]).read();out=sys.argv[2]
-L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明书与美国市场产品资料',DESC='为中国制造商提供英文说明书、包装文案、销售资料和品牌命名服务，人工审核，助您进入美国市场。',SEAL='#C8102E'),
-   'en':dict(PATH='en',HTMLLANG='en-US',TITLE='MarketReadyIQ | US-market product documentation',DESC='English manuals, packaging copy, sales sheets and brand naming for Chinese manufacturers selling in the US. Human-reviewed.',SEAL='#C8A76A')}
-for lang,v in L.items():
+about=open(os.path.join(os.path.dirname(sys.argv[1]),'about.html')).read()
+L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明书与美国市场产品资料',DESC='为中国制造商提供英文说明书、包装文案、销售资料和品牌命名服务，人工审核，助您进入美国市场。',SEAL='#C8102E',ATITLE='关于我们｜MarketReadyIQ',ADESC='MarketReadyIQ 创始人沃彼德（Pete Volk）：约二十五年美国制造设备销售经验。'),
+   'en':dict(PATH='en',HTMLLANG='en-US',TITLE='MarketReadyIQ | US-market product documentation',DESC='English manuals, packaging copy, sales sheets and brand naming for Chinese manufacturers selling in the US. Human-reviewed.',SEAL='#C8A76A',ATITLE='About | MarketReadyIQ',ADESC='MarketReadyIQ founder Pete Volk (沃彼德): about 25 years selling manufactured equipment to US buyers.')}
+def page(lang,v,s,sub):
     other='en' if lang=='zh' else 'zh'
-    s=src
     for k,val in v.items(): s=s.replace('{{%s}}'%k,val)
-    s=s.replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '')
+    s=s.replace('{{SUB}}',sub).replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '')
     s=re.sub(r'<span lang="%s">[^<]*(?:<br>[^<]*)*</span>'%other,'',s)
     s=re.sub(r'<b lang="%s">[^<]*</b>'%other,'',s)
     assert 'lang="%s"'%other not in s.replace('hreflang',''),lang
-    assert '{{' not in s
-    os.makedirs(f'{out}/{v["PATH"]}',exist_ok=True)
-    open(f'{out}/{v["PATH"]}/index.html','w').write(s)
+    assert '{{' not in s, re.findall(r'\{\{\w+\}\}',s)
+    d=f'{out}/{v["PATH"]}/{sub}'; os.makedirs(d,exist_ok=True)
+    open(d+'index.html','w').write(s)
+for lang,v in L.items():
+    page(lang,v,src,'')
+    # About page: same header/footer, About content in <main>, no page script.
+    a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+about+m.group(2),src,flags=re.S)
+    a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
+    a=a.replace('<title>{{TITLE}}</title>','<title>{{ATITLE}}</title>').replace('content="{{DESC}}"','content="{{ADESC}}"')
+    a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1about/"',a)
+    page(lang,v,a,'about/')

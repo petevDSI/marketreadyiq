@@ -6,4 +6,10 @@
   <url><loc>https://marketreadyiq.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/zh-cn/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/about/"/></url>
+  <url><loc>https://marketreadyiq.com/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/about/"/></url>
 </urlset>

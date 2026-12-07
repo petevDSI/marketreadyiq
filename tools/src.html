@@ -105,6 +105,50 @@ textarea{min-height:96px;resize:vertical}
 .mail{font-size:15px;margin-top:16px;color:var(--mute)}
 footer{background:var(--navy);color:#b7c6d2;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.out{font-weight:600;color:var(--teal);font-size:clamp(16px,1.6vw,19px);margin:0 0 12px}
+html[data-lang=zh] .out{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.stat{border-top:3px solid var(--teal);padding-top:14px}
+html[data-lang=zh] .stat{border-top-color:var(--red)}
+.stat b{display:block;font-size:clamp(36px,4vw,48px);line-height:1;letter-spacing:-.02em}
+.stat p{margin:8px 0 6px;font-weight:600}
+.stat small{display:block;color:var(--mute);font-size:13px;line-height:1.45}
+.stat a{color:var(--teal);font-size:13px}
+.why2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.photo{margin:0;border-radius:14px;overflow:hidden;background:var(--soft)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.photo figcaption{font-size:13px;color:var(--mute);padding:8px 12px}
+.facts{margin:0;padding-left:20px;color:var(--mute)}
+.facts li{margin:8px 0}
+.facts a{color:var(--teal)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.inputs label{font-size:13px}
+.inputs .wide{grid-column:1/-1}
+.unit{position:relative}
+.unit input{padding-right:42px}
+.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute);font-size:14px}
+.result{background:var(--navy);color:#eef2f5;border-radius:14px;padding:24px;position:sticky;top:84px}
+.result .big{font-size:clamp(36px,4.5vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--gold);white-space:nowrap}
+.rows{display:grid;gap:10px;margin:18px 0}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #25415a;padding-bottom:8px;font-size:15px}
+.rows span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.result small{color:#b7c6d2;font-size:13px;display:block}
+.be{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.be th,.be td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.be th:first-child,.be td:first-child{text-align:left}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.about h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 12px}
+.name{font-size:20px;color:var(--teal,#167D8D);margin:0 0 20px}
+.about h2{font-size:24px;margin:28px 0 8px}
+.about p{line-height:1.75}
+.about ul{line-height:1.8;padding-left:20px}
+.review{display:inline-block;background:light-dark(#FFF4D6,#3a3020);border:1px solid var(--gold,#C8A76A);border-radius:8px;padding:6px 12px;font-size:13px;margin-bottom:20px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.why2,.calc{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:600px){.inputs{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.svc,.price{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.svc,.price,.fit,.row,.flow{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);font-size:13px}.links{display:none}.lang{margin-left:auto}}
 @media(prefers-reduced-motion:no-preference){#path{stroke-dasharray:8 10;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}}
@@ -114,19 +158,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <!-- PREVIEW BANNER: delete this line after native Mandarin review --><div class="proto"><span lang="zh">预览版：中文文案待母语审校。</span><span lang="en">Preview: Chinese copy awaits native review.</span></div>
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="#top">
+    <a class="logo" href="/{{PATH}}/">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#10283E"/><path d="M7 20V12l5 3V12l5 3V9h6v11z" fill="#167D8D"/><path d="M7 22h16" stroke="#C8A76A" stroke-width="2.5"/></svg>
       <span>MarketReady<span style="color:var(--teal)">IQ</span></span>
     </a>
     <div class="links">
-      <a href="#services"><span lang="zh">服务</span><span lang="en">Services</span></a>
-      <a href="#process"><span lang="zh">流程</span><span lang="en">Process</span></a>
-      <a href="#pricing"><span lang="zh">价格</span><span lang="en">Pricing</span></a>
-      <a href="#contact"><span lang="zh">联系我们</span><span lang="en">Contact</span></a>
+      <a href="/{{PATH}}/#why"><span lang="zh">投资回报</span><span lang="en">Business case</span></a>
+      <a href="/{{PATH}}/#roi"><span lang="zh">回报计算器</span><span lang="en">ROI calculator</span></a>
+      <a href="/{{PATH}}/#services"><span lang="zh">服务</span><span lang="en">Services</span></a>
+      <a href="/{{PATH}}/#pricing"><span lang="zh">价格</span><span lang="en">Pricing</span></a>
+      <a href="/{{PATH}}/about/"><span lang="zh">关于我们</span><span lang="en">About</span></a>
+      <a href="/{{PATH}}/#contact"><span lang="zh">联系我们</span><span lang="en">Contact</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
-      <a href="/zh-cn/" hreflang="zh-CN" {{CURZH}}>简体中文</a>
-      <a href="/en/" hreflang="en-US" {{CUREN}}>EN</a>
+      <a href="/zh-cn/{{SUB}}" hreflang="zh-CN" {{CURZH}}>简体中文</a>
+      <a href="/en/{{SUB}}" hreflang="en-US" {{CUREN}}>EN</a>
     </div>
   </nav>
 </header>
@@ -134,11 +180,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <main id="top">
 <section class="band hero">
   <div class="wrap">
-    <h1><span lang="zh">好产品，值得更好的品牌。</span><span lang="en">Great products deserve better brands.</span></h1>
-    <p class="sub"><span lang="zh">您专注制造，我们助您赢得美国市场。我们把工厂的产品资料变成美国买家看得懂、信得过的英文说明书、包装文案和销售资料。每一份都经过人工审核，并由您确认技术内容。</span><span lang="en">You focus on manufacturing. We help you succeed in the American market. We turn your factory's product information into English manuals, packaging copy and sales materials that US buyers understand and trust. Every file is human-reviewed and technically approved by you.</span></p>
+    <h1><span lang="zh">优秀的产品，值得同样出色的说明书。</span><span lang="en">Your product deserves instructions as good as its engineering.</span></h1>
+    <p class="out"><span lang="zh">减少退货，减少投诉，提升口碑，提高利润。</span><span lang="en">Fewer returns. Fewer complaints. Better reviews. Higher profits.</span></p>
+    <p class="sub"><span lang="zh">您投入了大量精力设计和制造优质产品。不要让不清晰的英文说明书影响您的销量、客户满意度和利润。我们帮助中国制造商减少不必要的退货，提升美国消费者的使用体验，并维护品牌声誉。</span><span lang="en">You've invested in designing and manufacturing a quality product. Don't let unclear English instructions cost you sales, customer satisfaction and profitability. We help Chinese manufacturers reduce avoidable returns, improve the American customer experience and protect their brand reputation.</span></p>
     <div class="cta">
       <a class="btn main" href="#contact"><span lang="zh">免费产品市场评估</span><span lang="en">Get a free product audit</span></a>
-      <a class="btn ghost" href="#pricing"><span lang="zh">查看套餐价格</span><span lang="en">See packages</span></a>
+      <a class="btn ghost" href="#roi"><span lang="zh">计算您的回报</span><span lang="en">Calculate your return</span></a>
     </div>
     <figure class="pic" style="margin-inline:0;margin-bottom:0" aria-label="Factory documents become US-ready product materials">
       <svg viewBox="0 0 1200 360" role="img" aria-hidden="true">
@@ -207,11 +254,82 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </section>
 
+<section class="band" id="why">
+  <div class="wrap">
+    <h2><span lang="zh">更好的说明书，为什么值得投资</span><span lang="en">The business case for better product instructions</span></h2>
+    <p class="lead"><span lang="zh">清晰的说明书和产品页面能减少装配错误、客服咨询和差评。以下数据均来自公开研究，并注明了测试条件。</span><span lang="en">Clear instructions and product pages reduce assembly mistakes, support calls and bad reviews. Every figure below links to its source and says what was tested.</span></p>
+    <div class="stats">
+      <div class="stat"><b>35%</b><p><span lang="zh">装配时间缩短</span><span lang="en">Faster assembly</span></p><small><span lang="zh">斯坦福大学研究（2004）：按认知原则设计的说明书与工厂原版说明书相比，装配电视柜平均用时缩短约 35%。实验室研究，30 名参与者。</span><span lang="en">Stanford study (2004): instructions designed around how people think cut average assembly time for a TV stand by about 35% versus the factory instructions. Lab study, 30 participants.</span></small><a href="https://www.tc.columbia.edu/faculty/bt2158/faculty-profile/files/esforautomatedgenerationofassemblyinstructions.pdf" rel="noopener"><span lang="zh">查看研究</span><span lang="en">Read the study</span></a></div>
+      <div class="stat"><b>30%</b><p><span lang="zh">客服来电减少</span><span lang="en">Fewer support calls</span></p><small><span lang="zh">BILT 案例（供应商发布）：一家美国品牌为一款产品提供改进的 3D 装配说明，4 个月内客服来电减少 30%，退货减少 3.7%，评分从 3.75 升至 3.95 星。</span><span lang="en">BILT case study (vendor-published): a US brand added improved 3D assembly instructions to one product. In 4 months, calls fell 30%, returns 3.7%, and the rating rose from 3.75 to 3.95 stars.</span></small><a href="https://bilt.ai/client-stories/major-national-brand-improves-star-ratings-slashes-support-costs-by-30/" rel="noopener"><span lang="zh">查看案例</span><span lang="en">Read the case study</span></a></div>
+      <div class="stat"><b>41.8%</b><p><span lang="zh">一条差评带来的购买率下降</span><span lang="en">Lower purchase odds from one negative review</span></p><small><span lang="zh">《市场营销研究杂志》（2023）：在一家英国大型电商，看到一条差评的顾客购买概率下降 41.8%，约相当于整体需求下降 8.4%。</span><span lang="en">Journal of Marketing Research (2023): at a large UK retailer, shoppers who saw one negative review were 41.8% less likely to buy, about an 8.4% drop in overall demand.</span></small><a href="https://www.unibocconi.it/en/news/even-single-negative-review-can-sink-good-product" rel="noopener"><span lang="zh">查看研究摘要</span><span lang="en">Read the summary</span></a></div>
+      <div class="stat"><b>8%</b><p><span lang="zh">销量最高提升（A+ 内容）</span><span lang="en">Sales lift, up to (A+ Content)</span></p><small><span lang="zh">亚马逊称，基础版 A+ 内容可使销量最高提升 8%，优质版最高 20%（亚马逊内部数据，非平均值）。</span><span lang="en">Amazon says Basic A+ Content can raise sales by up to 8%, and Premium A+ by up to 20% (Amazon internal data; a maximum, not an average).</span></small><a href="https://sell.amazon.com/tools/a-content" rel="noopener"><span lang="zh">查看亚马逊说明</span><span lang="en">See Amazon's page</span></a></div>
+    </div>
+    <div class="why2">
+      <figure class="photo"><img src="/img/assembly-test.jpg" alt="Test-assembling a bamboo countertop shelf while following the draft instructions" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">我们会按照说明书亲手装配产品，找出容易出错的步骤。</span><span lang="en">We assemble the product by following the instructions ourselves, to find the steps where people go wrong.</span></figcaption></figure>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:20px"><span lang="zh">退货是一笔真实的成本</span><span lang="en">Returns are a real cost</span></h3>
+        <ul class="facts">
+          <li><span lang="zh">美国零售联合会预计，2025 年美国网购商品退货率约为 19.3%（覆盖整个线上零售，不代表单一卖家）。</span><span lang="en">The US National Retail Federation estimated 19.3% of online sales would be returned in 2025 (all online retail, not a single seller's rate).</span> <a href="https://www.nrf.com/research/2025-retail-returns-landscape" rel="noopener">NRF</a></li>
+          <li><span lang="zh">亚马逊表示，其“产品生命周期支持”项目通过帮助顾客设置、使用和维修产品，已避免 640 万次退货。</span><span lang="en">Amazon reports its Product Lifecycle Support program, which helps customers set up, use and repair products, has prevented 6.4 million returns.</span> <a href="https://sustainability.aboutamazon.com/waste" rel="noopener">Amazon</a></li>
+          <li><span lang="zh">西北大学 Spiegel 研究中心发现，有 5 条评价的产品比没有评价的产品购买可能性高 270%；高价产品展示评价后转化率提升 380%。</span><span lang="en">Northwestern's Spiegel Research Center found products with five reviews were 270% more likely to be bought than products with none, and showing reviews raised conversion 380% for higher-priced items.</span> <a href="https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales" rel="noopener">Spiegel</a></li>
+        </ul>
+        <p class="note"><span lang="zh">以上研究来自不同产品和市场，结果因产品而异，不构成对您产品的保证。</span><span lang="en">These studies cover different products and markets. Results vary by product and are not a guarantee for yours.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roi" style="background:var(--soft)">
+  <div class="wrap">
+    <h2><span lang="zh">需要避免多少次退货，才能收回说明书的投入？</span><span lang="en">How many returns would you need to prevent to pay for better instructions?</span></h2>
+    <p class="lead"><span lang="zh">输入您自己的数据。计算器默认不假设任何销量增长，只计算减少退货和客服咨询带来的节省。</span><span lang="en">Enter your own numbers. The calculator assumes zero sales growth by default and counts only savings from fewer returns and support contacts.</span></p>
+    <div class="calc">
+      <form class="inputs" id="calc" onsubmit="return false">
+        <label for="c_units"><span lang="zh">每月销量（件）</span><span lang="en">Units sold per month</span><input id="c_units" type="number" min="0" step="1" value="833" inputmode="numeric"></label>
+        <label for="c_price"><span lang="zh">平均售价</span><span lang="en">Average selling price</span><span class="unit"><input id="c_price" type="number" min="0" step="0.01" value="100" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_ret"><span lang="zh">当前退货率</span><span lang="en">Current return rate</span><span class="unit"><input id="c_ret" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
+        <label for="c_docret"><span lang="zh">因说明书问题导致的退货占比</span><span lang="en">Share of returns caused by instructions</span><span class="unit"><input id="c_docret" type="number" min="0" max="100" step="1" value="20" inputmode="decimal"><i>%</i></span></label>
+        <label for="c_cost"><span lang="zh">每次退货的损失</span><span lang="en">Cost per return</span><span class="unit"><input id="c_cost" type="number" min="0" step="1" value="45" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_sup"><span lang="zh">每月客服咨询（次）</span><span lang="en">Support contacts per month</span><input id="c_sup" type="number" min="0" step="1" value="167" inputmode="numeric"></label>
+        <label for="c_docsup"><span lang="zh">与说明书相关的咨询占比</span><span lang="en">Share of contacts about instructions</span><span class="unit"><input id="c_docsup" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
+        <label for="c_supcost"><span lang="zh">每次咨询成本</span><span lang="en">Cost per support contact</span><span class="unit"><input id="c_supcost" type="number" min="0" step="0.5" value="5" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_fix"><span lang="zh">预计可避免的说明书问题比例</span><span lang="en">Share of instruction problems fixed</span><span class="unit"><input id="c_fix" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"><i>%</i></span></label>
+        <label for="c_fee"><span lang="zh">服务费用</span><span lang="en">Service price</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_conv"><span lang="zh">当前转化率（可选）</span><span lang="en">Current conversion rate (optional)</span><span class="unit"><input id="c_conv" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
+        <label for="c_lift"><span lang="zh">转化率提升（百分点）</span><span lang="en">Conversion gain (points)</span><span class="unit"><input id="c_lift" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><i>pt</i></span></label>
+        <label for="c_margin" class="wide"><span lang="zh">新增销售的利润率</span><span lang="en">Profit margin on extra sales</span><span class="unit"><input id="c_margin" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
+        <button type="button" class="btn ghost wide" id="c_reset"><span lang="zh">恢复示例数据</span><span lang="en">Reset to example</span></button>
+      </form>
+      <div class="result" aria-live="polite">
+        <small><span lang="zh">预计每年节省</span><span lang="en">Estimated annual savings</span></small>
+        <div class="big" id="r_save">$0</div>
+        <div class="rows">
+          <div><span><span lang="zh">说明书问题每年造成的损失</span><span lang="en">Annual cost of instruction problems</span></span><span id="r_cost">$0</span></div>
+          <div><span><span lang="zh">每年避免的退货</span><span lang="en">Returns prevented per year</span></span><span id="r_prev">0</span></div>
+          <div><span><span lang="zh">新增销售带来的利润</span><span lang="en">Profit from extra sales</span></span><span id="r_growth">$0</span></div>
+          <div><span><span lang="zh">回本周期</span><span lang="en">Payback period</span></span><span id="r_pay">–</span></div>
+          <div><span><span lang="zh">回本所需避免的退货次数</span><span lang="en">Returns to prevent to break even</span></span><span id="r_be">0</span></div>
+        </div>
+        <small><span lang="zh">示例数据：年销量 1 万件、售价 100 美元的卖家。请替换为您的数据。结果仅为估算，不构成保证。</span><span lang="en">Example numbers: a seller of 10,000 units a year at $100. Replace them with yours. Results are estimates, not a guarantee.</span></small>
+      </div>
+    </div>
+    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="zh">服务费用</span><span lang="en">Service price</span></th><th><span lang="zh">回本所需避免的退货</span><span lang="en">Returns to prevent to break even</span></th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
 <section class="band" id="services">
   <div class="wrap">
     <h2><span lang="zh">一个团队，完成美国市场所需的产品资料</span><span lang="en">One team for every product document the US market expects</span></h2>
     <p class="lead"><span lang="zh">从一份说明书到整条产品线，资料风格统一，事实一致。</span><span lang="en">From one manual to a full product line, with one consistent style and one set of approved facts.</span></p>
     <div class="svc" id="svc"></div>
+    <div class="gallery">
+      <figure class="photo"><img src="/img/kettle-review.jpg" alt="Marking up assembly sketches for a pour-over kettle" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">说明书：根据产品实物重写步骤和插图说明，而不是逐字翻译。</span><span lang="en">Manuals: steps and illustrations rewritten from the real product, not translated word for word.</span></figcaption></figure>
+      <figure class="photo"><img src="/img/engineer-review.jpg" alt="Reviewing an air purifier filter against an exploded-view diagram" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">技术核对：与工程师逐项确认零件、规格和警示信息。</span><span lang="en">Technical review: parts, specifications and warnings confirmed line by line with your engineers.</span></figcaption></figure>
+      <figure class="photo"><img src="/img/manual-proofreading.jpg" alt="Proofreading a printed user guide beside a humidifier" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">美式英语审校：每份资料都由以英语为母语的人员逐页审阅。</span><span lang="en">US English review: a native English speaker reads every page before delivery.</span></figcaption></figure>
+      <figure class="photo"><img src="/img/packaging-review.jpg" alt="Reviewing retail packaging for a rechargeable camping lantern" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">包装文案：包装盒上的卖点、警示和标识清楚准确。</span><span lang="en">Packaging copy: selling points, warnings and labels that are clear and accurate.</span></figcaption></figure>
+      <figure class="photo"><img src="/img/grinder-review.jpg" alt="Discussing a coffee grinder and its spec sheet" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">销售资料：为买手和零售商准备一页式产品介绍。</span><span lang="en">Sales sheets: one-page product summaries for buyers and retailers.</span></figcaption></figure>
+      <figure class="photo"><img src="/img/product-photography.jpg" alt="Product photography session for a stainless tumbler" loading="lazy" width="1200" height="675"><figcaption><span lang="zh">产品图片：真实产品，真实拍摄，不添加不存在的配件或功能。</span><span lang="en">Product images: the real product, photographed as it is, with no invented accessories or features.</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -300,7 +418,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <span>© 2026 MarketReadyIQ.com</span>
+    <span>© 2026 MarketReadyIQ.com · <a href="/{{PATH}}/about/" style="color:inherit"><span lang="zh">关于我们</span><span lang="en">About</span></a></span>
     <span><span lang="zh">服务条款 · 隐私政策（上线前补充）</span><span lang="en">Terms · Privacy (added before launch)</span></span>
   </div>
 </footer>
@@ -332,13 +450,45 @@ const plans=[
 ];
 document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="zh">推荐</span><span lang="en">Recommended</span></span>':''}<h3><span lang="zh">${p[0]}</span><span lang="en">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span style="color:var(--mute);font-size:14px"><span lang="zh">每个产品</span><span lang="en">per product</span></span><ul>${p[4].map((z,i)=>`<li><span lang="zh">${z}</span><span lang="en">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="zh">咨询此套餐</span><span lang="en">Ask about this package</span></a></div>`).join('');
 
-const yes=[['家居收纳','Home organization'],['家具','Furniture'],['车库收纳','Garage storage'],['户外用品','Outdoor'],['宠物用品','Pet accessories'],['园艺','Garden'],['商用家具','Commercial furniture']];
-const no=[['医疗器械','Medical devices'],['儿童产品','Children’s products'],['电动设备','Powered equipment']];
+const yes=[['家居收纳','Home organization'],['家具','Furniture'],['车库收纳','Garage storage'],['户外用品','Outdoor'],['宠物用品','Pet accessories'],['园艺','Garden'],['商用家具','Commercial furniture'],['小家电与电子产品（需专业审核）','Small appliances & electronics (with specialist review)']];
+const no=[['医疗器械','Medical devices'],['儿童产品','Children’s products']];
 const chip=a=>a.map(c=>`<span><span lang="zh">${c[0]}</span><span lang="en">${c[1]}</span></span>`).join('');
 document.getElementById('yes').innerHTML=chip(yes);
 document.getElementById('no').innerHTML=chip(no);
 
 const root=document.documentElement;
+{
+const ids=['units','price','ret','docret','cost','sup','docsup','supcost','fix','fee','conv','lift','margin'];
+const el=Object.fromEntries(ids.map(k=>[k,document.getElementById('c_'+k)]));
+const defs=Object.fromEntries(ids.map(k=>[k,el[k].value]));
+const zhL=root.dataset.lang==='zh';
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const v=k=>Math.max(0,parseFloat(el[k].value)||0);
+const out=id=>document.getElementById(id);
+const calc=()=>{
+  const yUnits=v('units')*12,returns=yUnits*v('ret')/100,docRet=returns*v('docret')/100;
+  const supDoc=v('sup')*12*v('docsup')/100;
+  const costNow=docRet*v('cost')+supDoc*v('supcost');
+  const prev=docRet*v('fix')/100;
+  const saveRet=prev*v('cost'),saveSup=supDoc*v('fix')/100*v('supcost');
+  const conv=v('conv'),growthShare=conv>0?v('lift')/conv:0;
+  const growth=yUnits*growthShare*v('price')*v('margin')/100;
+  const total=saveRet+saveSup+growth;
+  out('r_save').textContent=money(total);
+  out('r_cost').textContent=money(costNow);
+  out('r_prev').textContent=Math.round(prev).toLocaleString('en-US');
+  out('r_growth').textContent=money(growth);
+  const fee=v('fee');
+  out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' months'):(zhL?'无法回本':'No payback');
+  out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
+  const tb=document.querySelector('#be tbody');
+  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(p)}</td><td>${v('cost')>0?Math.ceil(p/v('cost')):'–'}</td></tr>`).join('');
+};
+ids.forEach(k=>el[k].addEventListener('input',calc));
+document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);calc()});
+calc();
+}
+
 // Form posts to the site's own /api/inquiry function (saves to Supabase, emails via Resend). Empty = demo mode.
 const FORM_ENDPOINT='/api/inquiry';
 const f=document.getElementById('f'),err=document.getElementById('err'),ok=document.getElementById('ok');
