@@ -1,5 +1,5 @@
 # Usage, from the repo root: python3 tools/build.py tools/src.html .
-# Builds /zh-cn/ and /en/ home pages plus /zh-cn/about/ and /en/about/.
+# Builds /zh-cn/ and /en/ home pages, subpages (about, examples, reviews) and the Articles section.
 import re,sys,os
 src=open(sys.argv[1]).read();out=sys.argv[2]
 T=os.path.dirname(sys.argv[1])
@@ -15,14 +15,24 @@ def page(lang,v,s,sub):
     assert '{{' not in s, re.findall(r'\{\{\w+\}\}',s)
     d=f'{out}/{v["PATH"]}/{sub}'; os.makedirs(d,exist_ok=True)
     open(d+'index.html','w').write(s)
+import html as _h
+sys.path.insert(0,T); import articles as AR
+ARTS=AR.load(T)
+def subpage(lang,v,sub,body,title,desc):
+    a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+body+m.group(2),src,flags=re.S)
+    a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
+    a=a.replace('<title>{{TITLE}}</title>','<title>{{XT}}</title>').replace('content="{{DESC}}"','content="{{XD}}"')
+    a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/%s"'%sub)
+    a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)
+    page(lang,dict(v,XT=title,XD=desc),a,sub)
 for lang,v in L.items():
     page(lang,v,src,'')
     # Subpages: same header/footer, own content in <main>, no page script.
     for sub,fn,tk,dk in (('about/','about.html','ATITLE','ADESC'),('examples/','examples.html','ETITLE','EDESC'),('reviews/','reviews.html','RTITLE','RDESC')):
-        body=open(os.path.join(T,fn)).read()
-        a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+body+m.group(2),src,flags=re.S)
-        a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
-        a=a.replace('<title>{{TITLE}}</title>','<title>{{%s}}</title>'%tk).replace('content="{{DESC}}"','content="{{%s}}"'%dk)
-        a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/%s"'%sub)
-        a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)
-        page(lang,v,a,sub)
+        subpage(lang,v,sub,open(os.path.join(T,fn)).read(),v[tk],v[dk])
+    # Articles section, built from tools/articles/*.md (see articles.py).
+    sep='｜' if lang=='zh' else ' | '
+    t=AR.T[lang]
+    subpage(lang,v,'articles/',AR.index_body(lang,ARTS),t['h']+sep+'MarketReadyIQ',_h.escape(t['lead']))
+    for x in ARTS:
+        subpage(lang,v,'articles/%s/'%x['slug'],AR.article_body(lang,x),_h.escape(x[lang]['title']+sep+'MarketReadyIQ'),_h.escape(x[lang]['intro'][:150]))
