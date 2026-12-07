@@ -15,7 +15,7 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 
 ## Before going live
 1. **Native Mandarin review** of `zh-cn/index.html`. Then delete the line marked `PREVIEW BANNER` in both pages.
-2. **Connect the form (Vercel + Supabase + Resend).** The form posts to `api/inquiry.js` on your own domain, which saves each request in Supabase and emails you through Resend. Setup: the Supabase table is already created (see `../supabase/inquiries.sql`); verify marketreadyiq.com in Resend, then add `SUPABASE_URL`, `SUPABASE_KEY`, `RESEND_API_KEY`, `NOTIFY_TO` and `NOTIFY_FROM` as Vercel environment variables.
+2. **Connect the form (Vercel + Supabase + Resend).** The form posts to `api/inquiry.js` on your own domain, which saves each request in Supabase and emails you through Resend. Setup: the Supabase table is already created (see `../supabase/inquiries.sql`); marketreadyiq.com is verified in Resend (2026-12-07) and alerts send from leads@marketreadyiq.com. The Vercel project has `SUPABASE_URL`, `SUPABASE_KEY`, `RESEND_API_KEY`, `NOTIFY_TO` and `NOTIFY_FROM` set as environment variables. The site is live at https://marketreadyiq.com (DNS at Namecheap).
 3. **Add real QR codes** for your verified business WeChat and WhatsApp in the "Contact us directly" box.
 4. **Add Terms and Privacy pages** (have counsel review) and link them in the footer.
 5. **Test from mainland China**: ask 2 to 3 contacts to open the site and submit the form on their phones.
