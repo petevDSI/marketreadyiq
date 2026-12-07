@@ -351,7 +351,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <label for="c_docsup"><span lang="zh-TW">與說明書相關的諮詢比例</span><span class="unit"><input id="c_docsup" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
         <label for="c_supcost"><span lang="zh-TW">每次客服成本</span><span class="unit"><input id="c_supcost" type="number" min="0" step="0.5" value="5" inputmode="decimal"><i>$</i></span></label>
         <label for="c_fix"><span lang="zh-TW">可解決的說明書問題比例</span><span class="unit"><input id="c_fix" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"><i>%</i></span></label>
-        <label for="c_fee"><span lang="zh-TW">服務費用</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_fee"><span lang="zh-TW">套餐價格</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
         <label for="c_conv"><span lang="zh-TW">目前轉換率（選填）</span><span class="unit"><input id="c_conv" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
         <label for="c_lift"><span lang="zh-TW">轉換率提升（百分點）</span><span class="unit"><input id="c_lift" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><i>pt</i></span></label>
         <label for="c_margin" class="wide"><span lang="zh-TW">新增銷售的利潤率</span><span class="unit"><input id="c_margin" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
@@ -365,12 +365,13 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
           <div><span><span lang="zh-TW">每年避免的退貨</span></span><span id="r_prev">0</span></div>
           <div><span><span lang="zh-TW">新增銷售利潤</span></span><span id="r_growth">$0</span></div>
           <div><span><span lang="zh-TW">回本時間</span></span><span id="r_pay">–</span></div>
-          <div><span><span lang="zh-TW">回本需避免的退貨件數</span></span><span id="r_be">0</span></div>
+          <div><span><span lang="zh-TW">需避免多少件退貨才能回本</span></span><span id="r_be">0</span></div>
         </div>
         <small><span lang="zh-TW">範例數據：每年銷售 10,000 件、單價 100 美元的賣家。請換成您的數據。結果為估算，不是保證。</span></small>
       </div>
     </div>
-    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="zh-TW">服務費用</span></th><th><span lang="zh-TW">回本需避免的退貨件數</span></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="zh-TW">套餐價格</span></th><th><span lang="zh-TW">需避免多少件退貨才能回本</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="mute" style="font-size:14px;margin-top:8px"><span lang="zh-TW">每一列為套餐價格除以上方填寫的每次退貨損失（範例為每次退貨 45 美元）。修改該數字，表格會隨之更新。</span></p>
   </div>
 </section>
 
@@ -551,7 +552,7 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' 個月'):(zhL?'无法回本':'無法回本');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=plans.map(q=>q[2]).map((p,i)=>`<tr><td><span lang="zh-TW">${plans[i][1]}</span> · ${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
 document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});

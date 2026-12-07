@@ -352,7 +352,7 @@ h1,h2,h3,.hero h1{line-height:1.35}.stat b,.amt,.result .big{line-height:1.2}
         <label for="c_docsup"><span lang="th">สัดส่วนการติดต่อเรื่องคู่มือ</span><span class="unit"><input id="c_docsup" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
         <label for="c_supcost"><span lang="th">ต้นทุนต่อการติดต่อหนึ่งครั้ง</span><span class="unit"><input id="c_supcost" type="number" min="0" step="0.5" value="5" inputmode="decimal"><i>$</i></span></label>
         <label for="c_fix"><span lang="th">สัดส่วนปัญหาคู่มือที่แก้ได้</span><span class="unit"><input id="c_fix" type="number" min="0" max="100" step="5" value="40" inputmode="decimal"><i>%</i></span></label>
-        <label for="c_fee"><span lang="th">ค่าบริการ</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
+        <label for="c_fee"><span lang="th">ราคาแพ็กเกจ</span><span class="unit"><input id="c_fee" type="number" min="0" step="1" value="499" inputmode="decimal"><i>$</i></span></label>
         <label for="c_conv"><span lang="th">อัตราการซื้อปัจจุบัน (ไม่บังคับ)</span><span class="unit"><input id="c_conv" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"><i>%</i></span></label>
         <label for="c_lift"><span lang="th">อัตราการซื้อที่เพิ่มขึ้น (จุด)</span><span class="unit"><input id="c_lift" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal"><i>pt</i></span></label>
         <label for="c_margin" class="wide"><span lang="th">อัตรากำไรจากยอดขายที่เพิ่มขึ้น</span><span class="unit"><input id="c_margin" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><i>%</i></span></label>
@@ -366,12 +366,13 @@ h1,h2,h3,.hero h1{line-height:1.35}.stat b,.amt,.result .big{line-height:1.2}
           <div><span><span lang="th">การคืนสินค้าที่ป้องกันได้ต่อปี</span></span><span id="r_prev">0</span></div>
           <div><span><span lang="th">กำไรจากยอดขายที่เพิ่มขึ้น</span></span><span id="r_growth">$0</span></div>
           <div><span><span lang="th">ระยะเวลาคืนทุน</span></span><span id="r_pay">–</span></div>
-          <div><span><span lang="th">จำนวนการคืนที่ต้องป้องกันเพื่อคุ้มทุน</span></span><span id="r_be">0</span></div>
+          <div><span><span lang="th">จำนวนการคืนสินค้าที่ต้องป้องกันเพื่อให้คุ้มค่าแพ็กเกจ</span></span><span id="r_be">0</span></div>
         </div>
         <small><span lang="th">ตัวเลขตัวอย่าง: ผู้ขายที่ขายได้ปีละ 10,000 ชิ้น ราคาชิ้นละ 100 ดอลลาร์ แทนที่ด้วยตัวเลขของคุณ ผลลัพธ์เป็นการประมาณ ไม่ใช่การรับประกัน</span></small>
       </div>
     </div>
-    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="th">ค่าบริการ</span></th><th><span lang="th">จำนวนการคืนที่ต้องป้องกันเพื่อคุ้มทุน</span></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="be" id="be"><thead><tr><th><span lang="th">ราคาแพ็กเกจ</span></th><th><span lang="th">จำนวนการคืนสินค้าที่ต้องป้องกันเพื่อให้คุ้มค่าแพ็กเกจ</span></th></tr></thead><tbody></tbody></table></div>
+    <p class="mute" style="font-size:14px;margin-top:8px"><span lang="th">แต่ละแถวคือราคาแพ็กเกจหารด้วยต้นทุนต่อการคืนสินค้าที่กรอกไว้ด้านบน (ตัวอย่างใช้ 45 ดอลลาร์ต่อครั้ง) เปลี่ยนตัวเลขนั้นแล้วตารางจะอัปเดตตามทันที</span></p>
   </div>
 </section>
 
@@ -552,7 +553,7 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' เดือน'):(zhL?'无法回本':'ไม่คืนทุน');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=plans.map(q=>q[2]).map((p,i)=>`<tr><td><span lang="th">${plans[i][1]}</span> · ${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
 document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
