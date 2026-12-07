@@ -198,8 +198,11 @@ ABOUT = dict(
     ],
     cta='與我聯絡',
     photos=[
-        ('走過家具生產線，旁邊是完成的餐椅', '先走進工廠，了解產品如何製造。'),
+        ('與工程師一起檢查自行車貨架與組裝圖', '先走進工廠，了解產品如何製造。', '/img/markets/tw-bicycle.jpg'),
         ('在視訊會議中檢視喇叭說明書草稿', '遠端協作：透過視訊會議逐頁確認資料。'),
-        ('與製造夥伴一起用餐', '長期合作，從互相信任開始。'),
+        ('與團隊一起檢視電子產品與包裝設計', '一起檢視產品與包裝，逐項確認資訊。', '/img/markets/tw-electronics.jpg'),
     ],
 )
+
+# Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
+HOME_PHOTO = ('/img/markets/tw-bicycle.jpg', '與工程師一起檢查自行車貨架與組裝圖', '我們對照實際產品與組裝圖，找出使用者容易出錯的步驟。')

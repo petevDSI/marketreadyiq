@@ -195,8 +195,11 @@ ABOUT = dict(
     ],
     cta='Benimle iletişime geçin',
     photos=[
-        ('Bitmiş yemek sandalyelerinin yanında mobilya üretim hattını gezerken', 'İşe fabrikada, ürünün nasıl yapıldığını öğrenerek başlıyoruz.'),
+        ('Paslanmaz çelik tencere setinin ambalajını ve teknik çizimlerini incelerken', 'İşe fabrikada, ürünün nasıl yapıldığını öğrenerek başlıyoruz.', '/img/markets/tr-cookware.jpg'),
         ('Bir hoparlör kılavuzu taslağını görüntülü görüşmede incelerken', 'Uzaktan çalışma: her sayfayı görüntülü görüşmede birlikte onaylıyoruz.'),
-        ('Üretici ortaklarla yemek', 'Uzun soluklu ortaklıklar güvenle başlar.'),
+        ('Ortaklarla çay sohbeti', 'Uzun soluklu ortaklıklar güvenle, bazen de bir bardak çayla başlar.', '/img/markets/tr-tea.jpg'),
     ],
 )
+
+# Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
+HOME_PHOTO = ('/img/markets/tr-cookware.jpg', 'Paslanmaz çelik tencere setinin ambalajını ve teknik çizimlerini incelerken', 'Ürünü, ambalajını ve teknik çizimlerini birlikte inceleyerek eksik veya hatalı bilgileri buluyoruz.')

@@ -195,8 +195,11 @@ ABOUT = dict(
     ],
     cta='Contácteme',
     photos=[
-        ('Recorrido por una línea de producción de muebles junto a sillas de comedor terminadas', 'Todo empieza en la planta: entender cómo se fabrica el producto.'),
+        ('Revisión de un exprimidor eléctrico con su instructivo', 'Todo empieza con el producto: entender cómo se fabrica y cómo se usa.', '/img/markets/mx-appliance.jpg'),
         ('Revisión del borrador del manual de una bocina en una videollamada', 'Trabajo a distancia: confirmamos cada página juntos por videollamada.'),
-        ('Comida con socios fabricantes', 'Las relaciones de largo plazo empiezan con confianza.'),
+        ('Comida con socios fabricantes', 'Las relaciones de largo plazo empiezan con confianza.', '/img/markets/mx-lunch.jpg'),
     ],
 )
+
+# Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
+HOME_PHOTO = ('/img/markets/mx-appliance.jpg', 'Revisión de un exprimidor eléctrico con su instructivo', 'Probamos el producto con el instructivo en la mano para encontrar los pasos que confunden.')

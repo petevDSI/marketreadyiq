@@ -195,8 +195,11 @@ ABOUT = dict(
     ],
     cta='Liên hệ với tôi',
     photos=[
-        ('Đi dọc dây chuyền sản xuất đồ gỗ bên cạnh những chiếc ghế ăn đã hoàn thiện', 'Bắt đầu từ xưởng sản xuất, tìm hiểu sản phẩm được làm ra như thế nào.'),
+        ('Cùng thợ mộc xem bản vẽ lắp ráp bên một chiếc bàn gỗ đang làm', 'Bắt đầu từ xưởng, tìm hiểu sản phẩm được làm ra như thế nào.', '/img/markets/vi-workshop.jpg'),
         ('Xem bản nháp hướng dẫn loa qua cuộc gọi video', 'Làm việc từ xa: cùng xác nhận từng trang qua cuộc gọi video.'),
-        ('Dùng bữa cùng các đối tác sản xuất', 'Hợp tác lâu dài bắt đầu từ sự tin tưởng.'),
+        ('Uống cà phê phin cùng các đối tác', 'Hợp tác lâu dài bắt đầu từ sự tin tưởng.', '/img/markets/vi-coffee.jpg'),
     ],
 )
+
+# Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
+HOME_PHOTO = ('/img/markets/vi-workshop.jpg', 'Cùng thợ mộc xem bản vẽ lắp ráp bên một chiếc bàn gỗ đang làm', 'Chúng tôi xem sản phẩm thật cùng xưởng để viết hướng dẫn lắp ráp đúng từng bước.')

@@ -40,6 +40,11 @@ def build(name):
         assert n, (name, 'not found', k)
     s = head + js
     for i, x in enumerate(PROTECT): s = s.replace('\x00%d\x00' % i, x)
+    if hasattr(L, 'HOME_PHOTO'):  # this market's own photo beside "Returns are a real cost"
+        src, alt, cap = L.HOME_PHOTO
+        s, n = re.subn(r'<figure class="photo"><img src="/img/assembly-test\.jpg".*?</figure>',
+            lambda m: '<figure class="photo"><img src="%s" alt="%s" loading="lazy" width="1200" height="675"><figcaption><span lang="en">%s</span></figcaption></figure>' % (src, esc_attr(alt), cap), s, flags=re.S)
+        assert n == 1, L.PATH
     finish(L, s, '')
     if hasattr(L, 'ABOUT'): build_about(L)
 
@@ -83,9 +88,9 @@ ABOUT_TPL = """<section class="band">
       <p><a class="btn main" href="/{path}/#contact"><span lang="en">{cta}</span></a></p>
     </div>
     <div class="gallery" style="grid-template-columns:minmax(0,1fr);margin-top:0">
-      <figure class="photo"><img src="/img/factory-walkthrough.jpg" alt="{alt0}" width="1200" height="675"><figcaption><span lang="en">{cap0}</span></figcaption></figure>
-      <figure class="photo"><img src="/img/remote-consultation.jpg" alt="{alt1}" loading="lazy" width="1200" height="675"><figcaption><span lang="en">{cap1}</span></figcaption></figure>
-      <figure class="photo"><img src="/img/team-lunch.jpg" alt="{alt2}" loading="lazy" width="1200" height="675"><figcaption><span lang="en">{cap2}</span></figcaption></figure>
+      <figure class="photo"><img src="{src0}" alt="{alt0}" width="1200" height="675"><figcaption><span lang="en">{cap0}</span></figcaption></figure>
+      <figure class="photo"><img src="{src1}" alt="{alt1}" loading="lazy" width="1200" height="675"><figcaption><span lang="en">{cap1}</span></figcaption></figure>
+      <figure class="photo"><img src="{src2}" alt="{alt2}" loading="lazy" width="1200" height="675"><figcaption><span lang="en">{cap2}</span></figcaption></figure>
     </div>
   </div>
 </section>"""
@@ -95,7 +100,9 @@ def about_html(L):
     para = lambda xs: '\n'.join('      <p><span lang="en">%s</span></p>' % x for x in xs)
     A['intro'] = para(A.pop('intro')); A['name_ps'] = para(A.pop('name_ps'))
     A['goals'] = '\n'.join('        <li><span lang="en">%s</span></li>' % x for x in A['goals'])
-    for i, (alt, cap) in enumerate(A.pop('photos')): A['alt%d' % i] = esc_attr(alt); A['cap%d' % i] = cap
+    srcs = ['/img/factory-walkthrough.jpg', '/img/remote-consultation.jpg', '/img/team-lunch.jpg']
+    for i, ph in enumerate(A.pop('photos')):
+        A['alt%d' % i] = esc_attr(ph[0]); A['cap%d' % i] = ph[1]; A['src%d' % i] = ph[2] if len(ph) > 2 else srcs[i]
     return ABOUT_TPL.format(path=L.PATH, **A)
 
 def build_about(L):

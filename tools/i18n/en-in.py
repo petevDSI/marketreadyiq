@@ -42,8 +42,11 @@ ABOUT = dict(
     ],
     cta='Get in touch',
     photos=[
-        ('Walking a furniture production line beside finished dining chairs', 'Starting on the factory floor, learning how the product is made.'),
+        ('Reviewing a printed quilt and its product photo with a textile team', 'Starting on the factory floor, learning how the product is made.', '/img/markets/in-textiles.jpg'),
         ('Reviewing a speaker manual draft on a video call', 'Working remotely: confirming each page together on a video call.'),
-        ('Sharing a meal with manufacturing partners', 'Long partnerships start with trust.'),
+        ('Reviewing product images for a desk fan with a marketing team', 'Working through product images and copy together with your team.', '/img/markets/in-product-review.jpg'),
     ],
 )
+
+# Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
+HOME_PHOTO = ('/img/markets/in-textiles.jpg', 'Reviewing a printed quilt and its product photo with a textile team', 'We check the real product against its photos and labels before we write a word.')
