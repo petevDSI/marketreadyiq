@@ -203,3 +203,6 @@ ABOUT = dict(
 
 # Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
 HOME_PHOTO = ('/img/markets/tr-cookware.jpg', 'Paslanmaz çelik tencere setinin ambalajını ve teknik çizimlerini incelerken', 'Ürünü, ambalajını ve teknik çizimlerini birlikte inceleyerek eksik veya hatalı bilgileri buluyoruz.')
+
+# Local currency beside USD prices and in the calculator switch. Rate from tradingeconomics.com, 2026-12-07; refresh with the RMB rate in tools/src.html.
+LOCAL = dict(rate=51.02, step=10, loc='tr-TR', pre='', post=' ₺', unit='₺', approx='yaklaşık ', label='Para birimi', usd='ABD doları $', name='Türk lirası ₺', note='1 USD ≈ 51,02 ₺ kuruyla çevrilmiştir (7 Aralık 2026)')

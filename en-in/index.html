@@ -470,6 +470,9 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
 
 <script>
 const RATE=6.67; // USD to CNY, tradingeconomics.com, 2026-12-07. Update with the pricing note.
+// Local currency shown beside USD prices and offered in the calculator. Market pages replace this line with LOCAL from tools/i18n/<lang>.py.
+const LOC={"rate": 92.97, "step": 100, "loc": "en-IN", "pre": "₹", "post": "", "unit": "₹", "approx": "approx. ", "label": "Currency", "usd": "US dollar $", "name": "Indian rupee ₹", "note": "Converted at 1 USD ≈ ₹92.97 (7 December 2026)"};
+const lfmt=n=>LOC.pre+Math.round(n).toLocaleString(LOC.loc)+LOC.post;
 {
 const svc=[
  ['M6 4h9l5 5v11H6z M15 4v5h5','英文说明书','English manuals','中文说明书翻译、母语改写、快速入门指南和组装步骤。','Translation, native-English rewrite, quick-start guides and assembly steps.'],
@@ -494,7 +497,7 @@ const plans=[
  ['市场就绪包','Market Ready',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Full English manual','Quick-start page','Packaging copy','Product description','Sales sheet']],
  ['自有品牌上市包','Private Label Launch',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['Naming concepts','Visual identity starter','Packaging concept','Product documentation','Marketplace content']]
 ];
-document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="en-IN">Recommended</span></span>':''}<h3><span lang="en-IN">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb"></span><span style="color:var(--mute);font-size:14px"><span lang="en-IN">per product</span></span><ul>${p[4].map((z,i)=>`<li><span lang="en-IN">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="en-IN">Ask about this package</span></a></div>`).join('');
+document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="en-IN">Recommended</span></span>':''}<h3><span lang="en-IN">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="en-IN">per product</span></span><ul>${p[4].map((z,i)=>`<li><span lang="en-IN">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="en-IN">Ask about this package</span></a></div>`).join('');
 
 const yes=[['家居收纳','Home organization'],['家具','Furniture'],['车库收纳','Garage storage'],['户外用品','Outdoor'],['宠物用品','Pet accessories'],['园艺','Garden'],['商用家具','Commercial furniture'],['小家电与电子产品（需专业审核）','Small appliances & electronics (with specialist review)']];
 const no=[['医疗器械','Medical devices'],['儿童产品','Children’s products']];
@@ -509,12 +512,12 @@ const el=Object.fromEntries(ids.map(k=>[k,document.getElementById('c_'+k)]));
 const defs=Object.fromEntries(ids.map(k=>[k,el[k].value]));
 const zhL=root.dataset.lang==='zh';
 let cur='usd';const mk=['price','cost','supcost','fee'];
-const money=n=>(cur==='rmb'?'¥':'$')+Math.round(n).toLocaleString('en-US');
-if(zhL){const t=document.createElement('div');t.className='cur wide';t.setAttribute('role','group');t.setAttribute('aria-label','币种');
-t.innerHTML='<span>币种</span><button type="button" data-c="usd" aria-pressed="true">美元 $</button><button type="button" data-c="rmb" aria-pressed="false">人民币 ¥</button><small>按 1 美元 ≈ '+RATE+' 元换算（2026 年 12 月 7 日）</small>';
+const money=n=>cur==='loc'?lfmt(n):'$'+Math.round(n).toLocaleString('en-US');
+if(LOC){const t=document.createElement('div');t.className='cur wide';t.setAttribute('role','group');t.setAttribute('aria-label',LOC.label);
+t.innerHTML='<span>'+LOC.label+'</span><button type="button" data-c="usd" aria-pressed="true">'+LOC.usd+'</button><button type="button" data-c="loc" aria-pressed="false">'+LOC.name+'</button><small>'+LOC.note+'</small>';
 document.getElementById('calc').prepend(t);
-t.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c||c===cur)return;const f=c==='rmb'?RATE:1/RATE;
- mk.forEach(k=>{el[k].value=Math.round((parseFloat(el[k].value)||0)*f*100)/100;el[k].nextElementSibling.textContent=c==='rmb'?'¥':'$'});
+t.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c||c===cur)return;const f=c==='loc'?LOC.rate:1/LOC.rate;
+ mk.forEach(k=>{el[k].value=Math.round((parseFloat(el[k].value)||0)*f*100)/100;el[k].nextElementSibling.textContent=c==='loc'?LOC.unit:'$'});
  cur=c;t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));calc()});}
 const v=k=>Math.max(0,parseFloat(el[k].value)||0);
 const out=id=>document.getElementById(id);
@@ -535,10 +538,10 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' months'):(zhL?'无法回本':'No payback');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='rmb'?p*RATE:p)}</td><td>${v('cost')>0?Math.ceil((cur==='rmb'?p*RATE:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
-document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='rmb'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
+document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
 calc();
 }
 

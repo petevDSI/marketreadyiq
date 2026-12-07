@@ -203,3 +203,6 @@ ABOUT = dict(
 
 # Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
 HOME_PHOTO = ('/img/markets/mx-appliance.jpg', 'Revisión de un exprimidor eléctrico con su instructivo', 'Probamos el producto con el instructivo en la mano para encontrar los pasos que confunden.')
+
+# Local currency beside USD prices and in the calculator switch. Rate from tradingeconomics.com, 2026-12-07; refresh with the RMB rate in tools/src.html.
+LOCAL = dict(rate=19.57, step=10, loc='es-MX', pre='$', post=' MXN', unit='MXN', approx='aprox. ', label='Moneda', usd='Dólares USD', name='Pesos MXN', note='Tipo de cambio: 1 USD ≈ 19.57 MXN (7 de diciembre de 2026)')

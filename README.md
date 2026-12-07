@@ -26,3 +26,5 @@ The site uses only fonts already on the visitor's device (PingFang or Microsoft 
 
 ## Editing the pages
 Both language pages are generated from one template. Edit `tools/src.html`, then run `python3 tools/build.py tools/src.html .` from the repo root to regenerate `zh-cn/` and `en/`. The same command rebuilds the six market homepages from the English page using the translations in `tools/i18n/<language>.py`. When you change English text on the homepage, the build stops and lists the strings that each language file still needs.
+
+Exchange rates are fixed in the pages, dated 2026-12-07 (tradingeconomics.com). Refresh them every few months: the RMB rate is `RATE` near the top of the script in `tools/src.html`, and each market's rate is `LOCAL` at the end of `tools/i18n/<language>.py` (rate plus the dated note shown under the calculator's currency switch). Invoices stay in USD.

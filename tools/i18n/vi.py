@@ -203,3 +203,6 @@ ABOUT = dict(
 
 # Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
 HOME_PHOTO = ('/img/markets/vi-workshop.jpg', 'Cùng thợ mộc xem bản vẽ lắp ráp bên một chiếc bàn gỗ đang làm', 'Chúng tôi xem sản phẩm thật cùng xưởng để viết hướng dẫn lắp ráp đúng từng bước.')
+
+# Local currency beside USD prices and in the calculator switch. Rate from tradingeconomics.com, 2026-12-07; refresh with the RMB rate in tools/src.html.
+LOCAL = dict(rate=25973, step=1000, loc='vi-VN', pre='', post=' ₫', unit='₫', approx='khoảng ', label='Tiền tệ', usd='USD $', name='VND ₫', note='Quy đổi theo tỷ giá 1 USD ≈ 25.973 ₫ (ngày 7/12/2026)')

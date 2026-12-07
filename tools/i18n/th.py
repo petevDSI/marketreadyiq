@@ -206,3 +206,6 @@ ABOUT = dict(
 
 # Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
 HOME_PHOTO = ('/img/markets/th-lamp.jpg', 'ตรวจคู่มือเริ่มต้นใช้งานของโคมไฟตั้งโต๊ะแบบพับได้ร่วมกับทีมออกแบบ', 'เราตรวจคู่มือคู่กับสินค้าจริง เพื่อหาขั้นตอนที่ผู้ใช้มักสับสน')
+
+# Local currency beside USD prices and in the calculator switch. Rate from tradingeconomics.com, 2026-12-07; refresh with the RMB rate in tools/src.html.
+LOCAL = dict(rate=33.84, step=10, loc='th-TH', pre='฿', post='', unit='฿', approx='ประมาณ ', label='สกุลเงิน', usd='ดอลลาร์สหรัฐ $', name='บาท ฿', note='คำนวณที่อัตรา 1 USD ≈ 33.84 บาท (7 ธันวาคม 2026)')

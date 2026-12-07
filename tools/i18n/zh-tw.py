@@ -206,3 +206,6 @@ ABOUT = dict(
 
 # Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
 HOME_PHOTO = ('/img/markets/tw-bicycle.jpg', '與工程師一起檢查自行車貨架與組裝圖', '我們對照實際產品與組裝圖，找出使用者容易出錯的步驟。')
+
+# Local currency beside USD prices and in the calculator switch. Rate from tradingeconomics.com, 2026-12-07; refresh with the RMB rate in tools/src.html.
+LOCAL = dict(rate=33.05, step=10, loc='zh-TW', pre='NT$', post='', unit='NT$', approx='約 ', label='幣別', usd='美元 US$', name='新臺幣 NT$', note='以 1 美元 ≈ 33.05 新臺幣換算（2026 年 12 月 7 日）')

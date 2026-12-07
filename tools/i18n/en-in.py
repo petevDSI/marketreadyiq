@@ -50,3 +50,6 @@ ABOUT = dict(
 
 # Pete's own photo for this market (2026-12-07), shown beside "Returns are a real cost" on the homepage.
 HOME_PHOTO = ('/img/markets/in-textiles.jpg', 'Reviewing a printed quilt and its product photo with a textile team', 'We check the real product against its photos and labels before we write a word.')
+
+# Local currency beside USD prices and in the calculator switch. Rate from tradingeconomics.com, 2026-12-07; refresh with the RMB rate in tools/src.html.
+LOCAL = dict(rate=92.97, step=100, loc='en-IN', pre='₹', post='', unit='₹', approx='approx. ', label='Currency', usd='US dollar $', name='Indian rupee ₹', note='Converted at 1 USD ≈ ₹92.97 (7 December 2026)')

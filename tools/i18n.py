@@ -3,7 +3,7 @@
 # Each language lives in tools/i18n/<path>.py with CODE, PATH, LANGNAME, TITLE and a dict T of {English: translation}.
 # Every English string listed in KEYS must have a translation (en-in may keep English by omitting a key).
 # Only the homepage is translated; menu links to Examples, Reviews, Articles and About open the English pages.
-import re, sys, os, importlib.util
+import re, sys, os, json, importlib.util
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 HERE = os.path.dirname(os.path.abspath(__file__))
 EN = open(os.path.join(out, 'en', 'index.html'), encoding='utf-8').read()
@@ -44,6 +44,9 @@ def build(name):
         src, alt, cap = L.HOME_PHOTO
         s, n = re.subn(r'<figure class="photo"><img src="/img/assembly-test\.jpg".*?</figure>',
             lambda m: '<figure class="photo"><img src="%s" alt="%s" loading="lazy" width="1200" height="675"><figcaption><span lang="en">%s</span></figcaption></figure>' % (src, esc_attr(alt), cap), s, flags=re.S)
+        assert n == 1, L.PATH
+    if hasattr(L, 'LOCAL'):  # this market's currency beside USD prices and in the calculator switch
+        s, n = re.subn(r'const LOC=/\*LOC\*/[^\n]*', lambda m: 'const LOC=%s;' % json.dumps(L.LOCAL, ensure_ascii=False), s)
         assert n == 1, L.PATH
     finish(L, s, '')
     if hasattr(L, 'ABOUT'): build_about(L)
