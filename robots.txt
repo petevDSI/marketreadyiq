@@ -1,3 +1,14 @@
+# Every search engine and AI search crawler may read every public page.
 User-agent: *
 Allow: /
+
+# Named so the intent is explicit: these crawlers power search results and cited answers.
+# OpenAI search (ChatGPT search results), separate from GPTBot, which collects model-training data.
+User-agent: OAI-SearchBot
+Allow: /
+
+# Perplexity search index
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://marketreadyiq.com/sitemap.xml

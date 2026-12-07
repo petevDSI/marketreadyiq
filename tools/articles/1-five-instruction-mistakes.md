@@ -131,4 +131,4 @@ To have us look at your instructions, contact us through the site (English or Ch
 - National Retail Federation, 2025 Retail Returns Landscape: https://www.nrf.com/research/2025-retail-returns-landscape
 - Stanford assembly-instructions study (2004, Heiser, Agrawala, Tversky et al.): https://www.tc.columbia.edu/faculty/bt2158/faculty-profile/files/esforautomatedgenerationofassemblyinstructions.pdf
 
-*MarketReadyIQ rewrites instructions, packaging copy and Amazon listings for Chinese manufacturers selling in the US, with human review.*
+*MarketReadyIQ rewrites instructions, packaging copy and Amazon listings for manufacturers and importers selling in the US, with human review.*

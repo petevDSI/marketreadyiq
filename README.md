@@ -5,12 +5,12 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 ## What is in this folder
 | File | What it is |
 | --- | --- |
-| `index.html` | Sends visitors to the Chinese or English page based on their browser language |
+| `index.html` | Language chooser (built by `tools/seo.py`). It highlights the visitor's browser language but never redirects a first-time visitor or a search crawler; visitors who chose a language here before go straight to it |
 | `zh-cn/index.html` | Chinese homepage (red accents) |
 | `en/index.html` | English homepage |
 | `vi/`, `zh-tw/`, `es-mx/`, `en-in/`, `tr/`, `th/` | Market homepages for Vietnam, Taiwan, Mexico, India (English), Türkiye and Thailand. Homepage only: their menu links open the English subpages |
 | `favicon.svg` | Browser tab icon |
-| `sitemap.xml`, `robots.txt` | Help Google and Baidu find both language pages |
+| `sitemap.xml`, `robots.txt` | `sitemap.xml` is rebuilt by `tools/seo.py` from every page's hreflang links (the build stops if any link is one-way or broken). `robots.txt` lets all search engines and AI search crawlers (OAI-SearchBot, PerplexityBot) read every page |
 | `api/inquiry.js` | Form handler: saves to Supabase, emails you via Resend |
 | `vercel.json`, `package.json` | Vercel settings |
 

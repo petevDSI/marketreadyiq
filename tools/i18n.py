@@ -114,6 +114,7 @@ def build_about(L):
     s = re.sub(r'(<main id="top">).*?(</main>)', lambda m: m.group(1) + '\n' + about_html(L) + '\n' + m.group(2), s, flags=re.S)
     s = re.sub(r'<title>[^<]*</title>', lambda m: '<title>%s</title>' % L.ABOUT_TITLE, s, count=1)
     s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m.group(1) + esc_attr(L.ABOUT_DESC) + '"', s)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + esc_attr(L.ABOUT_TITLE) + '"', s, count=1)
     for k in sorted(L.T, key=len, reverse=True):  # header and footer labels
         for a, b, e in (('>', '<', lambda x: x), ('"', '"', esc_attr)):
             s = s.replace(a + k + b, a + e(L.T[k]) + b)
