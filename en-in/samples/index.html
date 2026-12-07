@@ -176,6 +176,19 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .sm-price{font-size:20px;font-weight:800;color:var(--teal)}.sm-price span{font-size:14px;font-weight:500;color:var(--mute)}
 .sm-pages{color:var(--mute);font-size:14px;margin-left:8px;white-space:nowrap}
 @media(max-width:520px){.sm-card{grid-template-columns:100px minmax(0,1fr);gap:14px}}
+.cmp-h{font-size:clamp(22px,2.6vw,28px);margin:44px 0 14px}
+.cmp table{min-width:560px}.cmp th[scope=row]{font-weight:500;font-size:15px}.cmp td.ck,.cmp th.ck{text-align:center;width:17%}
+.cmp thead th{font-size:15px;color:var(--ink);font-weight:700;line-height:1.3}.cmp thead small{display:block;color:var(--teal);font-size:15px;margin-top:2px}
+.cmp thead th.hot{border-top:3px solid var(--teal)}html[data-lang=zh] .cmp thead th.hot{border-top-color:var(--red)}
+.cmp .yes{color:var(--teal);font-size:19px;font-weight:800}html[data-lang=zh] .cmp .yes{color:var(--red)}.cmp .no{color:var(--mute)}
+.cmp td b{font-size:14px;font-weight:600}.cmp td a{color:var(--teal);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:44px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.audit-pic img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,40,62,.15)}
+.audit h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}.audit p{margin:0 0 12px}
+.plan .smp{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--teal);font-weight:600}
+@media(max-width:860px){.audit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cmp table{min-width:0}.cmp th,.cmp td{padding:8px 5px}.cmp th[scope=row]{font-size:13px}.cmp thead th,.cmp thead small{font-size:12px}.cmp td b{font-size:12px}.cmp td.ck,.cmp th.ck{width:21%}}
 .ex-h{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 14px}
 .cases{display:grid;gap:48px}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
@@ -245,7 +258,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
 
 <section class="band" style="padding-top:0">
   <div class="wrap sm-grid">
-    <article class="sm-card">
+    <article class="sm-card" id="audit">
       <a class="sm-thumb" href="/samples/marketreadyiq-sample-audit-scorecard.pdf"><img src="/img/samples/audit-scorecard.jpg" alt="" loading="lazy" width="600" height="776"></a>
       <div>
         <h2><span lang="en-IN">Free product audit: scorecard</span></h2>
@@ -254,7 +267,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <p><a class="btn ghost" href="/samples/marketreadyiq-sample-audit-scorecard.pdf"><span lang="en-IN">Download PDF</span></a> <span class="sm-pages"><span lang="en-IN">3 pages</span></span></p>
       </div>
     </article>
-    <article class="sm-card">
+    <article class="sm-card" id="product-essentials">
       <a class="sm-thumb" href="/samples/marketreadyiq-sample-product-essentials.pdf"><img src="/img/samples/product-essentials.jpg" alt="" loading="lazy" width="600" height="776"></a>
       <div>
         <h2><span lang="en-IN">Product Essentials</span></h2>
@@ -263,7 +276,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <p><a class="btn ghost" href="/samples/marketreadyiq-sample-product-essentials.pdf"><span lang="en-IN">Download PDF</span></a> <span class="sm-pages"><span lang="en-IN">9 pages</span></span></p>
       </div>
     </article>
-    <article class="sm-card">
+    <article class="sm-card" id="market-ready">
       <a class="sm-thumb" href="/samples/marketreadyiq-sample-market-ready.pdf"><img src="/img/samples/market-ready.jpg" alt="" loading="lazy" width="600" height="776"></a>
       <div>
         <h2><span lang="en-IN">Market Ready</span></h2>
@@ -272,7 +285,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <p><a class="btn ghost" href="/samples/marketreadyiq-sample-market-ready.pdf"><span lang="en-IN">Download PDF</span></a> <span class="sm-pages"><span lang="en-IN">16 pages</span></span></p>
       </div>
     </article>
-    <article class="sm-card">
+    <article class="sm-card" id="private-label-launch">
       <a class="sm-thumb" href="/samples/marketreadyiq-sample-private-label-launch.pdf"><img src="/img/samples/private-label-launch.jpg" alt="" loading="lazy" width="600" height="776"></a>
       <div>
         <h2><span lang="en-IN">Private Label Launch</span></h2>
@@ -281,7 +294,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         <p><a class="btn ghost" href="/samples/marketreadyiq-sample-private-label-launch.pdf"><span lang="en-IN">Download PDF</span></a> <span class="sm-pages"><span lang="en-IN">12 pages</span></span></p>
       </div>
     </article>
-    <article class="sm-card">
+    <article class="sm-card" id="before-and-after">
       <a class="sm-thumb" href="/samples/marketreadyiq-sample-before-and-after.pdf"><img src="/img/samples/before-and-after.jpg" alt="" loading="lazy" width="600" height="776"></a>
       <div>
         <h2><span lang="en-IN">Before and after</span></h2>

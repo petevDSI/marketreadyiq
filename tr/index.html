@@ -176,6 +176,19 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .sm-price{font-size:20px;font-weight:800;color:var(--teal)}.sm-price span{font-size:14px;font-weight:500;color:var(--mute)}
 .sm-pages{color:var(--mute);font-size:14px;margin-left:8px;white-space:nowrap}
 @media(max-width:520px){.sm-card{grid-template-columns:100px minmax(0,1fr);gap:14px}}
+.cmp-h{font-size:clamp(22px,2.6vw,28px);margin:44px 0 14px}
+.cmp table{min-width:560px}.cmp th[scope=row]{font-weight:500;font-size:15px}.cmp td.ck,.cmp th.ck{text-align:center;width:17%}
+.cmp thead th{font-size:15px;color:var(--ink);font-weight:700;line-height:1.3}.cmp thead small{display:block;color:var(--teal);font-size:15px;margin-top:2px}
+.cmp thead th.hot{border-top:3px solid var(--teal)}html[data-lang=zh] .cmp thead th.hot{border-top-color:var(--red)}
+.cmp .yes{color:var(--teal);font-size:19px;font-weight:800}html[data-lang=zh] .cmp .yes{color:var(--red)}.cmp .no{color:var(--mute)}
+.cmp td b{font-size:14px;font-weight:600}.cmp td a{color:var(--teal);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:44px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.audit-pic img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,40,62,.15)}
+.audit h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}.audit p{margin:0 0 12px}
+.plan .smp{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--teal);font-weight:600}
+@media(max-width:860px){.audit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cmp table{min-width:0}.cmp th,.cmp td{padding:8px 5px}.cmp th[scope=row]{font-size:13px}.cmp thead th,.cmp thead small{font-size:12px}.cmp td b{font-size:12px}.cmp td.ck,.cmp th.ck{width:21%}}
 .ex-h{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 14px}
 .cases{display:grid;gap:48px}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
@@ -405,6 +418,40 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
     <p class="lead"><span lang="tr">Ürün başına ABD doları cinsinden fiyat, faturalı.</span></p>
     <div class="price" id="price"></div>
     <p class="note"><span lang="tr">Sayfa sayısı, çizimler ve revizyon sınırları her teklifte netleştirilir.</span> <a href="/tr/faq/"><span lang="tr">Tüm kapsamı ve sık sorulan soruları görün</span></a> · <a href="/tr/samples/"><span lang="tr">Her paketin örneğini görün</span></a></p>
+    <h3 class="cmp-h"><span lang="tr">Her paket neleri içerir</span></h3>
+    <div class="tbl cmp"><table>
+      <thead><tr><td></td><th scope="col" class="ck"><span lang="tr">Temel Paket</span><small>$199</small></th><th scope="col" class="ck hot"><span lang="tr">Pazara Hazır</span><small>$499</small></th><th scope="col" class="ck"><span lang="tr">Özel Marka Lansmanı</span><small>$999</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span lang="tr">Başlangıçta ücretsiz değerlendirme puan kartı</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Ana dili İngilizce olan biri tarafından yeniden yazım, gerçek ürünle karşılaştırılarak</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Bilgiler mühendislerinizle satır satır doğrulanır</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">ABD standart ifadeleriyle güvenlik uyarıları</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Önce ABD birimleri (inç, pound, °F)</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">İngilizce kullanım kılavuzu</span></th><td class="ck"><b><span lang="tr">Kısa kılavuz</span></b></td><td class="ck"><b><span lang="tr">Tam kılavuz</span></b></td><td class="ck"><b><span lang="tr">Tam kılavuz</span></b></td></tr>
+        <tr><th scope="row"><span lang="tr">Hızlı başlangıç sayfası</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Teknik föy</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Ambalaj metni</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Ürün açıklaması ve Amazon ürün sayfası</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Satış föyü</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Amazon A+ içeriği ve fotoğraf çekim listesi</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">İsim önerileri</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Görsel kimlik başlangıç seti (logo, renkler, yazı tipi)</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Ambalaj konsept tasarımı</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="tr">Dahil değil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Baskıya hazır PDF ve düzenlenebilir dosyalar</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="tr">Dahil</span></span></td></tr>
+        <tr><th scope="row"><span lang="tr">Revizyon turu</span></th><td class="ck"><b>1</b></td><td class="ck"><b>3</b></td><td class="ck"><b>5</b></td></tr>
+        <tr><th scope="row"><span lang="tr">Teslim süresi (iş günü)</span></th><td class="ck"><b>4</b></td><td class="ck"><b>5</b></td><td class="ck"><b>10</b></td></tr>
+        <tr><th scope="row"><span lang="tr">Örnek</span></th><td class="ck"><a href="/samples/marketreadyiq-sample-product-essentials.pdf"><span lang="tr">PDF'yi gör</span></a></td><td class="ck"><a href="/samples/marketreadyiq-sample-market-ready.pdf"><span lang="tr">PDF'yi gör</span></a></td><td class="ck"><a href="/samples/marketreadyiq-sample-private-label-launch.pdf"><span lang="tr">PDF'yi gör</span></a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="audit">
+      <a class="audit-pic" href="/tr/samples/#audit"><img src="/img/samples/audit-scorecard-top.jpg" alt="Bir su ısıtıcısı için örnek puan kartı: yeniden yazımdan önce 100 üzerinden 24, sonra 95" loading="lazy" width="900" height="668"></a>
+      <div>
+        <h3><span lang="tr">Her proje ücretsiz bir değerlendirmeyle başlar</span></h3>
+        <p><span lang="tr">3 iş günü içinde bir puan kartı alırsınız: yedi kategori, 100 üzerinden bir puan ve en önemli üç düzeltme.</span></p>
+        <p><span lang="tr">Bu örnekte bir su ısıtıcısının fabrika kılavuzu 24 puan aldı (yüksek risk). Yeniden yazımımızdan sonra 95 puan aldı (pazara hazır).</span></p>
+        <p class="cta"><a class="btn main" href="#contact"><span lang="tr">Ücretsiz ürün değerlendirmesi alın</span></a> <a class="btn ghost" href="/tr/samples/#audit"><span lang="tr">Tam örnek puan kartını görün</span></a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -507,11 +554,11 @@ const flow=[
 document.getElementById('flow').innerHTML=flow.map((f,i)=>`<div><span class="n">${i+1}</span><h3><span lang="tr">${f[1]}</span></h3><p class="mute"><span lang="tr">${f[3]}</span></p></div>`).join('');
 
 const plans=[
- ['产品基础包','Temel Paket',199,false,['英文简明说明书','快速入门页','规格表','1 次修改'],['Kısa İngilizce kılavuz','Hızlı başlangıç sayfası','Teknik föy','1 revizyon']],
- ['市场就绪包','Pazara Hazır',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Tam İngilizce kılavuz','Hızlı başlangıç sayfası','Ambalaj metni','Ürün açıklaması','Satış föyü']],
- ['自有品牌上市包','Özel Marka Lansmanı',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['İsim önerileri','Temel görsel kimlik','Ambalaj konsepti','Ürün belgeleri','Pazaryeri içeriği']]
+ ['产品基础包','Temel Paket',199,false,['英文简明说明书','快速入门页','规格表','1 次修改'],['Kısa İngilizce kılavuz','Hızlı başlangıç sayfası','Teknik föy','1 revizyon'],'product-essentials'],
+ ['市场就绪包','Pazara Hazır',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Tam İngilizce kılavuz','Hızlı başlangıç sayfası','Ambalaj metni','Ürün açıklaması','Satış föyü'],'market-ready'],
+ ['自有品牌上市包','Özel Marka Lansmanı',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['İsim önerileri','Temel görsel kimlik','Ambalaj konsepti','Ürün belgeleri','Pazaryeri içeriği'],'private-label-launch']
 ];
-document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="tr">Önerilen</span></span>':''}<h3><span lang="tr">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="tr">ürün başına</span></span><ul>${p[4].map((z,i)=>`<li><span lang="tr">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="tr">Bu paket hakkında sorun</span></a></div>`).join('');
+document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="tr">Önerilen</span></span>':''}<h3><span lang="tr">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="tr">ürün başına</span></span><ul>${p[4].map((z,i)=>`<li><span lang="tr">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="tr">Bu paket hakkında sorun</span></a><a class="smp" href="/tr/samples/marketreadyiq-sample-${p[6]}.pdf"><span lang="tr">Örneği görün (PDF)</span></a></div>`).join('');
 
 const yes=[['家居收纳','Ev düzenleme'],['家具','Mobilya'],['车库收纳','Garaj düzenleme'],['户外用品','Dış mekân'],['宠物用品','Evcil hayvan aksesuarları'],['园艺','Bahçe'],['商用家具','Ticari mobilya'],['小家电与电子产品（需专业审核）','Küçük ev aletleri ve elektronik (uzman kontrolüyle)']];
 const no=[['医疗器械','Tıbbi cihazlar'],['儿童产品','Çocuk ürünleri']];

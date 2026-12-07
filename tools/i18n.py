@@ -155,6 +155,7 @@ def faq_html(L, F):
       </tbody>
     </table></div>
     <p class="note">{pk_note}</p>
+    <p><a class="btn ghost" href="/{path}/samples/">{see_s}</a> <a class="btn ghost" href="/{path}/#pricing">{incl}</a></p>
 
     <h2>{acc_h}</h2>
     <div class="fit">
@@ -181,7 +182,7 @@ def faq_html(L, F):
     <p><a class="btn main" href="/{path}/#contact">{cta}</a></p>
   </div>
 </section>""".format(
-        path=L.PATH, rows=rows, th=''.join('<th>%s</th>' % sp(x) for x in F['th']),
+        path=L.PATH, rows=rows, see_s=sp(L.T.get('See a sample of each package', 'See a sample of each package')), incl=sp(L.T.get('What each package includes', 'What each package includes')), th=''.join('<th>%s</th>' % sp(x) for x in F['th']),
         acc=li(F['acc']), no=li(F['no']),
         need='\n'.join('      <li>%s</li>' % sp(x) for x in F['need']),
         proc='\n'.join('      <li><b>%s</b> %s</li>' % (sp(b), sp(t)) for b, t in F['proc']),

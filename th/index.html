@@ -176,6 +176,19 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .sm-price{font-size:20px;font-weight:800;color:var(--teal)}.sm-price span{font-size:14px;font-weight:500;color:var(--mute)}
 .sm-pages{color:var(--mute);font-size:14px;margin-left:8px;white-space:nowrap}
 @media(max-width:520px){.sm-card{grid-template-columns:100px minmax(0,1fr);gap:14px}}
+.cmp-h{font-size:clamp(22px,2.6vw,28px);margin:44px 0 14px}
+.cmp table{min-width:560px}.cmp th[scope=row]{font-weight:500;font-size:15px}.cmp td.ck,.cmp th.ck{text-align:center;width:17%}
+.cmp thead th{font-size:15px;color:var(--ink);font-weight:700;line-height:1.3}.cmp thead small{display:block;color:var(--teal);font-size:15px;margin-top:2px}
+.cmp thead th.hot{border-top:3px solid var(--teal)}html[data-lang=zh] .cmp thead th.hot{border-top-color:var(--red)}
+.cmp .yes{color:var(--teal);font-size:19px;font-weight:800}html[data-lang=zh] .cmp .yes{color:var(--red)}.cmp .no{color:var(--mute)}
+.cmp td b{font-size:14px;font-weight:600}.cmp td a{color:var(--teal);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:44px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.audit-pic img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,40,62,.15)}
+.audit h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}.audit p{margin:0 0 12px}
+.plan .smp{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--teal);font-weight:600}
+@media(max-width:860px){.audit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cmp table{min-width:0}.cmp th,.cmp td{padding:8px 5px}.cmp th[scope=row]{font-size:13px}.cmp thead th,.cmp thead small{font-size:12px}.cmp td b{font-size:12px}.cmp td.ck,.cmp th.ck{width:21%}}
 .ex-h{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 14px}
 .cases{display:grid;gap:48px}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
@@ -406,6 +419,40 @@ h1,h2,h3,.hero h1{line-height:1.35}.stat b,.amt,.result .big{line-height:1.2}
     <p class="lead"><span lang="th">คิดราคาต่อสินค้าเป็นดอลลาร์สหรัฐ พร้อมใบแจ้งหนี้</span></p>
     <div class="price" id="price"></div>
     <p class="note"><span lang="th">จำนวนหน้า ภาพประกอบ และจำนวนครั้งที่แก้ไขได้ ระบุในใบเสนอราคาแต่ละครั้ง</span> <a href="/th/faq/"><span lang="th">ดูขอบเขตบริการและคำถามที่พบบ่อยทั้งหมด</span></a> · <a href="/th/samples/"><span lang="th">ดูตัวอย่างของแต่ละแพ็กเกจ</span></a></p>
+    <h3 class="cmp-h"><span lang="th">แต่ละแพ็กเกจมีอะไรบ้าง</span></h3>
+    <div class="tbl cmp"><table>
+      <thead><tr><td></td><th scope="col" class="ck"><span lang="th">แพ็กเกจพื้นฐาน</span><small>$199</small></th><th scope="col" class="ck hot"><span lang="th">พร้อมเข้าตลาด</span><small>$499</small></th><th scope="col" class="ck"><span lang="th">เปิดตัวแบรนด์ของคุณเอง</span><small>$999</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span lang="th">เริ่มด้วยใบประเมินคะแนนฟรี</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">เขียนใหม่โดยเจ้าของภาษาอังกฤษ ตรวจเทียบกับสินค้าจริง</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">ยืนยันข้อมูลทีละบรรทัดกับวิศวกรของคุณ</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">คำเตือนด้านความปลอดภัยตามสำนวนมาตรฐานของสหรัฐฯ</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">ใช้หน่วยของสหรัฐฯ ก่อน (นิ้ว ปอนด์ °F)</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">คู่มือภาษาอังกฤษ</span></th><td class="ck"><b><span lang="th">ฉบับย่อ</span></b></td><td class="ck"><b><span lang="th">ฉบับเต็ม</span></b></td><td class="ck"><b><span lang="th">ฉบับเต็ม</span></b></td></tr>
+        <tr><th scope="row"><span lang="th">หน้าเริ่มต้นใช้งาน</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">สเปกสินค้า</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">ข้อความบนบรรจุภัณฑ์</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">คำอธิบายสินค้าและหน้าสินค้า Amazon</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">เอกสารขาย</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">เนื้อหา A+ บน Amazon และรายการภาพที่ต้องถ่าย</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">แนวคิดการตั้งชื่อ</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">อัตลักษณ์แบรนด์เบื้องต้น (โลโก้ สี ตัวอักษร)</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">แนวคิดการออกแบบบรรจุภัณฑ์</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="th">ไม่รวม</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">PDF พร้อมพิมพ์และไฟล์ที่แก้ไขได้</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="th">รวมอยู่ด้วย</span></span></td></tr>
+        <tr><th scope="row"><span lang="th">จำนวนรอบการแก้ไข</span></th><td class="ck"><b>1</b></td><td class="ck"><b>3</b></td><td class="ck"><b>5</b></td></tr>
+        <tr><th scope="row"><span lang="th">ระยะเวลาส่งมอบ (วันทำการ)</span></th><td class="ck"><b>4</b></td><td class="ck"><b>5</b></td><td class="ck"><b>10</b></td></tr>
+        <tr><th scope="row"><span lang="th">ตัวอย่าง</span></th><td class="ck"><a href="/samples/marketreadyiq-sample-product-essentials.pdf"><span lang="th">ดู PDF</span></a></td><td class="ck"><a href="/samples/marketreadyiq-sample-market-ready.pdf"><span lang="th">ดู PDF</span></a></td><td class="ck"><a href="/samples/marketreadyiq-sample-private-label-launch.pdf"><span lang="th">ดู PDF</span></a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="audit">
+      <a class="audit-pic" href="/th/samples/#audit"><img src="/img/samples/audit-scorecard-top.jpg" alt="ตัวอย่างใบประเมินคะแนนของกาต้มน้ำ: 24 จาก 100 ก่อนเขียนใหม่ และ 95 หลังเขียนใหม่" loading="lazy" width="900" height="668"></a>
+      <div>
+        <h3><span lang="th">ทุกโปรเจกต์เริ่มต้นด้วยการประเมินฟรี</span></h3>
+        <p><span lang="th">ภายใน 3 วันทำการ คุณจะได้รับใบประเมินคะแนน: เจ็ดหมวด คะแนนเต็ม 100 และสามจุดที่ควรแก้ไขก่อน</span></p>
+        <p><span lang="th">ในตัวอย่างนี้ คู่มือจากโรงงานของกาต้มน้ำได้ 24 คะแนน (ความเสี่ยงสูง) หลังจากเราเขียนใหม่ได้ 95 คะแนน (พร้อมออกสู่ตลาด)</span></p>
+        <p class="cta"><a class="btn main" href="#contact"><span lang="th">ขอรับการประเมินสินค้าฟรี</span></a> <a class="btn ghost" href="/th/samples/#audit"><span lang="th">ดูตัวอย่างใบประเมินคะแนนฉบับเต็ม</span></a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -508,11 +555,11 @@ const flow=[
 document.getElementById('flow').innerHTML=flow.map((f,i)=>`<div><span class="n">${i+1}</span><h3><span lang="th">${f[1]}</span></h3><p class="mute"><span lang="th">${f[3]}</span></p></div>`).join('');
 
 const plans=[
- ['产品基础包','แพ็กเกจพื้นฐาน',199,false,['英文简明说明书','快速入门页','规格表','1 次修改'],['คู่มือภาษาอังกฤษฉบับย่อ','หน้าเริ่มต้นใช้งาน','สเปกสินค้า','แก้ไข 1 ครั้ง']],
- ['市场就绪包','พร้อมเข้าตลาด',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['คู่มือภาษาอังกฤษฉบับเต็ม','หน้าเริ่มต้นใช้งาน','ข้อความบนบรรจุภัณฑ์','คำอธิบายสินค้า','เอกสารขาย']],
- ['自有品牌上市包','เปิดตัวแบรนด์ของคุณเอง',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['แนวคิดการตั้งชื่อ','อัตลักษณ์ภาพเบื้องต้น','แนวคิดบรรจุภัณฑ์','เอกสารสินค้า','เนื้อหาสำหรับมาร์เก็ตเพลส']]
+ ['产品基础包','แพ็กเกจพื้นฐาน',199,false,['英文简明说明书','快速入门页','规格表','1 次修改'],['คู่มือภาษาอังกฤษฉบับย่อ','หน้าเริ่มต้นใช้งาน','สเปกสินค้า','แก้ไข 1 ครั้ง'],'product-essentials'],
+ ['市场就绪包','พร้อมเข้าตลาด',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['คู่มือภาษาอังกฤษฉบับเต็ม','หน้าเริ่มต้นใช้งาน','ข้อความบนบรรจุภัณฑ์','คำอธิบายสินค้า','เอกสารขาย'],'market-ready'],
+ ['自有品牌上市包','เปิดตัวแบรนด์ของคุณเอง',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['แนวคิดการตั้งชื่อ','อัตลักษณ์ภาพเบื้องต้น','แนวคิดบรรจุภัณฑ์','เอกสารสินค้า','เนื้อหาสำหรับมาร์เก็ตเพลส'],'private-label-launch']
 ];
-document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="th">แนะนำ</span></span>':''}<h3><span lang="th">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="th">ต่อสินค้า</span></span><ul>${p[4].map((z,i)=>`<li><span lang="th">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="th">สอบถามแพ็กเกจนี้</span></a></div>`).join('');
+document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="th">แนะนำ</span></span>':''}<h3><span lang="th">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="th">ต่อสินค้า</span></span><ul>${p[4].map((z,i)=>`<li><span lang="th">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="th">สอบถามแพ็กเกจนี้</span></a><a class="smp" href="/th/samples/marketreadyiq-sample-${p[6]}.pdf"><span lang="th">ดูตัวอย่าง (PDF)</span></a></div>`).join('');
 
 const yes=[['家居收纳','จัดระเบียบบ้าน'],['家具','เฟอร์นิเจอร์'],['车库收纳','ชั้นเก็บของในโรงรถ'],['户外用品','กลางแจ้ง'],['宠物用品','อุปกรณ์สัตว์เลี้ยง'],['园艺','สวน'],['商用家具','เฟอร์นิเจอร์เชิงพาณิชย์'],['小家电与电子产品（需专业审核）','เครื่องใช้ไฟฟ้าขนาดเล็กและอิเล็กทรอนิกส์ (ตรวจโดยผู้เชี่ยวชาญ)']];
 const no=[['医疗器械','เครื่องมือแพทย์'],['儿童产品','สินค้าสำหรับเด็ก']];

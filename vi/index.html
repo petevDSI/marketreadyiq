@@ -176,6 +176,19 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .sm-price{font-size:20px;font-weight:800;color:var(--teal)}.sm-price span{font-size:14px;font-weight:500;color:var(--mute)}
 .sm-pages{color:var(--mute);font-size:14px;margin-left:8px;white-space:nowrap}
 @media(max-width:520px){.sm-card{grid-template-columns:100px minmax(0,1fr);gap:14px}}
+.cmp-h{font-size:clamp(22px,2.6vw,28px);margin:44px 0 14px}
+.cmp table{min-width:560px}.cmp th[scope=row]{font-weight:500;font-size:15px}.cmp td.ck,.cmp th.ck{text-align:center;width:17%}
+.cmp thead th{font-size:15px;color:var(--ink);font-weight:700;line-height:1.3}.cmp thead small{display:block;color:var(--teal);font-size:15px;margin-top:2px}
+.cmp thead th.hot{border-top:3px solid var(--teal)}html[data-lang=zh] .cmp thead th.hot{border-top-color:var(--red)}
+.cmp .yes{color:var(--teal);font-size:19px;font-weight:800}html[data-lang=zh] .cmp .yes{color:var(--red)}.cmp .no{color:var(--mute)}
+.cmp td b{font-size:14px;font-weight:600}.cmp td a{color:var(--teal);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:44px;background:var(--soft);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.audit-pic img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 28px rgba(16,40,62,.15)}
+.audit h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}.audit p{margin:0 0 12px}
+.plan .smp{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--teal);font-weight:600}
+@media(max-width:860px){.audit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cmp table{min-width:0}.cmp th,.cmp td{padding:8px 5px}.cmp th[scope=row]{font-size:13px}.cmp thead th,.cmp thead small{font-size:12px}.cmp td b{font-size:12px}.cmp td.ck,.cmp th.ck{width:21%}}
 .ex-h{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 14px}
 .cases{display:grid;gap:48px}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
@@ -405,6 +418,40 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
     <p class="lead"><span lang="vi">Giá tính theo từng sản phẩm, bằng đô la Mỹ, có hóa đơn.</span></p>
     <div class="price" id="price"></div>
     <p class="note"><span lang="vi">Số trang, số hình minh họa và số lần chỉnh sửa được xác nhận trong từng báo giá.</span> <a href="/vi/faq/"><span lang="vi">Xem đầy đủ phạm vi dịch vụ và câu hỏi thường gặp</span></a> · <a href="/vi/samples/"><span lang="vi">Xem mẫu của từng gói</span></a></p>
+    <h3 class="cmp-h"><span lang="vi">Mỗi gói gồm những gì</span></h3>
+    <div class="tbl cmp"><table>
+      <thead><tr><td></td><th scope="col" class="ck"><span lang="vi">Gói Cơ bản</span><small>$199</small></th><th scope="col" class="ck hot"><span lang="vi">Gói Sẵn sàng Thị trường</span><small>$499</small></th><th scope="col" class="ck"><span lang="vi">Gói Ra mắt Nhãn riêng</span><small>$999</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span lang="vi">Bảng điểm đánh giá miễn phí khi bắt đầu</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Người bản ngữ viết lại bằng tiếng Anh, đối chiếu với sản phẩm thật</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Thông tin được xác nhận từng dòng với kỹ sư của bạn</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Cảnh báo an toàn theo cách diễn đạt chuẩn của Mỹ</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Ưu tiên đơn vị Mỹ (inch, pound, °F)</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Hướng dẫn sử dụng tiếng Anh</span></th><td class="ck"><b><span lang="vi">Bản rút gọn</span></b></td><td class="ck"><b><span lang="vi">Bản đầy đủ</span></b></td><td class="ck"><b><span lang="vi">Bản đầy đủ</span></b></td></tr>
+        <tr><th scope="row"><span lang="vi">Trang hướng dẫn nhanh</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Bảng thông số</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Nội dung bao bì</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Mô tả sản phẩm và trang sản phẩm Amazon</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Tờ giới thiệu bán hàng</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Nội dung A+ trên Amazon và danh sách ảnh cần chụp</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Phương án đặt tên</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Bộ nhận diện cơ bản (logo, màu sắc, kiểu chữ)</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Thiết kế ý tưởng bao bì</span></th><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="no" aria-hidden="true">–</span><span class="vh"><span lang="vi">Không có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">PDF sẵn sàng in và tệp có thể chỉnh sửa</span></th><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td><td class="ck"><span class="yes" aria-hidden="true">✓</span><span class="vh"><span lang="vi">Có</span></span></td></tr>
+        <tr><th scope="row"><span lang="vi">Số vòng chỉnh sửa</span></th><td class="ck"><b>1</b></td><td class="ck"><b>3</b></td><td class="ck"><b>5</b></td></tr>
+        <tr><th scope="row"><span lang="vi">Thời gian hoàn thành (ngày làm việc)</span></th><td class="ck"><b>4</b></td><td class="ck"><b>5</b></td><td class="ck"><b>10</b></td></tr>
+        <tr><th scope="row"><span lang="vi">Bản mẫu</span></th><td class="ck"><a href="/samples/marketreadyiq-sample-product-essentials.pdf"><span lang="vi">Xem PDF</span></a></td><td class="ck"><a href="/samples/marketreadyiq-sample-market-ready.pdf"><span lang="vi">Xem PDF</span></a></td><td class="ck"><a href="/samples/marketreadyiq-sample-private-label-launch.pdf"><span lang="vi">Xem PDF</span></a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="audit">
+      <a class="audit-pic" href="/vi/samples/#audit"><img src="/img/samples/audit-scorecard-top.jpg" alt="Bảng điểm đánh giá mẫu cho một chiếc ấm đun nước: 24/100 trước khi viết lại, 95 sau đó" loading="lazy" width="900" height="668"></a>
+      <div>
+        <h3><span lang="vi">Mỗi dự án đều bắt đầu bằng một lần đánh giá miễn phí</span></h3>
+        <p><span lang="vi">Trong vòng 3 ngày làm việc, bạn nhận được bảng điểm: bảy hạng mục, điểm trên thang 100 và ba điểm cần sửa quan trọng nhất.</span></p>
+        <p><span lang="vi">Trong ví dụ này, hướng dẫn gốc của nhà máy cho một chiếc ấm đun nước đạt 24 điểm (rủi ro cao). Sau khi chúng tôi viết lại, điểm là 95 (sẵn sàng ra thị trường).</span></p>
+        <p class="cta"><a class="btn main" href="#contact"><span lang="vi">Nhận đánh giá sản phẩm miễn phí</span></a> <a class="btn ghost" href="/vi/samples/#audit"><span lang="vi">Xem bản mẫu bảng điểm đầy đủ</span></a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -507,11 +554,11 @@ const flow=[
 document.getElementById('flow').innerHTML=flow.map((f,i)=>`<div><span class="n">${i+1}</span><h3><span lang="vi">${f[1]}</span></h3><p class="mute"><span lang="vi">${f[3]}</span></p></div>`).join('');
 
 const plans=[
- ['产品基础包','Gói Cơ bản',199,false,['英文简明说明书','快速入门页','规格表','1 次修改'],['Hướng dẫn tiếng Anh ngắn','Trang hướng dẫn nhanh','Bảng thông số','1 lần chỉnh sửa']],
- ['市场就绪包','Gói Sẵn sàng Thị trường',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Hướng dẫn tiếng Anh đầy đủ','Trang hướng dẫn nhanh','Nội dung bao bì','Mô tả sản phẩm','Tờ giới thiệu bán hàng']],
- ['自有品牌上市包','Gói Ra mắt Nhãn riêng',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['Phương án đặt tên','Bộ nhận diện cơ bản','Ý tưởng bao bì','Tài liệu sản phẩm','Nội dung sàn thương mại điện tử']]
+ ['产品基础包','Gói Cơ bản',199,false,['英文简明说明书','快速入门页','规格表','1 次修改'],['Hướng dẫn tiếng Anh ngắn','Trang hướng dẫn nhanh','Bảng thông số','1 lần chỉnh sửa'],'product-essentials'],
+ ['市场就绪包','Gói Sẵn sàng Thị trường',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Hướng dẫn tiếng Anh đầy đủ','Trang hướng dẫn nhanh','Nội dung bao bì','Mô tả sản phẩm','Tờ giới thiệu bán hàng'],'market-ready'],
+ ['自有品牌上市包','Gói Ra mắt Nhãn riêng',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['Phương án đặt tên','Bộ nhận diện cơ bản','Ý tưởng bao bì','Tài liệu sản phẩm','Nội dung sàn thương mại điện tử'],'private-label-launch']
 ];
-document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="vi">Đề xuất</span></span>':''}<h3><span lang="vi">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="vi">mỗi sản phẩm</span></span><ul>${p[4].map((z,i)=>`<li><span lang="vi">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="vi">Hỏi về gói này</span></a></div>`).join('');
+document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="vi">Đề xuất</span></span>':''}<h3><span lang="vi">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="vi">mỗi sản phẩm</span></span><ul>${p[4].map((z,i)=>`<li><span lang="vi">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="vi">Hỏi về gói này</span></a><a class="smp" href="/vi/samples/marketreadyiq-sample-${p[6]}.pdf"><span lang="vi">Xem bản mẫu (PDF)</span></a></div>`).join('');
 
 const yes=[['家居收纳','Sắp xếp nhà cửa'],['家具','Đồ gỗ nội thất'],['车库收纳','Kệ và tủ gara'],['户外用品','Ngoài trời'],['宠物用品','Đồ dùng thú cưng'],['园艺','Sân vườn'],['商用家具','Nội thất thương mại'],['小家电与电子产品（需专业审核）','Đồ gia dụng nhỏ và điện tử (có chuyên gia kiểm tra)']];
 const no=[['医疗器械','Thiết bị y tế'],['儿童产品','Sản phẩm cho trẻ em']];
