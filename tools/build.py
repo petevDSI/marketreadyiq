@@ -9,7 +9,7 @@ def page(lang,v,s,sub):
     other='en' if lang=='zh' else 'zh'
     for k,val in v.items(): s=s.replace('{{%s}}'%k,val)
     s=s.replace('{{SUB}}',sub).replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '').replace('{{MSUB}}','about/' if sub=='about/' else '').replace('{{LANGNAME}}','简体中文' if lang=='zh' else 'English')
-    s=re.sub(r'<span lang="%s">[^<]*(?:<br>[^<]*)*</span>'%other,'',s)
+    s=re.sub(r'<span lang="%s">[^<]*(?:<(?:br|img [^>]*)>[^<]*)*</span>'%other,'',s)
     s=re.sub(r'<b lang="%s">[^<]*</b>'%other,'',s)
     assert 'lang="%s"'%other not in s.replace('hreflang',''),lang
     assert '{{' not in s, re.findall(r'\{\{\w+\}\}',s)

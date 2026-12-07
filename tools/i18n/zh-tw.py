@@ -89,7 +89,7 @@ T = {
 "Company name *": "公司名稱 *",
 "Your name *": "聯絡人 *",
 "Email *": "電子郵件 *",
-"WhatsApp / WeChat / LINE": "LINE / WhatsApp",
+"WhatsApp / WeChat / LINE": "LINE / 微信 / WhatsApp",
 "Product category": "產品類別",
 "What you need": "需要的服務",
 "Product link (Alibaba, Amazon or your website)": "產品連結（Alibaba、Amazon 或公司網站）",
@@ -99,7 +99,7 @@ T = {
 "Contact us directly": "直接聯絡我們",
 "We work in English and Chinese, and schedule calls across Asian, European and American time zones.": "我們以中文和英文溝通，可配合台灣與美國時區安排通話。",
 "Business WeChat QR<br>(verified account added before launch)": "LINE 官方帳號 QR 碼<br>（認證帳號即將上線）",
-"WhatsApp QR<br>(verified account added before launch)": "WhatsApp QR 碼<br>（認證帳號即將上線）",
+"WhatsApp QR<br>(verified account added before launch)": '<img style="display:block;width:100%;max-width:220px;height:auto;margin:0 auto 6px;border-radius:8px" src="/img/wechat-qr.jpg" alt="沃彼德（Pete Volk）的微信 QR 碼，掃碼加好友" width="359" height="494"><br>微信掃碼加好友',  # Pete chose 2026-12-07: WeChat QR beside LINE
 "An @MarketReadyIQ.com business email is set up once the domain is registered.": "@MarketReadyIQ.com 公司信箱即將啟用。",
 "Terms · Privacy (added before launch)": "服務條款 · 隱私權政策（即將公布）",
 "Recommended": "推薦",
