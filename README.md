@@ -8,6 +8,7 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 | `index.html` | Sends visitors to the Chinese or English page based on their browser language |
 | `zh-cn/index.html` | Chinese homepage (red accents) |
 | `en/index.html` | English homepage |
+| `vi/`, `zh-tw/`, `es-mx/`, `en-in/`, `tr/`, `th/` | Market homepages for Vietnam, Taiwan, Mexico, India (English), Türkiye and Thailand. Homepage only: their menu links open the English subpages |
 | `favicon.svg` | Browser tab icon |
 | `sitemap.xml`, `robots.txt` | Help Google and Baidu find both language pages |
 | `api/inquiry.js` | Form handler: saves to Supabase, emails you via Resend |
@@ -24,4 +25,4 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 The site uses only fonts already on the visitor's device (PingFang or Microsoft YaHei for Chinese). Nothing loads from Google, which is blocked in mainland China.
 
 ## Editing the pages
-Both language pages are generated from one template. Edit `tools/src.html`, then run `python3 tools/build.py tools/src.html .` from the repo root to regenerate `zh-cn/` and `en/`.
+Both language pages are generated from one template. Edit `tools/src.html`, then run `python3 tools/build.py tools/src.html .` from the repo root to regenerate `zh-cn/` and `en/`. The same command rebuilds the six market homepages from the English page using the translations in `tools/i18n/<language>.py`. When you change English text on the homepage, the build stops and lists the strings that each language file still needs.
