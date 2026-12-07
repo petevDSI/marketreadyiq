@@ -50,6 +50,7 @@ def build(name):
         assert n == 1, L.PATH
     finish(L, s, '')
     if hasattr(L, 'ABOUT'): build_about(L)
+    if loadfaq(name): build_faq(L, loadfaq(name))
 
 def finish(L, s, sub):
     """Language, links, menu, fonts and file output shared by the homepage and the About page."""
@@ -62,6 +63,11 @@ def finish(L, s, sub):
     s = s.replace('class="logo" href="/en/"', 'class="logo" href="/%s/"' % path).replace('href="/en/#', 'href="/%s/#' % path)
     if hasattr(L, 'ABOUT'): s = re.sub(r'href="/en/about/"(?! hreflang)', 'href="/%s/about/"' % path, s)  # menu and footer, not the language menu
     s = re.sub(r'href="/en/(terms|privacy|cookies)/"(?! hreflang)', lambda m: 'href="/%s/%s/"' % (path, m.group(1)), s)  # footer and form links
+    F = loadfaq(path)
+    if F:  # this language's FAQ page: footer and pricing-note links and their labels
+        s = re.sub(r'href="/en/faq/"(?! hreflang)', 'href="/%s/faq/"' % path, s)
+        s = s.replace('>Scope, pricing and FAQ</span></a>', '>%s</span></a>' % F['link'])
+        s = s.replace('>See full scope and FAQ</span>', '>%s</span>' % F['see'])
     # Language menu: mark this language as current.
     s = s.replace('lang="en-US" aria-current="page">', 'lang="en-US" >')
     s, n = re.subn(r'(<a href="/%s/%s" hreflang="[^"]+" lang="[^"]+")\s*>' % (path, sub), r'\1 aria-current="page">', s); assert n == 1, (path, sub)
@@ -120,5 +126,79 @@ def build_about(L):
         for a, b, e in (('>', '<', lambda x: x), ('"', '"', esc_attr)):
             s = s.replace(a + k + b, a + e(L.T[k]) + b)
     finish(L, s, 'about/')
+
+def loadfaq(path):
+    """tools/i18n/faq/<path>.py holds this language's FAQ text as a dict F (see build_faq), or None."""
+    f = os.path.join(HERE, 'i18n', 'faq', path + '.py')
+    if not os.path.exists(f): return None
+    ns = {}; exec(open(f, encoding='utf-8').read(), ns); return ns['F']
+
+def faq_html(L, F):
+    sp = lambda x: '<span lang="en">%s</span>' % x
+    prices = ['$0', '$199', '$499', '$999']
+    rows = '\n'.join('        <tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (sp(r[0]), prices[i], sp(r[1]), sp(r[2]), r[3] if r[3] == '–' else sp(r[3])) for i, r in enumerate(F['rows']))
+    assert len(F['rows']) == 4 and len(F['th']) == 5
+    li = lambda xs: ''.join('<li>%s</li>' % sp(x) for x in xs)
+    return """<section class="band">
+  <div class="wrap faq">
+    <h1 class="ex-h">{h1}</h1>
+    <p class="lead">{lead}</p>
+
+    <h2>{pk_h}</h2>
+    <p>{pk_p}</p>
+    <div class="tbl"><table>
+      <thead><tr>{th}</tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table></div>
+    <p class="note">{pk_note}</p>
+
+    <h2>{acc_h}</h2>
+    <div class="fit">
+      <div><h3>{acc_now}</h3>
+        <ul>{acc}</ul></div>
+      <div><h3>{no_h}</h3>
+        <ul>{no}</ul></div>
+    </div>
+
+    <h2>{need_h}</h2>
+    <ul>
+{need}
+    </ul>
+
+    <h2>{proc_h}</h2>
+    <ol>
+{proc}
+    </ol>
+    <p>{never}</p>
+
+    <h2>{faq_h}</h2>
+{qa}
+
+    <p><a class="btn main" href="/{path}/#contact">{cta}</a></p>
+  </div>
+</section>""".format(
+        path=L.PATH, rows=rows, th=''.join('<th>%s</th>' % sp(x) for x in F['th']),
+        acc=li(F['acc']), no=li(F['no']),
+        need='\n'.join('      <li>%s</li>' % sp(x) for x in F['need']),
+        proc='\n'.join('      <li><b>%s</b> %s</li>' % (sp(b), sp(t)) for b, t in F['proc']),
+        qa='\n'.join('    <div class="qa"><h3>%s</h3>\n      <p>%s</p></div>' % (sp(q), sp(a)) for q, a in F['qa']),
+        **{k: sp(F[k]) for k in ('h1', 'lead', 'pk_h', 'pk_p', 'pk_note', 'acc_h', 'acc_now', 'no_h', 'need_h', 'proc_h', 'never', 'faq_h', 'cta')})
+
+def build_faq(L, F):
+    """Scope, pricing and FAQ page: the English FAQ page's header and footer, with this language's body, title and FAQPage data."""
+    s = open(os.path.join(out, 'en', 'faq', 'index.html'), encoding='utf-8').read()
+    s = re.sub(r'(<main id="top">).*?(</main>)', lambda m: m.group(1) + '\n' + faq_html(L, F) + '\n' + m.group(2), s, flags=re.S)
+    s, n = re.subn(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>\n', '', s, flags=re.S); assert n == 1
+    s = re.sub(r'<title>[^<]*</title>', lambda m: '<title>%s</title>' % F['title'], s, count=1)
+    s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m.group(1) + esc_attr(F['desc']) + '"', s)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + esc_attr(F['title']) + '"', s, count=1)
+    for k in sorted(L.T, key=len, reverse=True):  # header and footer labels
+        for a, b, e in (('>', '<', lambda x: x), ('"', '"', esc_attr)):
+            s = s.replace(a + k + b, a + e(L.T[k]) + b)
+    qa = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in F['qa']]
+    s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': qa}, ensure_ascii=False) + '</script>\n</head>', 1)
+    finish(L, s, 'faq/')
 
 for n in (sys.argv[2:] or LANGS): build(n)
