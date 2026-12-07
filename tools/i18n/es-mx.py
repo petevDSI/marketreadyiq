@@ -175,3 +175,28 @@ T = {
 "Marketplace content": "Contenido para marketplaces",
 "Medical devices": "Dispositivos médicos",
 }
+
+# About page. Name from Pete (2026-12-07): Pete Volk; Spanish equivalent Pedro Volk.
+ABOUT_TITLE = 'Quiénes somos | MarketReadyIQ'
+ABOUT_DESC = 'Pete Volk (Pedro Volk), fundador de MarketReadyIQ: cerca de 25 años vendiendo equipo manufacturado a compradores en Estados Unidos.'
+ABOUT = dict(
+    h1='Quiénes somos',
+    name='Fundador: Pete Volk (Pedro Volk)',
+    intro=[
+        'Llevo cerca de 25 años vendiendo equipo manufacturado a compradores en Estados Unidos, trabajando con fábricas, distribuidores y clientes finales. Una y otra vez he visto buenos productos recibir devoluciones, malas reseñas y llamadas de soporte porque el manual era difícil de seguir o el empaque no era claro. Casi nunca el problema era el producto. Era la información que lo acompañaba.',
+        'MarketReadyIQ ayuda a fabricantes mexicanos a dar a los compradores estadounidenses la información que esperan: instructivos claros, textos de empaque precisos y materiales de venta profesionales. Cada documento lo revisa una persona y usa solo los datos técnicos que usted proporciona y aprueba.',
+    ],
+    goals_h='Lo que buscamos',
+    goals=['Menos devoluciones', 'Menos quejas', 'Mejores reseñas', 'Más utilidades'],
+    name_h='Sobre mi nombre',
+    name_ps=[
+        'Mi nombre es Pete Volk. En español, Pete equivale a Pedro, así que también puede llamarme Pedro Volk. Volk se queda igual y en México se pronuncia como "Bolk".',
+        'En el trato diario, con Pete basta.',
+    ],
+    cta='Contácteme',
+    photos=[
+        ('Recorrido por una línea de producción de muebles junto a sillas de comedor terminadas', 'Todo empieza en la planta: entender cómo se fabrica el producto.'),
+        ('Revisión del borrador del manual de una bocina en una videollamada', 'Trabajo a distancia: confirmamos cada página juntos por videollamada.'),
+        ('Comida con socios fabricantes', 'Las relaciones de largo plazo empiezan con confianza.'),
+    ],
+)

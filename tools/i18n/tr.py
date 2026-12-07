@@ -175,3 +175,27 @@ T = {
 "Marketplace content": "Pazaryeri içeriği",
 "Medical devices": "Tıbbi cihazlar",
 }
+
+# About page. Pete's notes give no Turkish form, so the page uses Pete Volk.
+ABOUT_TITLE = 'Hakkımızda | MarketReadyIQ'
+ABOUT_DESC = "MarketReadyIQ kurucusu Pete Volk: ABD'li alıcılara yaklaşık 25 yıllık üretim ekipmanı satış deneyimi."
+ABOUT = dict(
+    h1='MarketReadyIQ hakkında',
+    name='Kurucu: Pete Volk',
+    intro=[
+        "Yaklaşık 25 yıldır ABD'deki alıcılara üretim ekipmanı satıyorum; fabrikalarla, distribütörlerle ve son kullanıcılarla çalışıyorum. İyi ürünlerin, kılavuz zor anlaşıldığı ya da ambalaj net olmadığı için iade, kötü yorum ve destek çağrısı aldığını defalarca gördüm. Sorun nadiren üründeydi. Sorun, ürünle birlikte gelen bilgideydi.",
+        "MarketReadyIQ, Türk üreticilerin ABD'li alıcılara bekledikleri bilgiyi sunmasına yardımcı olur: anlaşılır kılavuzlar, doğru ambalaj metinleri ve profesyonel satış materyalleri. Her belgeyi bir insan kontrol eder ve yalnızca sizin verdiğiniz ve onayladığınız teknik bilgiler kullanılır.",
+    ],
+    goals_h='Hedeflerimiz',
+    goals=['Daha az iade', 'Daha az şikâyet', 'Daha iyi yorumlar', 'Daha yüksek kâr'],
+    name_h='Adım hakkında',
+    name_ps=[
+        'Adım Pete Volk. Türkçede "Pit Volk" diye okunur. Bana kısaca Pete diyebilirsiniz.',
+    ],
+    cta='Benimle iletişime geçin',
+    photos=[
+        ('Bitmiş yemek sandalyelerinin yanında mobilya üretim hattını gezerken', 'İşe fabrikada, ürünün nasıl yapıldığını öğrenerek başlıyoruz.'),
+        ('Bir hoparlör kılavuzu taslağını görüntülü görüşmede incelerken', 'Uzaktan çalışma: her sayfayı görüntülü görüşmede birlikte onaylıyoruz.'),
+        ('Üretici ortaklarla yemek', 'Uzun soluklu ortaklıklar güvenle başlar.'),
+    ],
+)

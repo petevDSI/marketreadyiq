@@ -40,25 +40,73 @@ def build(name):
         assert n, (name, 'not found', k)
     s = head + js
     for i, x in enumerate(PROTECT): s = s.replace('\x00%d\x00' % i, x)
+    finish(L, s, '')
+    if hasattr(L, 'ABOUT'): build_about(L)
+
+def finish(L, s, sub):
+    """Language, links, menu, fonts and file output shared by the homepage and the About page."""
     code, path = L.CODE, L.PATH
     s = s.replace('<html lang="en-US" data-lang="en">', '<html lang="%s" data-lang="en">' % code, 1)
     s = re.sub(r'(?<!href)lang="en"', 'lang="%s"' % code, s)
     s = s.replace('<input type="hidden" name="lang" value="en">', '<input type="hidden" name="lang" value="%s">' % path)
-    s = s.replace('<link rel="canonical" href="https://marketreadyiq.com/en/">', '<link rel="canonical" href="https://marketreadyiq.com/%s/">' % path)
-    s = s.replace('<meta property="og:url" content="https://marketreadyiq.com/en/">', '<meta property="og:url" content="https://marketreadyiq.com/%s/">' % path)
+    s = s.replace('<link rel="canonical" href="https://marketreadyiq.com/en/%s">' % sub, '<link rel="canonical" href="https://marketreadyiq.com/%s/%s">' % (path, sub))
+    s = s.replace('<meta property="og:url" content="https://marketreadyiq.com/en/%s">' % sub, '<meta property="og:url" content="https://marketreadyiq.com/%s/%s">' % (path, sub))
     s = s.replace('class="logo" href="/en/"', 'class="logo" href="/%s/"' % path).replace('href="/en/#', 'href="/%s/#' % path)
+    if hasattr(L, 'ABOUT'): s = re.sub(r'href="/en/about/"(?! hreflang)', 'href="/%s/about/"' % path, s)  # menu and footer, not the language menu
     # Language menu: mark this language as current.
-    s = s.replace('hreflang="en-US" lang="en-US" aria-current="page">', 'hreflang="en-US" lang="en-US" >')
-    s, n = re.subn(r'(<a href="/%s/" hreflang="[^"]+" lang="[^"]+")>' % path, r'\1 aria-current="page">', s); assert n == 1, name
+    s = s.replace('lang="en-US" aria-current="page">', 'lang="en-US" >')
+    s, n = re.subn(r'(<a href="/%s/%s" hreflang="[^"]+" lang="[^"]+")\s*>' % (path, sub), r'\1 aria-current="page">', s); assert n == 1, (path, sub)
     s = s.replace('</svg>English</summary>', '</svg>%s</summary>' % L.LANGNAME, 1)
     if getattr(L, 'FONTS', ''):
         s = s.replace('"Helvetica Neue",Arial,', '"Helvetica Neue",Arial,%s,' % L.FONTS, 1)
     if getattr(L, 'CSS', ''):
         s = s.replace('</style>', L.CSS + '\n</style>', 1)
     for k, v in getattr(L, 'RAW', {}).items():  # exact replacements for anything outside the text contexts
-        assert k in s, (name, k); s = s.replace(k, v)
-    d = os.path.join(out, path); os.makedirs(d, exist_ok=True)
+        if sub == '': assert k in s, (path, k)
+        s = s.replace(k, v)
+    d = os.path.join(out, path, sub); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
-    print('built', path)
+    print('built', path + '/' + sub)
+
+ABOUT_TPL = """<section class="band">
+  <div class="wrap about">
+    <div>
+      <h1><span lang="en">{h1}</span></h1>
+      <p class="name"><span lang="en">{name}</span></p>
+{intro}
+      <h2><span lang="en">{goals_h}</span></h2>
+      <ul>
+{goals}
+      </ul>
+      <h2><span lang="en">{name_h}</span></h2>
+{name_ps}
+      <p><a class="btn main" href="/{path}/#contact"><span lang="en">{cta}</span></a></p>
+    </div>
+    <div class="gallery" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+      <figure class="photo"><img src="/img/factory-walkthrough.jpg" alt="{alt0}" width="1200" height="675"><figcaption><span lang="en">{cap0}</span></figcaption></figure>
+      <figure class="photo"><img src="/img/remote-consultation.jpg" alt="{alt1}" loading="lazy" width="1200" height="675"><figcaption><span lang="en">{cap1}</span></figcaption></figure>
+      <figure class="photo"><img src="/img/team-lunch.jpg" alt="{alt2}" loading="lazy" width="1200" height="675"><figcaption><span lang="en">{cap2}</span></figcaption></figure>
+    </div>
+  </div>
+</section>"""
+
+def about_html(L):
+    A = dict(L.ABOUT)
+    para = lambda xs: '\n'.join('      <p><span lang="en">%s</span></p>' % x for x in xs)
+    A['intro'] = para(A.pop('intro')); A['name_ps'] = para(A.pop('name_ps'))
+    A['goals'] = '\n'.join('        <li><span lang="en">%s</span></li>' % x for x in A['goals'])
+    for i, (alt, cap) in enumerate(A.pop('photos')): A['alt%d' % i] = esc_attr(alt); A['cap%d' % i] = cap
+    return ABOUT_TPL.format(path=L.PATH, **A)
+
+def build_about(L):
+    """About page: the English About page's header and footer, with this language's own ABOUT body and title."""
+    s = open(os.path.join(out, 'en', 'about', 'index.html'), encoding='utf-8').read()
+    s = re.sub(r'(<main id="top">).*?(</main>)', lambda m: m.group(1) + '\n' + about_html(L) + '\n' + m.group(2), s, flags=re.S)
+    s = re.sub(r'<title>[^<]*</title>', lambda m: '<title>%s</title>' % L.ABOUT_TITLE, s, count=1)
+    s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*"', lambda m: m.group(1) + esc_attr(L.ABOUT_DESC) + '"', s)
+    for k in sorted(L.T, key=len, reverse=True):  # header and footer labels
+        for a, b, e in (('>', '<', lambda x: x), ('"', '"', esc_attr)):
+            s = s.replace(a + k + b, a + e(L.T[k]) + b)
+    finish(L, s, 'about/')
 
 for n in (sys.argv[2:] or LANGS): build(n)

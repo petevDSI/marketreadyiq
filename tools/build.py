@@ -8,7 +8,7 @@ L={'zh':dict(PATH='zh-cn',HTMLLANG='zh-CN',TITLE='MarketReadyIQ｜英文说明�
 def page(lang,v,s,sub):
     other='en' if lang=='zh' else 'zh'
     for k,val in v.items(): s=s.replace('{{%s}}'%k,val)
-    s=s.replace('{{SUB}}',sub).replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '').replace('{{LANGNAME}}','简体中文' if lang=='zh' else 'English')
+    s=s.replace('{{SUB}}',sub).replace('{{LANG}}',lang).replace('{{CURZH}}','aria-current="page"' if lang=='zh' else '').replace('{{CUREN}}','aria-current="page"' if lang=='en' else '').replace('{{MSUB}}','about/' if sub=='about/' else '').replace('{{LANGNAME}}','简体中文' if lang=='zh' else 'English')
     s=re.sub(r'<span lang="%s">[^<]*(?:<br>[^<]*)*</span>'%other,'',s)
     s=re.sub(r'<b lang="%s">[^<]*</b>'%other,'',s)
     assert 'lang="%s"'%other not in s.replace('hreflang',''),lang
@@ -22,10 +22,11 @@ ARTS=AR.load(T)
 def subpage(lang,v,sub,body,title,desc):
     a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+body+m.group(2),src,flags=re.S)
     a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
-    a=re.sub(r'<link rel="alternate" hreflang="(?:vi|zh-TW|es-MX|en-IN|tr|th)"[^>]*>\n','',a)  # new-language sites have a homepage only
+    if sub!='about/':  # market sites have a homepage and an About page only
+        a=re.sub(r'<link rel="alternate" hreflang="(?:vi|zh-TW|es-MX|en-IN|tr|th)"[^>]*>\n','',a)
     a=a.replace('<title>{{TITLE}}</title>','<title>{{XT}}</title>').replace('content="{{DESC}}"','content="{{XD}}"')
     a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/%s"'%sub)
-    a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)
+    a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|vi|zh-tw|es-mx|en-in|tr|th|\{\{PATH\}\})/)"',r'\1%s"'%sub,a)
     page(lang,dict(v,XT=title,XD=desc),a,sub)
 for lang,v in L.items():
     page(lang,v,src,'')

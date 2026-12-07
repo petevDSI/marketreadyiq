@@ -175,3 +175,28 @@ T = {
 "Marketplace content": "Nội dung sàn thương mại điện tử",
 "Medical devices": "Thiết bị y tế",
 }
+
+# About page. Name forms from Pete (2026-12-07): Pete Volk; Vietnamese spelling Pít Vôn; Vietnamese name Vũ Phát.
+ABOUT_TITLE = 'Giới thiệu | MarketReadyIQ'
+ABOUT_DESC = 'Người sáng lập MarketReadyIQ Pete Volk (Vũ Phát): khoảng 25 năm bán thiết bị sản xuất cho khách hàng Mỹ.'
+ABOUT = dict(
+    h1='Giới thiệu MarketReadyIQ',
+    name='Người sáng lập: Pete Volk (Vũ Phát)',
+    intro=[
+        'Tôi đã có khoảng 25 năm bán thiết bị sản xuất cho khách hàng tại Hoa Kỳ, làm việc với nhà máy, nhà phân phối và người dùng cuối. Tôi đã nhiều lần thấy những sản phẩm tốt bị trả lại, bị đánh giá thấp và bị gọi khiếu nại chỉ vì bản hướng dẫn khó hiểu hoặc bao bì không rõ ràng. Vấn đề hiếm khi nằm ở sản phẩm. Vấn đề nằm ở thông tin đi kèm sản phẩm.',
+        'MarketReadyIQ giúp các nhà sản xuất Việt Nam mang đến cho khách hàng Mỹ đúng những thông tin họ mong đợi: hướng dẫn sử dụng rõ ràng, nội dung bao bì chính xác và tài liệu bán hàng chuyên nghiệp. Mỗi tài liệu đều được con người kiểm tra và chỉ dùng thông tin kỹ thuật do bạn cung cấp và phê duyệt.',
+    ],
+    goals_h='Mục tiêu của chúng tôi',
+    goals=['Ít hàng trả lại hơn', 'Ít khiếu nại hơn', 'Đánh giá tốt hơn', 'Lợi nhuận cao hơn'],
+    name_h='Về tên tiếng Việt của tôi',
+    name_ps=[
+        'Trong công việc, tôi dùng tên Pete Volk. Theo cách đọc tiếng Việt, tên tôi gần với Pít Vôn, hoặc Vôn Pít nếu viết họ trước.',
+        'Tên tiếng Việt của tôi là Vũ Phát. Vũ là một họ phổ biến ở Việt Nam, bắt đầu bằng chữ V như họ Volk của tôi. Phát gợi âm P của tên Pete và mang ý nghĩa phát triển, thịnh vượng. Tôi mong cái tên này nói lên cách tôi làm việc: giúp đối tác cùng phát triển.',
+    ],
+    cta='Liên hệ với tôi',
+    photos=[
+        ('Đi dọc dây chuyền sản xuất đồ gỗ bên cạnh những chiếc ghế ăn đã hoàn thiện', 'Bắt đầu từ xưởng sản xuất, tìm hiểu sản phẩm được làm ra như thế nào.'),
+        ('Xem bản nháp hướng dẫn loa qua cuộc gọi video', 'Làm việc từ xa: cùng xác nhận từng trang qua cuộc gọi video.'),
+        ('Dùng bữa cùng các đối tác sản xuất', 'Hợp tác lâu dài bắt đầu từ sự tin tưởng.'),
+    ],
+)

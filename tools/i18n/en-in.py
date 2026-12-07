@@ -22,3 +22,28 @@ T = {
 "规格：60×40×35 cm": "Size: 60×40×35 cm",
 "工厂资料": "Factory docs",
 }
+
+# About page. Name forms from Pete (2026-12-07): Pete Volk; Hindi पीट वोल्क; "Pete ji"; closest Indian name पार्थ (Parth).
+ABOUT_TITLE = 'About | MarketReadyIQ'
+ABOUT_DESC = 'MarketReadyIQ founder Pete Volk (पीट वोल्क): about 25 years selling manufactured equipment to US buyers.'
+ABOUT = dict(
+    h1='About MarketReadyIQ',
+    name='Founded by Pete Volk (पीट वोल्क)',
+    intro=[
+        'I have spent about 25 years selling manufactured equipment to buyers in the United States, working with factories, distributors and end customers. Again and again I have seen good products earn returns, poor reviews and support calls because the manual was hard to follow or the packaging was unclear. The problem was rarely the product. It was the information that came with it.',
+        'MarketReadyIQ helps Indian exporters give US buyers the product information they expect: clear manuals, accurate packaging copy and professional sales materials. Your team already writes in English; we make it read the way American customers expect. Every document is reviewed by a person and uses only technical facts you supply and approve.',
+    ],
+    goals_h='What we work toward',
+    goals=['Fewer returns', 'Fewer complaints', 'Better reviews', 'Higher profits'],
+    name_h='About my name',
+    name_ps=[
+        'In Hindi my name is written पीट वोल्क (Pīṭ Volk). In business I simply go by Pete Volk, and I am always happy to be called Pete ji.',
+        'The closest traditional Indian name to mine is पार्थ (Parth), another name for Arjuna in the Mahabharata. It shares the "P" of Pete and stands for focus, which is how I try to work.',
+    ],
+    cta='Get in touch',
+    photos=[
+        ('Walking a furniture production line beside finished dining chairs', 'Starting on the factory floor, learning how the product is made.'),
+        ('Reviewing a speaker manual draft on a video call', 'Working remotely: confirming each page together on a video call.'),
+        ('Sharing a meal with manufacturing partners', 'Long partnerships start with trust.'),
+    ],
+)
