@@ -134,6 +134,11 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #25415a;padding-bottom:8px;font-size:15px}
 .rows span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .result small{color:#b7c6d2;font-size:13px;display:block}
+.rmb{display:block;color:var(--mute);font-size:15px;margin-bottom:2px}
+.cur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.cur button{font:inherit;font-weight:600;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cur small{flex-basis:100%;font-weight:400;color:var(--mute);font-size:12px}
 .be{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
 .be th,.be td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 .be th:first-child,.be td:first-child{text-align:left}
@@ -345,7 +350,7 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
     <h2><span lang="zh">清晰的套餐价格</span></h2>
     <p class="lead"><span lang="zh">按单个产品计价，美元报价，可开具发票。</span></p>
     <div class="price" id="price"></div>
-    <p class="note"><span lang="zh">试点价格。页数、插图数量和修改次数以报价单为准。</span></p>
+    <p class="note"><span lang="zh">试点价格。页数、插图数量和修改次数以报价单为准。人民币金额仅供参考，按 2026 年 12 月 7 日汇率 1 美元 ≈ 6.67 元估算，以美元报价和开票为准。</span></p>
   </div>
 </section>
 
@@ -423,6 +428,7 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 </footer>
 
 <script>
+const RATE=6.67; // USD to CNY, tradingeconomics.com, 2026-12-07. Update with the pricing note.
 {
 const svc=[
  ['M6 4h9l5 5v11H6z M15 4v5h5','英文说明书','English manuals','中文说明书翻译、母语改写、快速入门指南和组装步骤。','Translation, native-English rewrite, quick-start guides and assembly steps.'],
@@ -447,7 +453,7 @@ const plans=[
  ['市场就绪包','Market Ready',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Full English manual','Quick-start page','Packaging copy','Product description','Sales sheet']],
  ['自有品牌上市包','Private Label Launch',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['Naming concepts','Visual identity starter','Packaging concept','Product documentation','Marketplace content']]
 ];
-document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="zh">推荐</span></span>':''}<h3><span lang="zh">${p[0]}</span></h3><div class="amt">$${p[2]}</div><span style="color:var(--mute);font-size:14px"><span lang="zh">每个产品</span></span><ul>${p[4].map((z,i)=>`<li><span lang="zh">${z}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="zh">咨询此套餐</span></a></div>`).join('');
+document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="zh">推荐</span></span>':''}<h3><span lang="zh">${p[0]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb"><span lang="zh">约 ¥${(Math.round(p[2]*RATE/10)*10).toLocaleString('en-US')}</span></span><span style="color:var(--mute);font-size:14px"><span lang="zh">每个产品</span></span><ul>${p[4].map((z,i)=>`<li><span lang="zh">${z}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="zh">咨询此套餐</span></a></div>`).join('');
 
 const yes=[['家居收纳','Home organization'],['家具','Furniture'],['车库收纳','Garage storage'],['户外用品','Outdoor'],['宠物用品','Pet accessories'],['园艺','Garden'],['商用家具','Commercial furniture'],['小家电与电子产品（需专业审核）','Small appliances & electronics (with specialist review)']];
 const no=[['医疗器械','Medical devices'],['儿童产品','Children’s products']];
@@ -461,7 +467,14 @@ const ids=['units','price','ret','docret','cost','sup','docsup','supcost','fix',
 const el=Object.fromEntries(ids.map(k=>[k,document.getElementById('c_'+k)]));
 const defs=Object.fromEntries(ids.map(k=>[k,el[k].value]));
 const zhL=root.dataset.lang==='zh';
-const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+let cur='usd';const mk=['price','cost','supcost','fee'];
+const money=n=>(cur==='rmb'?'¥':'$')+Math.round(n).toLocaleString('en-US');
+if(zhL){const t=document.createElement('div');t.className='cur wide';t.setAttribute('role','group');t.setAttribute('aria-label','币种');
+t.innerHTML='<span>币种</span><button type="button" data-c="usd" aria-pressed="true">美元 $</button><button type="button" data-c="rmb" aria-pressed="false">人民币 ¥</button><small>按 1 美元 ≈ '+RATE+' 元换算（2026 年 12 月 7 日）</small>';
+document.getElementById('calc').prepend(t);
+t.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c||c===cur)return;const f=c==='rmb'?RATE:1/RATE;
+ mk.forEach(k=>{el[k].value=Math.round((parseFloat(el[k].value)||0)*f*100)/100;el[k].nextElementSibling.textContent=c==='rmb'?'¥':'$'});
+ cur=c;t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));calc()});}
 const v=k=>Math.max(0,parseFloat(el[k].value)||0);
 const out=id=>document.getElementById(id);
 const calc=()=>{
@@ -481,10 +494,10 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' months'):(zhL?'无法回本':'No payback');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(p)}</td><td>${v('cost')>0?Math.ceil(p/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='rmb'?p*RATE:p)}</td><td>${v('cost')>0?Math.ceil((cur==='rmb'?p*RATE:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
-document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);calc()});
+document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='rmb'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
 calc();
 }
 
