@@ -18,4 +18,10 @@
   <url><loc>https://marketreadyiq.com/en/examples/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/examples/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/examples/"/></url>
+  <url><loc>https://marketreadyiq.com/zh-cn/reviews/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/reviews/"/></url>
+  <url><loc>https://marketreadyiq.com/en/reviews/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/reviews/"/></url>
 </urlset>
