@@ -2,7 +2,9 @@
 CODE = 'zh-TW'
 PATH = 'zh-tw'
 LANGNAME = '繁體中文（台灣）'
-FONTS = '"PingFang TC","Microsoft JhengHei","Noto Sans TC"'
+FONTS = '"PingFang TC","Microsoft JhengHei","Source Han Sans TC","Noto Sans TC"'
+# Traditional-character fonts for the source sheet in the hero picture too.
+RAW = {'font-family="PingFang SC,Microsoft YaHei,sans-serif"': 'font-family="PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif"'}
 T = {
 "Business case": "效益分析",
 "ROI calculator": "投資報酬試算",
