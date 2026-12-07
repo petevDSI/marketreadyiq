@@ -101,7 +101,11 @@ T = {
 "Business WeChat QR<br>(verified account added before launch)": "LINE 官方帳號 QR 碼<br>（認證帳號即將上線）",
 "WhatsApp QR<br>(verified account added before launch)": '<img style="display:block;width:100%;max-width:220px;height:auto;margin:0 auto 6px;border-radius:8px" src="/img/wechat-qr.jpg" alt="沃彼德（Pete Volk）的微信 QR 碼，掃碼加好友" width="359" height="494"><br>微信掃碼加好友',  # Pete chose 2026-12-07: WeChat QR beside LINE
 "An @MarketReadyIQ.com business email is set up once the domain is registered.": "@MarketReadyIQ.com 公司信箱即將啟用。",
-"Terms · Privacy (added before launch)": "服務條款 · 隱私權政策（即將公布）",
+"Terms of Service": "服務條款",
+"Privacy Policy": "隱私權政策",
+"Cookie Notice": "Cookie 說明",
+"I agree that MarketReadyIQ may use these details to answer my request, and that they are sent to and stored in the United States.": "我同意 MarketReadyIQ 使用以上資料回覆我的需求，並同意將這些資料傳輸至美國儲存及處理。",
+"Please tick the consent box before sending.": "請先勾選同意，再送出。",
 "Recommended": "推薦",
 "per product": "每項產品",
 "Ask about this package": "詢問此方案",

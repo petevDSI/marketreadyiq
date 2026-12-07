@@ -448,6 +448,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         </div>
         <label for="url"><span lang="zh">产品链接（阿里巴巴、亚马逊或官网）</span><input id="url" name="url" type="url" inputmode="url"></label>
         <label for="msg"><span lang="zh">补充说明</span><textarea id="msg" name="message"></textarea></label>
+        <label class="consent" for="consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.5"><input type="checkbox" id="consent" name="consent" value="yes" required style="margin-top:4px;flex:none;width:auto"><span><span lang="zh">我同意 MarketReadyIQ 使用以上信息回复我的请求，并同意将这些信息传输至美国存储和处理。</span> <a href="/zh-cn/privacy/" style="color:var(--teal)"><span lang="zh">隐私政策</span></a></span></label>
         <div class="err" id="err" role="alert"></div>
         <button class="btn main" type="submit"><span lang="zh">提交评估申请</span></button>
         <div class="ok" id="ok" role="status"><span lang="zh">已收到，谢谢！我们会在 3 个工作日内回复。</span></div>
@@ -469,7 +470,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>© 2026 MarketReadyIQ.com · <a href="/zh-cn/about/" style="color:inherit"><span lang="zh">关于我们</span></a> · <a href="/zh-cn/faq/" style="color:inherit"><span lang="zh">服务范围与常见问题</span></a></span>
-    <span><span lang="zh">服务条款 · 隐私政策（上线前补充）</span></span>
+    <span><a href="/zh-cn/terms/" style="color:inherit"><span lang="zh">服务条款</span></a> · <a href="/zh-cn/privacy/" style="color:inherit"><span lang="zh">隐私政策</span></a> · <a href="/zh-cn/cookies/" style="color:inherit"><span lang="zh">Cookie 说明</span></a></span>
   </div>
 </footer>
 
@@ -560,6 +561,7 @@ f.addEventListener('submit',e=>{
   const zh=root.dataset.lang==='zh';
   if(miss.length){err.textContent=zh?'请填写带 * 的必填项。':'Please fill in the fields marked *.';document.getElementById(miss[0]).focus();return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=zh?'请输入有效的邮箱地址。':'Please enter a valid email address.';document.getElementById('em').focus();return}
+  if(!document.getElementById('consent').checked){err.textContent=zh?'请先勾选同意，再提交。':'Please tick the consent box before sending.';document.getElementById('consent').focus();return}
   err.textContent='';
   if(!FORM_ENDPOINT){ok.classList.add('on');f.reset();return}
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;
