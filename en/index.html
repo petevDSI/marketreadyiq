@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MarketReadyIQ | US-market product documentation</title>
-<meta name="description" content="English manuals, packaging copy, sales sheets and brand naming for Chinese manufacturers selling in the US. Human-reviewed.">
+<title>MarketReadyIQ | Clear English instructions for manufacturers selling to the US</title>
+<meta name="description" content="Clear English instructions, packaging copy, sales sheets and product materials for manufacturers and importers selling to the United States. Human-reviewed.">
 <link rel="canonical" href="https://marketreadyiq.com/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/">
 <link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/zh-cn/">
+<link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/">
+<link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/">
+<link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/">
+<link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/">
+<link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/">
+<link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/">
+<link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/">
 <meta property="og:title" content="MarketReadyIQ">
-<meta property="og:description" content="English manuals, packaging copy, sales sheets and brand naming for Chinese manufacturers selling in the US. Human-reviewed.">
+<meta property="og:description" content="Clear English instructions, packaging copy, sales sheets and product materials for manufacturers and importers selling to the United States. Human-reviewed.">
 <meta property="og:url" content="https://marketreadyiq.com/en/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,7 +33,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans SC","WenQuanYi Micro Hei",sans-serif;overflow-x:clip}
 html[data-lang=zh] [lang=en]{display:none}
 html[data-lang=en] [lang=zh]{display:none}
 a{color:inherit}
@@ -35,14 +41,21 @@ a{color:inherit}
 .band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
 .proto{background:var(--gold);color:#10283E;font-size:13px;text-align:center;padding:6px 16px}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:17px}
 .logo svg{flex:none}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto;font-size:15px}
+.links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 16px;margin-left:auto;font-size:15px;flex:1 1 auto}
+.logo,.lang{flex:none}
 .links a{text-decoration:none;color:var(--mute);padding:10px 0}
 .links a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang a{font-size:14px;color:var(--ink);padding:9px 12px;min-height:40px;display:flex;align-items:center;text-decoration:none}
+.lang{position:relative}
+.lang summary{list-style:none;display:flex;align-items:center;gap:6px;font-size:14px;padding:9px 12px;min-height:40px;border:1px solid var(--line);border-radius:8px;cursor:pointer;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+.lang[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.lang .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:10;display:grid;min-width:200px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(16,40,62,.18)}
+.lang a{font-size:15px;color:var(--ink);padding:9px 12px;min-height:40px;display:flex;align-items:center;text-decoration:none;border-radius:6px}
+.lang a:hover{background:var(--soft)}
 .lang a[aria-current]{background:var(--navy);color:#fff}
 :root[data-theme=dark] .lang a[aria-current]{background:var(--teal)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lang a[aria-current]{background:var(--teal)}}
@@ -132,7 +145,7 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .result .big{font-size:clamp(36px,4.5vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--gold);white-space:nowrap}
 .rows{display:grid;gap:10px;margin:18px 0}
 .rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #25415a;padding-bottom:8px;font-size:15px}
-.rows span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows div>span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .result small{color:#b7c6d2;font-size:13px;display:block}
 .rmb{display:block;color:var(--mute);font-size:15px;margin-bottom:2px}
 .cur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -193,19 +206,28 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
       <a href="/en/about/"><span lang="en">About</span></a>
       <a href="/en/#contact"><span lang="en">Contact</span></a>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="/zh-cn/" hreflang="zh-CN" >简体中文</a>
-      <a href="/en/" hreflang="en-US" aria-current="page">EN</a>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>English</summary>
+      <div class="menu">
+        <a href="/en/" hreflang="en-US" lang="en-US" aria-current="page">English</a>
+        <a href="/zh-cn/" hreflang="zh-CN" lang="zh-CN" >简体中文</a>
+        <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+        <a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a>
+        <a href="/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a>
+        <a href="/en-in/" hreflang="en-IN" lang="en-IN">English (India)</a>
+        <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/th/" hreflang="th" lang="th">ไทย</a>
+      </div>
+    </details>
   </nav>
 </header>
 
 <main id="top">
 <section class="band hero">
   <div class="wrap">
-    <h1><span lang="en">Your product deserves instructions as good as its engineering.</span></h1>
+    <h1><span lang="en">Clear English instructions and product materials for manufacturers selling to the United States.</span></h1>
     <p class="out"><span lang="en">Fewer returns. Fewer complaints. Better reviews. Higher profits.</span></p>
-    <p class="sub"><span lang="en">You've invested in designing and manufacturing a quality product. Don't let unclear English instructions cost you sales, customer satisfaction and profitability. We help Chinese manufacturers reduce avoidable returns, improve the American customer experience and protect their brand reputation.</span></p>
+    <p class="sub"><span lang="en">Your product deserves instructions as good as its engineering. Don't let unclear English cost you sales, customer satisfaction and profitability. We help manufacturers in China, Vietnam, Taiwan, Mexico, India, Türkiye, Thailand and beyond, and the US importers and private-label brands that buy from them, reduce avoidable returns and protect their brand reputation with American customers.</span></p>
     <div class="cta">
       <a class="btn main" href="#contact"><span lang="en">Get a free product audit</span></a>
       <a class="btn ghost" href="#roi"><span lang="en">Calculate your return</span></a>
@@ -270,7 +292,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
       </svg>
     </figure>
     <div class="steps">
-      <div><b lang="en">What you send</b><span lang="en">Chinese manuals, spec sheets, product photos</span></div>
+      <div><b lang="en">What you send</b><span lang="en">Your current manuals, spec sheets and photos, in any language</span></div>
       <div><b lang="en">Human review</b><span lang="en">Native-English rewrite, facts confirmed by you</span></div>
       <div><b lang="en">What you receive</b><span lang="en">Manual, packaging copy, sales sheet</span></div>
     </div>
@@ -390,7 +412,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
   <div class="wrap contact">
     <div>
       <h2><span lang="en">Request your free product audit</span></h2>
-      <p class="lead"><span lang="en">Send one product link or manual. Within 3 business days you get a bilingual scorecard with what to fix first.</span></p>
+      <p class="lead"><span lang="en">Send one product link or manual. Within 3 business days you get a scorecard showing what to fix first.</span></p>
       <form id="f" novalidate method="post"><input type="hidden" name="lang" value="en"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <div class="row">
           <label for="co"><span lang="en">Company name *</span><input id="co" name="company" autocomplete="organization" required></label>
@@ -398,25 +420,25 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         </div>
         <div class="row">
           <label for="em"><span lang="en">Email *</span><input id="em" name="email" type="email" autocomplete="email" required></label>
-          <label for="wx"><span lang="en">WeChat / WhatsApp</span><input id="wx" name="chat"></label>
+          <label for="wx"><span lang="en">WhatsApp / WeChat / LINE</span><input id="wx" name="chat"></label>
         </div>
         <div class="row">
           <label for="cat"><span lang="en">Product category</span>
             <select id="cat" name="category">
-              <option value="storage">收纳 / Storage &amp; organization</option>
-              <option value="furniture">家具 / Furniture</option>
-              <option value="garage">车库收纳 / Garage storage</option>
-              <option value="outdoor">户外与园艺 / Outdoor &amp; garden</option>
-              <option value="pet">宠物用品 / Pet accessories</option>
-              <option value="other">其他 / Other</option>
+              <option value="storage">Storage &amp; organization</option>
+              <option value="furniture">Furniture</option>
+              <option value="garage">Garage storage</option>
+              <option value="outdoor">Outdoor &amp; garden</option>
+              <option value="pet">Pet accessories</option>
+              <option value="other">Other</option>
             </select></label>
           <label for="need"><span lang="en">What you need</span>
             <select id="need" name="need">
-              <option value="audit">免费评估 / Free audit</option>
-              <option value="manual">英文说明书 / English manual</option>
-              <option value="pack">包装文案 / Packaging copy</option>
-              <option value="sales">销售资料 / Sales materials</option>
-              <option value="all">整套资料 / Full package</option>
+              <option value="audit">Free audit</option>
+              <option value="manual">English manual</option>
+              <option value="pack">Packaging copy</option>
+              <option value="sales">Sales materials</option>
+              <option value="all">Full package</option>
             </select></label>
         </div>
         <label for="url"><span lang="en">Product link (Alibaba, Amazon or your website)</span><input id="url" name="url" type="url" inputmode="url"></label>
@@ -428,7 +450,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
     </div>
     <aside>
       <h3 style="margin:8px 0 8px;font-size:20px"><span lang="en">Contact us directly</span></h3>
-      <p class="mute" style="color:var(--mute);margin:0 0 8px;font-size:15px"><span lang="en">We work in Chinese and English, and schedule across China and US time zones.</span></p>
+      <p class="mute" style="color:var(--mute);margin:0 0 8px;font-size:15px"><span lang="en">We work in English and Chinese, and schedule calls across Asian, European and American time zones.</span></p>
       <div class="qr">
         <div><span lang="en">Business WeChat QR<br>(verified account added before launch)</span></div>
         <div><span lang="en">WhatsApp QR<br>(verified account added before launch)</span></div>
@@ -448,6 +470,9 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
 
 <script>
 const RATE=6.67; // USD to CNY, tradingeconomics.com, 2026-12-07. Update with the pricing note.
+// Local currency shown beside USD prices and offered in the calculator. Market pages replace this line with LOCAL from tools/i18n/<lang>.py.
+const LOC=/*LOC*/document.documentElement.dataset.lang==='zh'?{rate:RATE,step:10,loc:'en-US',pre:'¥',post:'',unit:'¥',approx:'约 ',label:'币种',usd:'美元 $',name:'人民币 ¥',note:'按 1 美元 ≈ '+RATE+' 元换算（2026 年 12 月 7 日）'}:null;
+const lfmt=n=>LOC.pre+Math.round(n).toLocaleString(LOC.loc)+LOC.post;
 {
 const svc=[
  ['M6 4h9l5 5v11H6z M15 4v5h5','英文说明书','English manuals','中文说明书翻译、母语改写、快速入门指南和组装步骤。','Translation, native-English rewrite, quick-start guides and assembly steps.'],
@@ -472,7 +497,7 @@ const plans=[
  ['市场就绪包','Market Ready',499,true,['完整英文说明书','快速入门页','包装文案','产品描述','销售单'],['Full English manual','Quick-start page','Packaging copy','Product description','Sales sheet']],
  ['自有品牌上市包','Private Label Launch',999,false,['品牌命名方案','视觉识别入门','包装概念设计','产品资料','电商文案'],['Naming concepts','Visual identity starter','Packaging concept','Product documentation','Marketplace content']]
 ];
-document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="en">Recommended</span></span>':''}<h3><span lang="en">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb"></span><span style="color:var(--mute);font-size:14px"><span lang="en">per product</span></span><ul>${p[4].map((z,i)=>`<li><span lang="en">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="en">Ask about this package</span></a></div>`).join('');
+document.getElementById('price').innerHTML=plans.map(p=>`<div class="plan${p[3]?' hot':''}">${p[3]?'<span class="tag"><span lang="en">Recommended</span></span>':''}<h3><span lang="en">${p[1]}</span></h3><div class="amt">$${p[2]}</div><span class="rmb">${LOC?LOC.approx+lfmt(Math.round(p[2]*LOC.rate/LOC.step)*LOC.step):''}</span><span style="color:var(--mute);font-size:14px"><span lang="en">per product</span></span><ul>${p[4].map((z,i)=>`<li><span lang="en">${p[5][i]}</span></li>`).join('')}</ul><a class="btn ${p[3]?'main':'ghost'}" href="#contact"><span lang="en">Ask about this package</span></a></div>`).join('');
 
 const yes=[['家居收纳','Home organization'],['家具','Furniture'],['车库收纳','Garage storage'],['户外用品','Outdoor'],['宠物用品','Pet accessories'],['园艺','Garden'],['商用家具','Commercial furniture'],['小家电与电子产品（需专业审核）','Small appliances & electronics (with specialist review)']];
 const no=[['医疗器械','Medical devices'],['儿童产品','Children’s products']];
@@ -487,12 +512,12 @@ const el=Object.fromEntries(ids.map(k=>[k,document.getElementById('c_'+k)]));
 const defs=Object.fromEntries(ids.map(k=>[k,el[k].value]));
 const zhL=root.dataset.lang==='zh';
 let cur='usd';const mk=['price','cost','supcost','fee'];
-const money=n=>(cur==='rmb'?'¥':'$')+Math.round(n).toLocaleString('en-US');
-if(zhL){const t=document.createElement('div');t.className='cur wide';t.setAttribute('role','group');t.setAttribute('aria-label','币种');
-t.innerHTML='<span>币种</span><button type="button" data-c="usd" aria-pressed="true">美元 $</button><button type="button" data-c="rmb" aria-pressed="false">人民币 ¥</button><small>按 1 美元 ≈ '+RATE+' 元换算（2026 年 12 月 7 日）</small>';
+const money=n=>cur==='loc'?lfmt(n):'$'+Math.round(n).toLocaleString('en-US');
+if(LOC){const t=document.createElement('div');t.className='cur wide';t.setAttribute('role','group');t.setAttribute('aria-label',LOC.label);
+t.innerHTML='<span>'+LOC.label+'</span><button type="button" data-c="usd" aria-pressed="true">'+LOC.usd+'</button><button type="button" data-c="loc" aria-pressed="false">'+LOC.name+'</button><small>'+LOC.note+'</small>';
 document.getElementById('calc').prepend(t);
-t.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c||c===cur)return;const f=c==='rmb'?RATE:1/RATE;
- mk.forEach(k=>{el[k].value=Math.round((parseFloat(el[k].value)||0)*f*100)/100;el[k].nextElementSibling.textContent=c==='rmb'?'¥':'$'});
+t.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c||c===cur)return;const f=c==='loc'?LOC.rate:1/LOC.rate;
+ mk.forEach(k=>{el[k].value=Math.round((parseFloat(el[k].value)||0)*f*100)/100;el[k].nextElementSibling.textContent=c==='loc'?LOC.unit:'$'});
  cur=c;t.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));calc()});}
 const v=k=>Math.max(0,parseFloat(el[k].value)||0);
 const out=id=>document.getElementById(id);
@@ -513,10 +538,10 @@ const calc=()=>{
   out('r_pay').textContent=total>0?(fee/(total/12)).toFixed(1)+(zhL?' 个月':' months'):(zhL?'无法回本':'No payback');
   out('r_be').textContent=v('cost')>0?Math.ceil(fee/v('cost')).toLocaleString('en-US'):'–';
   const tb=document.querySelector('#be tbody');
-  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='rmb'?p*RATE:p)}</td><td>${v('cost')>0?Math.ceil((cur==='rmb'?p*RATE:p)/v('cost')):'–'}</td></tr>`).join('');
+  tb.innerHTML=[199,299,499,999,1499,2499].map(p=>`<tr><td>${money(cur==='loc'?p*LOC.rate:p)}</td><td>${v('cost')>0?Math.ceil((cur==='loc'?p*LOC.rate:p)/v('cost')):'–'}</td></tr>`).join('');
 };
 ids.forEach(k=>el[k].addEventListener('input',calc));
-document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='rmb'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
+document.getElementById('c_reset').addEventListener('click',()=>{ids.forEach(k=>el[k].value=defs[k]);if(cur==='loc'){cur='usd';mk.forEach(k=>el[k].nextElementSibling.textContent='$');document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==='usd'))}calc()});
 calc();
 }
 
