@@ -1,15 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MarketReadyIQ</title>
-<link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/">
 <link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/zh-cn/">
+<link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/">
+<link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/">
+<link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/">
+<link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/">
+<link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/">
+<link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/">
+<link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/">
+<link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';location.replace(/^zh/i.test(l)||!/^en/i.test(l)?'/zh-cn/':'/en/')}catch(e){location.replace('/zh-cn/')}</script>
-<style>body{font:16px/1.6 -apple-system,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#10283E;color:#fff}a{color:#C8A76A;margin:0 12px}</style>
+<script>
+// Send each visitor to the page for their browser language; everyone else gets English.
+try{var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),p='/en/';
+if(/^zh-(tw|hk|mo|hant)/.test(l))p='/zh-tw/';else if(/^zh/.test(l))p='/zh-cn/';else if(/^vi/.test(l))p='/vi/';else if(/^es/.test(l))p='/es-mx/';
+else if(/^tr/.test(l))p='/tr/';else if(/^th/.test(l))p='/th/';else if(/^(hi|en-in)/.test(l))p='/en-in/';
+location.replace(p)}catch(e){location.replace('/en/')}
+</script>
+<style>body{font:16px/1.6 -apple-system,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#10283E;color:#fff}p{max-width:720px;text-align:center}a{color:#C8A76A;margin:6px 10px;display:inline-block}</style>
 </head>
-<body><p><a href="/zh-cn/">简体中文</a><a href="/en/">English</a></p></body>
+<body><p><a href="/en/">English</a><a href="/zh-cn/">简体中文</a><a href="/vi/">Tiếng Việt</a><a href="/zh-tw/">繁體中文（台灣）</a><a href="/es-mx/">Español (México)</a><a href="/en-in/">English (India)</a><a href="/tr/">Türkçe</a><a href="/th/">ไทย</a></p></body>
 </html>

@@ -1,11 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://marketreadyiq.com/zh-cn/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/></url>
   <url><loc>https://marketreadyiq.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/></url>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/es-mx/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/en-in/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
+  <url><loc>https://marketreadyiq.com/th/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://marketreadyiq.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://marketreadyiq.com/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://marketreadyiq.com/es-mx/"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://marketreadyiq.com/en-in/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://marketreadyiq.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://marketreadyiq.com/th/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/"/></url>
   <url><loc>https://marketreadyiq.com/zh-cn/about/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/about/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/about/"/></url>

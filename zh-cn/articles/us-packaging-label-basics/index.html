@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://marketreadyiq.com/zh-cn/articles/us-packaging-label-basics/">
 <link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/articles/us-packaging-label-basics/">
 <link rel="alternate" hreflang="en-US" href="https://marketreadyiq.com/en/articles/us-packaging-label-basics/">
-<link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/zh-cn/articles/us-packaging-label-basics/">
+<link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/articles/us-packaging-label-basics/">
 <meta property="og:title" content="MarketReadyIQ">
 <meta property="og:description" content="产品做得再好，包装标签不合规，也可能在清关时出问题，或者让美国买家看不懂。这篇文章整理两项最基础的美国联邦要求，并附上官方原文链接，方便您自己核对。">
 <meta property="og:url" content="https://marketreadyiq.com/zh-cn/articles/us-packaging-label-basics/">
@@ -35,14 +35,21 @@ a{color:inherit}
 .band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
 .proto{background:var(--gold);color:#10283E;font-size:13px;text-align:center;padding:6px 16px}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:17px}
 .logo svg{flex:none}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto;font-size:15px}
+.links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 16px;margin-left:auto;font-size:15px;flex:1 1 auto}
+.logo,.lang{flex:none}
 .links a{text-decoration:none;color:var(--mute);padding:10px 0}
 .links a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang a{font-size:14px;color:var(--ink);padding:9px 12px;min-height:40px;display:flex;align-items:center;text-decoration:none}
+.lang{position:relative}
+.lang summary{list-style:none;display:flex;align-items:center;gap:6px;font-size:14px;padding:9px 12px;min-height:40px;border:1px solid var(--line);border-radius:8px;cursor:pointer;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+.lang[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.lang .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:10;display:grid;min-width:200px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(16,40,62,.18)}
+.lang a{font-size:15px;color:var(--ink);padding:9px 12px;min-height:40px;display:flex;align-items:center;text-decoration:none;border-radius:6px}
+.lang a:hover{background:var(--soft)}
 .lang a[aria-current]{background:var(--navy);color:#fff}
 :root[data-theme=dark] .lang a[aria-current]{background:var(--teal)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lang a[aria-current]{background:var(--teal)}}
@@ -132,7 +139,7 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .result .big{font-size:clamp(36px,4.5vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--gold);white-space:nowrap}
 .rows{display:grid;gap:10px;margin:18px 0}
 .rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #25415a;padding-bottom:8px;font-size:15px}
-.rows span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows div>span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .result small{color:#b7c6d2;font-size:13px;display:block}
 .rmb{display:block;color:var(--mute);font-size:15px;margin-bottom:2px}
 .cur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}
@@ -193,10 +200,19 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
       <a href="/zh-cn/about/"><span lang="zh">关于我们</span></a>
       <a href="/zh-cn/#contact"><span lang="zh">联系我们</span></a>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <a href="/zh-cn/articles/us-packaging-label-basics/" hreflang="zh-CN" aria-current="page">简体中文</a>
-      <a href="/en/articles/us-packaging-label-basics/" hreflang="en-US" >EN</a>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>简体中文</summary>
+      <div class="menu">
+        <a href="/en/articles/us-packaging-label-basics/" hreflang="en-US" lang="en-US" >English</a>
+        <a href="/zh-cn/articles/us-packaging-label-basics/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文</a>
+        <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+        <a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a>
+        <a href="/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a>
+        <a href="/en-in/" hreflang="en-IN" lang="en-IN">English (India)</a>
+        <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
+        <a href="/th/" hreflang="th" lang="th">ไทย</a>
+      </div>
+    </details>
   </nav>
 </header>
 
