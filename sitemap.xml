@@ -118,6 +118,10 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/examples/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marketreadyiq.com/en/examples/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/examples/"/></url>
+  <url><loc>https://marketreadyiq.com/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marketreadyiq.com/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/faq/"/></url>
   <url><loc>https://marketreadyiq.com/en/reviews/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/reviews/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marketreadyiq.com/en/reviews/"/>
@@ -180,6 +184,10 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/examples/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marketreadyiq.com/en/examples/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/examples/"/></url>
+  <url><loc>https://marketreadyiq.com/zh-cn/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marketreadyiq.com/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marketreadyiq.com/en/faq/"/></url>
   <url><loc>https://marketreadyiq.com/zh-cn/reviews/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://marketreadyiq.com/zh-cn/reviews/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marketreadyiq.com/en/reviews/"/>
