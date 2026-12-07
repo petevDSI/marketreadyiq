@@ -10,7 +10,7 @@ create table if not exists public.inquiries (
   need text check (char_length(need) <= 100),
   url text check (char_length(url) <= 2000),
   message text check (char_length(message) <= 5000),
-  lang text check (lang in ('zh','en','')),
+  lang text check (lang in ('zh','en','vi','zh-tw','es-mx','en-in','tr','th','')),  -- widened 2026-12-07 (migration widen_inquiries_lang) for the six market pages
   status text not null default 'new'
 );
 alter table public.inquiries enable row level security;
