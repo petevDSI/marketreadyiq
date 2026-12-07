@@ -61,6 +61,7 @@ def finish(L, s, sub):
     s = s.replace('<meta property="og:url" content="https://marketreadyiq.com/en/%s">' % sub, '<meta property="og:url" content="https://marketreadyiq.com/%s/%s">' % (path, sub))
     s = s.replace('class="logo" href="/en/"', 'class="logo" href="/%s/"' % path).replace('href="/en/#', 'href="/%s/#' % path)
     if hasattr(L, 'ABOUT'): s = re.sub(r'href="/en/about/"(?! hreflang)', 'href="/%s/about/"' % path, s)  # menu and footer, not the language menu
+    s = re.sub(r'href="/en/(terms|privacy|cookies)/"(?! hreflang)', lambda m: 'href="/%s/%s/"' % (path, m.group(1)), s)  # footer and form links
     # Language menu: mark this language as current.
     s = s.replace('lang="en-US" aria-current="page">', 'lang="en-US" >')
     s, n = re.subn(r'(<a href="/%s/%s" hreflang="[^"]+" lang="[^"]+")\s*>' % (path, sub), r'\1 aria-current="page">', s); assert n == 1, (path, sub)

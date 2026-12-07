@@ -445,6 +445,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
         </div>
         <label for="url"><span lang="zh-TW">產品連結（Alibaba、Amazon 或公司網站）</span><input id="url" name="url" type="url" inputmode="url"></label>
         <label for="msg"><span lang="zh-TW">其他說明</span><textarea id="msg" name="message"></textarea></label>
+        <label class="consent" for="consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.5"><input type="checkbox" id="consent" name="consent" value="yes" required style="margin-top:4px;flex:none;width:auto"><span><span lang="zh-TW">我同意 MarketReadyIQ 使用以上資料回覆我的需求，並同意將這些資料傳輸至美國儲存及處理。</span> <a href="/zh-tw/privacy/" style="color:var(--teal)"><span lang="zh-TW">隱私權政策</span></a></span></label>
         <div class="err" id="err" role="alert"></div>
         <button class="btn main" type="submit"><span lang="zh-TW">送出評估申請</span></button>
         <div class="ok" id="ok" role="status"><span lang="zh-TW">謝謝！我們已收到您的申請，將於 3 個工作天內回覆。</span></div>
@@ -466,7 +467,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>© 2026 MarketReadyIQ.com · <a href="/zh-tw/about/" style="color:inherit"><span lang="zh-TW">關於我們</span></a></span>
-    <span><span lang="zh-TW">服務條款 · 隱私權政策（即將公布）</span></span>
+    <span><a href="/zh-tw/terms/" style="color:inherit"><span lang="zh-TW">服務條款</span></a> · <a href="/zh-tw/privacy/" style="color:inherit"><span lang="zh-TW">隱私權政策</span></a> · <a href="/zh-tw/cookies/" style="color:inherit"><span lang="zh-TW">Cookie 說明</span></a></span>
   </div>
 </footer>
 
@@ -557,6 +558,7 @@ f.addEventListener('submit',e=>{
   const zh=root.dataset.lang==='zh';
   if(miss.length){err.textContent=zh?'请填写带 * 的必填项。':'請填寫標有 * 的必填欄位。';document.getElementById(miss[0]).focus();return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=zh?'请输入有效的邮箱地址。':'請輸入有效的電子郵件地址。';document.getElementById('em').focus();return}
+  if(!document.getElementById('consent').checked){err.textContent=zh?'请先勾选同意，再提交。':'請先勾選同意，再送出。';document.getElementById('consent').focus();return}
   err.textContent='';
   if(!FORM_ENDPOINT){ok.classList.add('on');f.reset();return}
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;

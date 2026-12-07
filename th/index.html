@@ -446,6 +446,7 @@ h1,h2,h3,.hero h1{line-height:1.35}.stat b,.amt,.result .big{line-height:1.2}
         </div>
         <label for="url"><span lang="th">ลิงก์สินค้า (Alibaba, Amazon หรือเว็บไซต์ของคุณ)</span><input id="url" name="url" type="url" inputmode="url"></label>
         <label for="msg"><span lang="th">ข้อมูลเพิ่มเติม</span><textarea id="msg" name="message"></textarea></label>
+        <label class="consent" for="consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.5"><input type="checkbox" id="consent" name="consent" value="yes" required style="margin-top:4px;flex:none;width:auto"><span><span lang="th">ข้าพเจ้ายินยอมให้ MarketReadyIQ ใช้ข้อมูลเหล่านี้เพื่อตอบคำขอของข้าพเจ้า และยินยอมให้ส่งและจัดเก็บข้อมูลไว้ในสหรัฐอเมริกา</span> <a href="/th/privacy/" style="color:var(--teal)"><span lang="th">นโยบายความเป็นส่วนตัว</span></a></span></label>
         <div class="err" id="err" role="alert"></div>
         <button class="btn main" type="submit"><span lang="th">ส่งคำขอประเมิน</span></button>
         <div class="ok" id="ok" role="status"><span lang="th">ขอบคุณ เราได้รับคำขอของคุณแล้ว และจะตอบกลับภายใน 3 วันทำการ</span></div>
@@ -467,7 +468,7 @@ h1,h2,h3,.hero h1{line-height:1.35}.stat b,.amt,.result .big{line-height:1.2}
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>© 2026 MarketReadyIQ.com · <a href="/th/about/" style="color:inherit"><span lang="th">เกี่ยวกับเรา</span></a></span>
-    <span><span lang="th">ข้อกำหนด · ความเป็นส่วนตัว (เร็ว ๆ นี้)</span></span>
+    <span><a href="/th/terms/" style="color:inherit"><span lang="th">ข้อกำหนดการให้บริการ</span></a> · <a href="/th/privacy/" style="color:inherit"><span lang="th">นโยบายความเป็นส่วนตัว</span></a> · <a href="/th/cookies/" style="color:inherit"><span lang="th">ประกาศเกี่ยวกับคุกกี้</span></a></span>
   </div>
 </footer>
 
@@ -558,6 +559,7 @@ f.addEventListener('submit',e=>{
   const zh=root.dataset.lang==='zh';
   if(miss.length){err.textContent=zh?'请填写带 * 的必填项。':'กรุณากรอกช่องที่มีเครื่องหมาย *';document.getElementById(miss[0]).focus();return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent=zh?'请输入有效的邮箱地址。':'กรุณากรอกอีเมลให้ถูกต้อง';document.getElementById('em').focus();return}
+  if(!document.getElementById('consent').checked){err.textContent=zh?'请先勾选同意，再提交。':'โปรดทำเครื่องหมายในช่องยินยอมก่อนส่ง';document.getElementById('consent').focus();return}
   err.textContent='';
   if(!FORM_ENDPOINT){ok.classList.add('on');f.reset();return}
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;

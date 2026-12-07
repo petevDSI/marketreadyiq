@@ -14,6 +14,7 @@ export default async function handler(req, res) {
     const form = await new Request('http://x', { method: 'POST', headers: req.headers, body: req, duplex: 'half' }).formData();
     data = Object.fromEntries(FIELDS.map(k => [k, clip(form.get(k))]));
     if (clip(form.get('website'))) return res.status(200).json({ ok: true }); // honeypot: bots fill hidden field
+    if (clip(form.get('consent')) !== 'yes') return res.status(400).json({ ok: false }); // privacy and cross-border transfer consent (see /en/privacy/)
   } catch { return res.status(400).json({ ok: false }); }
   if (!data.company || !data.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return res.status(400).json({ ok: false });
 
@@ -25,10 +26,11 @@ export default async function handler(req, res) {
   if (!db.ok) return res.status(500).json({ ok: false });
 
   const rows = FIELDS.map(k => `<tr><td><b>${k}</b></td><td>${esc(data[k])}</td></tr>`).join('');
+  const consent = `<tr><td><b>consent</b></td><td>yes, ticked on the form at ${new Date().toISOString()} (privacy and transfer to the US)</td></tr>`;
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: process.env.NOTIFY_FROM, to: process.env.NOTIFY_TO, reply_to: data.email, subject: `New audit request: ${data.company}`, html: `<table>${rows}</table>` })
+    body: JSON.stringify({ from: process.env.NOTIFY_FROM, to: process.env.NOTIFY_TO, reply_to: data.email, subject: `New audit request: ${data.company}`, html: `<table>${rows}${consent}</table>` })
   }).catch(() => {}); // lead is already saved even if email fails
   return res.status(200).json({ ok: true });
 }

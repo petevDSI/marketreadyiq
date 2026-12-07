@@ -11,6 +11,7 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 | `vi/`, `zh-tw/`, `es-mx/`, `en-in/`, `tr/`, `th/` | Market homepages for Vietnam, Taiwan, Mexico, India (English), Türkiye and Thailand. Homepage only: their menu links open the English subpages |
 | `favicon.svg` | Browser tab icon |
 | `sitemap.xml`, `robots.txt` | `sitemap.xml` is rebuilt by `tools/seo.py` from every page's hreflang links (the build stops if any link is one-way or broken). `robots.txt` lets all search engines and AI search crawlers (OAI-SearchBot, PerplexityBot) read every page |
+| `<language>/terms/`, `/privacy/`, `/cookies/` | Legal pages for each language (built by `tools/legal.py`; each Privacy Policy has its country's section, the English one has all) |
 | `api/inquiry.js` | Form handler: saves to Supabase, emails you via Resend |
 | `vercel.json`, `package.json` | Vercel settings |
 
@@ -18,7 +19,7 @@ Static pages plus one small form function. Built for Vercel; deploy this whole f
 1. Never show a "native review pending" note or preview banner anywhere on the site (Pete, 2026-12-07).
 2. **Connect the form (Vercel + Supabase + Resend).** The form posts to `api/inquiry.js` on your own domain, which saves each request in Supabase and emails you through Resend. Setup: the Supabase table is already created (see `../supabase/inquiries.sql`); marketreadyiq.com is verified in Resend (2026-12-07) and alerts send from leads@marketreadyiq.com. The Vercel project has `SUPABASE_URL`, `SUPABASE_KEY`, `RESEND_API_KEY`, `NOTIFY_TO` and `NOTIFY_FROM` set as environment variables. The site is live at https://marketreadyiq.com (DNS at Namecheap).
 3. **Add real QR codes** for your verified business WeChat and WhatsApp in the "Contact us directly" box.
-4. **Add Terms and Privacy pages** (have counsel review) and link them in the footer.
+4. **Legal pages:** Terms of Service, Privacy Policy and Cookie Notice exist in every language at `/<language>/terms/`, `/privacy/` and `/cookies/`, linked in every footer. Have a lawyer review them. Business details (operator, address, privacy email, governing state) are in `tools/legal/site.py`; the text is in `tools/legal/<language>.py` and `tools/legal.py` builds the pages. The audit form requires a consent tick (privacy and transfer to the US), which the form handler checks and records in the alert email.
 5. **Test from mainland China**: ask 2 to 3 contacts to open the site and submit the form on their phones.
 
 ## Fonts

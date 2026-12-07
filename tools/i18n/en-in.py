@@ -13,7 +13,6 @@ T = {
 "Business WeChat QR<br>(verified account added before launch)": "WhatsApp Business QR<br>(verified account coming soon)",
 "WhatsApp QR<br>(verified account added before launch)": "Book a video call<br>(link coming soon)",
 "An @MarketReadyIQ.com business email is set up once the domain is registered.": "An @MarketReadyIQ.com business email address is coming soon.",
-"Terms · Privacy (added before launch)": "Terms · Privacy (coming soon)",
 "Sending failed. Please try again or contact us on WeChat.": "Sending failed. Please try again or contact us on WhatsApp.",
 "Clear English instructions, packaging copy, sales sheets and product materials for manufacturers and importers selling to the United States. Human-reviewed.": "Clear US-English instructions, packaging copy, sales sheets and product materials for Indian exporters selling to the United States. Human-reviewed.",
 "MarketReadyIQ | Clear English instructions for manufacturers selling to the US": "MarketReadyIQ | Clear US-English instructions for Indian exporters",

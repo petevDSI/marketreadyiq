@@ -44,5 +44,7 @@ for lang,v in L.items():
 # Extra market homepages (vi, zh-tw, es-mx, en-in, tr, th) from the English homepage. See tools/i18n.py.
 import subprocess
 subprocess.run([sys.executable, os.path.join(T,'i18n.py'), out], check=True)
+# Terms, Privacy and Cookie pages for every language. See tools/legal.py.
+subprocess.run([sys.executable, os.path.join(T,'legal.py'), out], check=True)
 # Language chooser at /, sitemap.xml, and a check that every hreflang link is reciprocal. See tools/seo.py.
 subprocess.run([sys.executable, os.path.join(T,'seo.py'), out], check=True)
