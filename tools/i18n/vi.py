@@ -6,6 +6,8 @@ T = {
 "Business case": "Hiệu quả kinh doanh",
 "ROI calculator": "Tính lợi nhuận",
 "Services": "Dịch vụ",
+"Samples": "Bản mẫu",
+"See a sample of each package": "Xem mẫu của từng gói",
 "Pricing": "Bảng giá",
 "Examples": "Ví dụ",
 "Buyer reviews": "Đánh giá của người mua",

@@ -169,6 +169,13 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .faq h2{font-size:clamp(22px,2.6vw,30px);margin:44px 0 12px}.faq ul,.faq ol{max-width:48em;padding-left:22px}.faq li{margin:6px 0}.faq p{max-width:48em}
 .tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.tbl th{font-size:13px;color:var(--mute);font-weight:600}
 .qa{border-top:1px solid var(--line);padding:6px 0}.qa h3{font-size:18px;margin:14px 0 6px}
+.sm-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.sm-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sm-thumb img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(16,40,62,.12);display:block}
+.sm-card h2{font-size:21px;margin:0 0 6px}.sm-card p{margin:0 0 12px}
+.sm-price{font-size:20px;font-weight:800;color:var(--teal)}.sm-price span{font-size:14px;font-weight:500;color:var(--mute)}
+.sm-pages{color:var(--mute);font-size:14px;margin-left:8px;white-space:nowrap}
+@media(max-width:520px){.sm-card{grid-template-columns:100px minmax(0,1fr);gap:14px}}
 .ex-h{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 14px}
 .cases{display:grid;gap:48px}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
@@ -326,7 +333,7 @@ blockquote small{display:block;font-weight:400;color:var(--mute);font-size:14px;
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <span>© 2026 MarketReadyIQ.com · <a href="/zh-cn/about/" style="color:inherit"><span lang="zh">关于我们</span></a> · <a href="/zh-cn/faq/" style="color:inherit"><span lang="zh">服务范围与常见问题</span></a></span>
+    <span>© 2026 MarketReadyIQ.com · <a href="/zh-cn/about/" style="color:inherit"><span lang="zh">关于我们</span></a> · <a href="/zh-cn/faq/" style="color:inherit"><span lang="zh">服务范围与常见问题</span></a> · <a href="/zh-cn/samples/" style="color:inherit"><span lang="zh">交付样本</span></a></span>
     <span><a href="/zh-cn/terms/" style="color:inherit"><span lang="zh">服务条款</span></a> · <a href="/zh-cn/privacy/" style="color:inherit"><span lang="zh">隐私政策</span></a> · <a href="/zh-cn/cookies/" style="color:inherit"><span lang="zh">Cookie 说明</span></a></span>
   </div>
 </footer>

@@ -6,6 +6,8 @@ T = {
 "Business case": "Rentabilidad",
 "ROI calculator": "Calculadora de retorno",
 "Services": "Servicios",
+"Samples": "Muestras",
+"See a sample of each package": "Ver una muestra de cada paquete",
 "Pricing": "Precios",
 "Examples": "Ejemplos",
 "Buyer reviews": "Reseñas de compradores",
