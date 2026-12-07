@@ -21,5 +21,6 @@ for lang,v in L.items():
     a=re.sub(r'(<main id="top">).*?(</main>)',lambda m:m.group(1)+'\n'+about+m.group(2),src,flags=re.S)
     a=re.sub(r'<script>.*?</script>\n?','',a,flags=re.S)
     a=a.replace('<title>{{TITLE}}</title>','<title>{{ATITLE}}</title>').replace('content="{{DESC}}"','content="{{ADESC}}"')
+    a=a.replace('og:url" content="https://marketreadyiq.com/{{PATH}}/"','og:url" content="https://marketreadyiq.com/{{PATH}}/about/"')
     a=re.sub(r'(href="https://marketreadyiq\.com/(?:zh-cn|en|\{\{PATH\}\})/)"',r'\1about/"',a)
     page(lang,v,a,'about/')
