@@ -78,7 +78,7 @@ T = {
 "Specifications, safety warnings and certifications come only from information you supply and approve. We never invent them.": "Thông số, cảnh báo an toàn và chứng nhận chỉ lấy từ thông tin bạn cung cấp và phê duyệt. Chúng tôi không bao giờ tự tạo ra.",
 "Clear package pricing": "Bảng giá gói rõ ràng",
 "Priced per product in US dollars, invoiced.": "Giá tính theo từng sản phẩm, bằng đô la Mỹ, có hóa đơn.",
-"Pilot pricing. Page counts, illustrations and revision limits are confirmed in each quote.": "Giá thí điểm. Số trang, số hình minh họa và số lần chỉnh sửa được xác nhận trong từng báo giá.",
+"Page counts, illustrations and revision limits are confirmed in each quote.": "Số trang, số hình minh họa và số lần chỉnh sửa được xác nhận trong từng báo giá.",
 "Categories we take now": "Ngành hàng đang nhận",
 "Not accepted yet": "Chưa nhận",
 "Request your free product audit": "Yêu cầu đánh giá sản phẩm miễn phí",

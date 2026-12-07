@@ -13,7 +13,7 @@ F = dict(
         ['Market Ready (önerilen)', 'Eksiksiz İngilizce kılavuz, hızlı başlangıç sayfası, ambalaj metni, ürün açıklaması, satış broşürü', 'Tüm bilgiler tamamlandıktan sonra 5 iş günü', '3 tur'],
         ['Private Label Launch (özel marka)', 'Marka adı önerileri, temel görsel kimlik, ambalaj konsepti, ürün dokümantasyonu, pazaryeri içerikleri', 'Tüm bilgiler tamamlandıktan sonra 10 iş günü', '5 tur'],
     ],
-    pk_note='Pilot dönem fiyatları. Sayfa ve çizim sayısı her teklifte netleştirilir. Son dosyalar baskıya hazır PDF ve düzenlenebilir dosyalardır.',
+    pk_note='Sayfa ve çizim sayısı her teklifte netleştirilir. Son dosyalar baskıya hazır PDF ve düzenlenebilir dosyalardır.',
     acc_h='Kabul ettiğimiz ürünler', acc_now='Şu an kabul edilenler',
     acc=['Ev düzenleme ürünleri', 'Mobilya ve ticari mobilya', 'Garaj depolama ürünleri', 'Dış mekân ve bahçe ürünleri', 'Evcil hayvan aksesuarları', 'Küçük ev aletleri ve elektronik (uzman incelemesiyle)'],
     no_h='Henüz kabul edilmeyenler', no=['Tıbbi cihazlar', 'Çocuk ürünleri'],

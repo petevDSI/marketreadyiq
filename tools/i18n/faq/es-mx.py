@@ -13,7 +13,7 @@ F = dict(
         ['Market Ready (recomendado)', 'Manual completo en inglés, página de inicio rápido, textos de empaque, descripción del producto, ficha de venta', '5 días hábiles con toda su información completa', '3 rondas'],
         ['Private Label Launch (marca propia)', 'Propuestas de nombre, identidad visual inicial, concepto de empaque, documentación del producto, contenido para marketplaces', '10 días hábiles con toda su información completa', '5 rondas'],
     ],
-    pk_note='Precios de lanzamiento. El número de páginas e ilustraciones se confirma en cada cotización. Los archivos finales son PDF listo para imprenta y archivos editables.',
+    pk_note='El número de páginas e ilustraciones se confirma en cada cotización. Los archivos finales son PDF listo para imprenta y archivos editables.',
     acc_h='Productos que aceptamos', acc_now='Aceptamos ahora',
     acc=['Organización del hogar', 'Muebles y mobiliario comercial', 'Almacenamiento para cochera', 'Productos de exterior y jardín', 'Accesorios para mascotas', 'Electrodomésticos pequeños y electrónica, con revisión especializada'],
     no_h='Aún no aceptamos', no=['Dispositivos médicos', 'Productos infantiles'],

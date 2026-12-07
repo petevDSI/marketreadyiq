@@ -16,7 +16,7 @@ sections=[
  'MarketReadyIQ is operated by {ENTITY}, {ADDRESS} ("MarketReadyIQ", "we", "us"). You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a>.',
  'Our services are for businesses: manufacturers, exporters, importers and brands. By using the site or our services on behalf of a company, you confirm that you may act for that company.']),
 ('Our services', [
- 'We write, rewrite and translate product instructions, packaging copy, sales sheets, marketplace listings, brand and product names and related product materials for sale in the United States. The website describes these services and our pilot prices.',
+ 'We write, rewrite and translate product instructions, packaging copy, sales sheets, marketplace listings, brand and product names and related product materials for sale in the United States. The website describes these services and our prices.',
  'Every paid project is set out in a written quote or order that lists the scope, price, delivery date and number of revisions. If the quote and these terms differ, the quote wins for that project.']),
 ('Free product audit', [
  'A free audit is a short written review of one product\'s current materials. It is for information only, carries no obligation to buy, and is not a full review of every page or every rule that applies to your product.']),

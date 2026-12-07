@@ -78,7 +78,7 @@ T = {
 "Specifications, safety warnings and certifications come only from information you supply and approve. We never invent them.": "Teknik özellikler, güvenlik uyarıları ve sertifikalar yalnızca sizin verdiğiniz ve onayladığınız bilgilere dayanır. Asla uydurmayız.",
 "Clear package pricing": "Net paket fiyatları",
 "Priced per product in US dollars, invoiced.": "Ürün başına ABD doları cinsinden fiyat, faturalı.",
-"Pilot pricing. Page counts, illustrations and revision limits are confirmed in each quote.": "Pilot fiyatlar. Sayfa sayısı, çizimler ve revizyon sınırları her teklifte netleştirilir.",
+"Page counts, illustrations and revision limits are confirmed in each quote.": "Sayfa sayısı, çizimler ve revizyon sınırları her teklifte netleştirilir.",
 "Categories we take now": "Şu an kabul ettiğimiz kategoriler",
 "Not accepted yet": "Henüz kabul etmiyoruz",
 "Request your free product audit": "Ücretsiz ürün değerlendirmenizi isteyin",

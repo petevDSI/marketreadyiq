@@ -78,7 +78,7 @@ T = {
 "Specifications, safety warnings and certifications come only from information you supply and approve. We never invent them.": "Las especificaciones, advertencias de seguridad y certificaciones salen solo de la información que usted proporciona y aprueba. Nunca las inventamos.",
 "Clear package pricing": "Paquetes con precios claros",
 "Priced per product in US dollars, invoiced.": "Precio por producto en dólares estadounidenses, con factura.",
-"Pilot pricing. Page counts, illustrations and revision limits are confirmed in each quote.": "Precios piloto. El número de páginas, ilustraciones y revisiones se confirma en cada cotización.",
+"Page counts, illustrations and revision limits are confirmed in each quote.": "El número de páginas, ilustraciones y revisiones se confirma en cada cotización.",
 "Categories we take now": "Categorías que atendemos",
 "Not accepted yet": "Aún no aceptamos",
 "Request your free product audit": "Solicite su evaluación gratuita",

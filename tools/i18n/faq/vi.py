@@ -13,7 +13,7 @@ F = dict(
         ['Gói Sẵn sàng ra thị trường (Market Ready, khuyên dùng)', 'Hướng dẫn tiếng Anh đầy đủ, trang khởi động nhanh, nội dung bao bì, mô tả sản phẩm, tờ giới thiệu bán hàng', '5 ngày làm việc sau khi có đủ thông tin', '3 lần'],
         ['Gói Ra mắt thương hiệu riêng (Private Label Launch)', 'Đề xuất tên thương hiệu, bộ nhận diện cơ bản, ý tưởng bao bì, tài liệu sản phẩm, nội dung sàn thương mại điện tử', '10 ngày làm việc sau khi có đủ thông tin', '5 lần'],
     ],
-    pk_note='Giá giai đoạn thử nghiệm. Số trang và hình minh họa được xác nhận trong từng báo giá. Tệp bàn giao gồm PDF sẵn sàng để in và tệp có thể chỉnh sửa.',
+    pk_note='Số trang và hình minh họa được xác nhận trong từng báo giá. Tệp bàn giao gồm PDF sẵn sàng để in và tệp có thể chỉnh sửa.',
     acc_h='Sản phẩm chúng tôi nhận', acc_now='Đang nhận',
     acc=['Đồ sắp xếp, lưu trữ trong nhà', 'Nội thất gia đình và nội thất thương mại', 'Đồ lưu trữ trong gara', 'Sản phẩm ngoài trời và làm vườn', 'Phụ kiện thú cưng', 'Thiết bị gia dụng nhỏ và điện tử (có chuyên gia kiểm tra)'],
     no_h='Chưa nhận', no=['Thiết bị y tế', 'Sản phẩm cho trẻ em'],

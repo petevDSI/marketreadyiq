@@ -81,7 +81,7 @@ T = {
 "Specifications, safety warnings and certifications come only from information you supply and approve. We never invent them.": "สเปก คำเตือนด้านความปลอดภัย และใบรับรอง มาจากข้อมูลที่คุณให้และอนุมัติเท่านั้น เราไม่แต่งขึ้นเองเด็ดขาด",
 "Clear package pricing": "ราคาแพ็กเกจชัดเจน",
 "Priced per product in US dollars, invoiced.": "คิดราคาต่อสินค้าเป็นดอลลาร์สหรัฐ พร้อมใบแจ้งหนี้",
-"Pilot pricing. Page counts, illustrations and revision limits are confirmed in each quote.": "ราคานำร่อง จำนวนหน้า ภาพประกอบ และจำนวนครั้งที่แก้ไขได้ ระบุในใบเสนอราคาแต่ละครั้ง",
+"Page counts, illustrations and revision limits are confirmed in each quote.": "จำนวนหน้า ภาพประกอบ และจำนวนครั้งที่แก้ไขได้ ระบุในใบเสนอราคาแต่ละครั้ง",
 "Categories we take now": "หมวดสินค้าที่รับตอนนี้",
 "Not accepted yet": "ยังไม่รับ",
 "Request your free product audit": "ขอรับการประเมินสินค้าฟรี",
