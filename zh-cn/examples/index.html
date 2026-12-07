@@ -134,6 +134,11 @@ html[data-lang=zh] .stat{border-top-color:var(--red)}
 .rows div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #25415a;padding-bottom:8px;font-size:15px}
 .rows span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .result small{color:#b7c6d2;font-size:13px;display:block}
+.rmb{display:block;color:var(--mute);font-size:15px;margin-bottom:2px}
+.cur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.cur button{font:inherit;font-weight:600;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cur small{flex-basis:100%;font-weight:400;color:var(--mute);font-size:12px}
 .be{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
 .be th,.be td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 .be th:first-child,.be td:first-child{text-align:left}
