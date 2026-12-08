@@ -1,7 +1,5 @@
 {
  "Instruction rewrites: before and after | MarketReadyIQ": "說明書改寫：修改前與修改後｜MarketReadyIQ",
- "Seven real product instruction sheets, what went wrong in translation, and how we would rewrite them for US buyers.": "七份真實產品說明書，翻譯出了什麼問題，以及我們會如何為美國買家改寫。",
- "Seven instruction sheets, rewritten": "七份說明書，改寫示範",
  "These are real product inserts and labels that have been shared publicly online. The products may well be good. The problem is the translation: most of these look like machine translation that no native English speaker checked. It happens all the time, and it is easy to prevent. For each one we explain the likely cause and show how we would rewrite it.": "以下是網路上公開流傳的真實產品說明與標籤。這些產品本身可能很好，問題出在翻譯：多數看起來是機器翻譯，沒有經過英語母語人士檢查。這種情況非常普遍，也完全可以避免。每一份我們都說明可能的原因，並示範會如何改寫。",
  "Images were found online, with brand names, phone numbers and QR codes blurred. The causes are our best reading of common errors; on a real project we check the original Chinese with the factory. If an image is yours and you would like it removed, contact us through the form on our home page.": "圖片來自網路公開分享，品牌名稱、電話和 QR Code 已模糊處理。原因分析是我們根據常見錯誤所做的判斷；實際專案中，我們會與工廠核對中文原文。如果某張圖片屬於您並希望移除，請透過首頁表單與我們聯絡。",
  "1. “If the product is stolen, please wipe it”": "1.「如果產品被偷了，請擦拭」",
@@ -268,5 +266,15 @@
  "Before and after": "改寫前後對照",
  "A bad brand name, a keyword-stuffed Amazon title and a machine-translated leaflet, each rewritten, with every fix explained.": "一個不理想的品牌名稱、一個堆砌關鍵字的 Amazon 標題和一份機器翻譯的說明書，逐一改寫，並說明每一處修改。",
  "7 pages": "7 頁",
- "See full sample deliverables for each package": "查看每個方案的完整交付樣本"
+ "See full sample deliverables for each package": "查看每個方案的完整交付樣本",
+ "8. “we wish you enjoy the purchase .you are welcome”": "8. “we wish you enjoy the purchase .you are welcome”（祝您購物愉快）",
+ "This thank-you card came with a pet collar. The design is attractive and at first glance it looks professional. Read it closely, though, and six short lines hold more than a dozen errors that a US buyer notices right away.": "這張隨寵物項圈附贈的感謝卡設計精美，乍看很專業。但仔細讀，短短六行裡有十幾處錯誤，美國買家一眼就看得出來。",
+ "What is wrong:": "問題清單：",
+ "Spaces before punctuation and none after it (“friend :”, “store !”, “question ,pls”, “.you”, “.we”). Sentences that start in lowercase (“we”, “you”, “if”). “We wish you enjoy” is missing a word; English says “we hope you enjoy.” “Any question” should be “any questions.” “Pls” is text-message shorthand, not something to print on a card. The store name is all lowercase in the text. And the name itself: “lionet” is a real but rare old word for a young lion. Almost no US shopper knows it, so it reads like a typo, and the logo is a dog.": "標點前多了空格、標點後又少了空格（“friend :”“store !”“question ,pls”“.you”“.we”）；句首沒有大寫（“we”“you”“if”）；“we wish you enjoy”少了字，英文應說 we hope you enjoy；“any question”應為複數 questions；“pls”是聊天縮寫，不該印在卡片上；店名在內文中全是小寫。還有品牌名本身：lionet 是一個罕見的古英文詞，意思是「小獅子」，絕大多數美國買家不認識，看起來更像拼錯字，而且標誌畫的是一隻狗。",
+ "Chinese full-width punctuation carries its own spacing, so typing English with Chinese habits puts the space before the mark instead of after it. Chinese has no capital letters, so lowercase sentence starts slip through. 祝您购物愉快 (“wishing you a happy purchase”) was carried over word for word as “wish you enjoy.”": "中文全形標點自帶間距，用中文習慣打英文，空格就會跑到標點前面，而不是後面。中文沒有大小寫，所以句首小寫很容易被忽略。「祝您購物愉快」被逐字套成了 wish you enjoy。",
+ "Our rewrite (brand name and contact details to be confirmed by the seller)": "我們的改寫（品牌名稱與聯絡方式待賣家確認）",
+ "Lesson: a beautiful design cannot hide spelling and punctuation errors. Check that your brand name means something to US buyers before it goes on the box.": "要點：設計再漂亮，也掩蓋不了拼字和標點錯誤。品牌名稱印上包裝之前，先確認美國買家看得懂。",
+ "Eight instruction sheets, rewritten": "八份說明書，改寫示範",
+ "Eight real product instruction sheets, what went wrong in translation, and how we would rewrite them for US buyers.": "八份真實產品說明書，翻譯出了什麼問題，以及我們會如何為美國買家改寫。",
+ "ALT|Thank-you card from a pet collar seller reading: Dear friend : Thank you so much for shopping at lionet paws store ! we wish you enjoy the purchase .you are welcome to share your experience with us. if you have any question ,pls don't hesitate to contact us .we are always at your service!": "寵物項圈賣家的感謝卡，內容為：“Dear friend : Thank you so much for shopping at lionet paws store ! we wish you enjoy the purchase .you are welcome to share your experience with us. if you have any question ,pls don't hesitate to contact us .we are always at your service!”"
 }
